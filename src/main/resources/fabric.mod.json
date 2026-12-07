@@ -30,10 +30,10 @@
 		"bauen.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.19.3",
-		"minecraft": "~1.21.11",
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~${minecraft_version}",
 		"java": ">=21",
 		"fabric-api": "*"
 	},
-	"accessWidener": "bauen.accesswidener"
+	"accessWidener": "accesswideners/${aw_file}"
 }

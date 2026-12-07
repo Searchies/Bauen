@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:cut_industrial_iron",
+  "result": {
+    "id": "bauen:cut_industrial_iron_stairs"
+  }
+}

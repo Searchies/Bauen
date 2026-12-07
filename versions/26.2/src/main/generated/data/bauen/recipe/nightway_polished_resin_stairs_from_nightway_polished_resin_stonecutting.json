@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:nightway_polished_resin",
+  "result": {
+    "id": "bauen:nightway_polished_resin_stairs"
+  }
+}

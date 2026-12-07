@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:beetroot_resin_block",
+  "result": {
+    "id": "bauen:beetroot_resin_block_stairs"
+  }
+}

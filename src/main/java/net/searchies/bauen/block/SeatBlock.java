@@ -25,7 +25,13 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 
 public class SeatBlock extends HorizontalDirectionalBlock {
+    //? if <26.3 {
     public static final MapCodec<SeatBlock> CODEC = simpleCodec(SeatBlock::new);
+    @Override
+    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
+        return CODEC;
+    }
+    //?}
     private static final VoxelShape SHAPE = Block.column(16.0, 0.0, 8.0);
 
     public SeatBlock(Properties settings) {
@@ -51,11 +57,6 @@ public class SeatBlock extends HorizontalDirectionalBlock {
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPE;
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

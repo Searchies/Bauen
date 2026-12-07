@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:bubble_resin_bricks",
+  "result": {
+    "id": "bauen:chiseled_bubble_resin_bricks"
+  }
+}

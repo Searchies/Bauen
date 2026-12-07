@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:aberrant_yellow_wool",
+  "result": {
+    "id": "bauen:aberrant_yellow_wool_stairs"
+  }
+}

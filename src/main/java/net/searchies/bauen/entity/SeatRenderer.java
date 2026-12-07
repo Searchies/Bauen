@@ -16,7 +16,11 @@ public class SeatRenderer extends EntityRenderer<SeatEntity, EntityRenderState> 
     }
 
     @Override
+    //? if <26.3 {
     public boolean shouldRender(SeatEntity entity, Frustum frustum, double x, double y, double z) {
+    //?} else {
+    /*public boolean shouldRender(SeatEntity entity, Frustum culler, double camX, double camY, double camZ, float partialTicks) {
+    *///?}
         return true;
     }
 }

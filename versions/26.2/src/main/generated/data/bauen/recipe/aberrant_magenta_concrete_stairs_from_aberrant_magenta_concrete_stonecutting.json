@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:aberrant_magenta_concrete",
+  "result": {
+    "id": "bauen:aberrant_magenta_concrete_stairs"
+  }
+}

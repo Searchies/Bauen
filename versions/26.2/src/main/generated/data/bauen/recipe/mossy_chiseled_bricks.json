@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "bauen:chiseled_bricks",
+    "minecraft:vine"
+  ],
+  "result": {
+    "id": "bauen:mossy_chiseled_bricks"
+  }
+}

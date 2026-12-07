@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:chiseled_treated_bricks",
+  "result": {
+    "id": "bauen:chiseled_treated_bricks_stairs"
+  }
+}

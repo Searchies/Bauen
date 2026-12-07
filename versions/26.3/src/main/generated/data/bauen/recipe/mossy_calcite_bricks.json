@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "bauen:calcite_bricks",
+    "minecraft:pale_moss_block"
+  ],
+  "result": {
+    "id": "bauen:mossy_calcite_bricks"
+  }
+}

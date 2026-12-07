@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:polished_dripstone",
+  "result": {
+    "id": "bauen:polished_dripstone_stairs"
+  }
+}

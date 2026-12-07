@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:sweetberry_resin_bricks",
+  "result": {
+    "id": "bauen:sweetberry_resin_bricks_stairs"
+  }
+}

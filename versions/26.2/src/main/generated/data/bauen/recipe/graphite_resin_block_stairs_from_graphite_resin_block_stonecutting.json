@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:graphite_resin_block",
+  "result": {
+    "id": "bauen:graphite_resin_block_stairs"
+  }
+}

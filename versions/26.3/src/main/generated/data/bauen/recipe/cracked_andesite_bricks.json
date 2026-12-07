@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "bauen:andesite_bricks",
+  "result": {
+    "id": "bauen:cracked_andesite_bricks"
+  }
+}

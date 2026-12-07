@@ -1,6 +1,11 @@
 package net.searchies.bauen.init;
 
+
+//? if <26.1 {
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+//? } else {
+/*import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+*///? }
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -12,7 +17,11 @@ import net.searchies.bauen.Bauen;
 public class ModItemGroups {
     public static final CreativeModeTab BAUEN_BLOCKS = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
             Identifier.fromNamespaceAndPath(Bauen.MOD_ID, "bauen_blocks_group"),
+            //? if <26.1 {
             FabricItemGroup.builder()
+             //? } else {
+            /*FabricCreativeModeTab.builder()
+            *///? }
                 .icon(() -> new ItemStack(ModBlocks.TREATED_BRICKS))
                 .title(Component.translatable("itemgroup.bauen.bauen_blocks_group"))
                 .displayItems((displayContext, entries) -> {

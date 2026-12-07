@@ -19,13 +19,15 @@ import net.searchies.bauen.init.ModBlocks;
 
 public class BuddingAberrantAmethystBlock
         extends AmethystBlock {
+    //? if <26.3 {
     public static final MapCodec<BuddingAberrantAmethystBlock> CODEC = BuddingAberrantAmethystBlock.simpleCodec(BuddingAberrantAmethystBlock::new);
-    public static final int GROW_CHANCE = 5;
-    private static final Direction[] DIRECTIONS = Direction.values();
-
     public MapCodec<BuddingAberrantAmethystBlock> codec() {
         return CODEC;
     }
+    //?}
+    public static final int GROW_CHANCE = 5;
+    private static final Direction[] DIRECTIONS = Direction.values();
+
 
     public BuddingAberrantAmethystBlock(BlockBehaviour.Properties settings) {
         super(settings);

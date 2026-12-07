@@ -24,7 +24,6 @@ public class ModEnchantments {
                 Enchantment.constantCost(50),
                 8,
                 EquipmentSlotGroup.MAINHAND)));
-//                .addEffect(EnchantmentEffectComponentTypes.ATTRIBUTES, new AttributeEnchantmentEffect(Identifier.of(Bauen.MOD_ID, "enchantment.multitool"), EntityAttributes.BLOCK_BREAK_SPEED, new EnchantmentLevelBasedValue.LevelsSquared(3.0f), EntityAttributeModifier.Operation.ADD_VALUE)));
     }
 
     private static void register(BootstrapContext<Enchantment> registry, ResourceKey<Enchantment> key, Enchantment.Builder builder) {

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "bauen:beetroot_resin_clump",
+    "bauen:beetroot_resin_clump",
+    "bauen:beetroot_resin_clump",
+    "bauen:beetroot_resin_clump",
+    "bauen:beetroot_resin_clump",
+    "bauen:beetroot_resin_clump",
+    "bauen:beetroot_resin_clump",
+    "bauen:beetroot_resin_clump",
+    "bauen:beetroot_resin_clump"
+  ],
+  "result": {
+    "id": "bauen:beetroot_resin_block"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:aberrant_gray_concrete",
+  "result": {
+    "id": "bauen:aberrant_gray_concrete_stairs"
+  }
+}

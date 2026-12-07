@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "bauen:blaze_resin_clump",
+    "bauen:blaze_resin_clump",
+    "bauen:blaze_resin_clump",
+    "bauen:blaze_resin_clump",
+    "bauen:blaze_resin_clump",
+    "bauen:blaze_resin_clump",
+    "bauen:blaze_resin_clump",
+    "bauen:blaze_resin_clump",
+    "bauen:blaze_resin_clump"
+  ],
+  "result": {
+    "id": "bauen:blaze_resin_block"
+  }
+}

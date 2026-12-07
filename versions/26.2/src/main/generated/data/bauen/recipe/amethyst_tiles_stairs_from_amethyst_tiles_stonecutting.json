@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:amethyst_tiles",
+  "result": {
+    "id": "bauen:amethyst_tiles_stairs"
+  }
+}

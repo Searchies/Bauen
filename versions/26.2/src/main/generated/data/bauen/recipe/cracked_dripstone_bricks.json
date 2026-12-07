@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 0.1,
+  "ingredient": "bauen:dripstone_bricks",
+  "result": {
+    "id": "bauen:cracked_dripstone_bricks"
+  }
+}

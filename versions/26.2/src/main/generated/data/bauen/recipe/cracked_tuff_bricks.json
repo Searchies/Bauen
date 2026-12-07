@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 0.1,
+  "ingredient": "minecraft:tuff_bricks",
+  "result": {
+    "id": "bauen:cracked_tuff_bricks"
+  }
+}

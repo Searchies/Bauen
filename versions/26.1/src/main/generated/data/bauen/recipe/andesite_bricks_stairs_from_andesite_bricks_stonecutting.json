@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:andesite_bricks",
+  "result": {
+    "id": "bauen:andesite_bricks_stairs"
+  }
+}

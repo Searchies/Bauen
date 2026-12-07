@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 0.1,
+  "ingredient": "bauen:beetroot_resin_clump",
+  "result": {
+    "id": "bauen:beetroot_resin_brick"
+  }
+}

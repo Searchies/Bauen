@@ -133,5 +133,12 @@ public class ModItems {
     private static Function<Item.Properties, Item> createBlockItemWithUniqueName(Block block) {
         return settings -> new BlockItem(block, settings.useItemDescriptionPrefix());
     }
+
+    //? if >=26.2 {
+    /*public static ResourceKey<Item> getRK(Item item) {
+        return BuiltInRegistries.ITEM.getResourceKey(item).get();
+    }
+    *///?}
+
 }
 

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "bauen:toxic_resin_clump",
+    "bauen:toxic_resin_clump",
+    "bauen:toxic_resin_clump",
+    "bauen:toxic_resin_clump",
+    "bauen:toxic_resin_clump",
+    "bauen:toxic_resin_clump",
+    "bauen:toxic_resin_clump",
+    "bauen:toxic_resin_clump",
+    "bauen:toxic_resin_clump"
+  ],
+  "result": {
+    "id": "bauen:toxic_resin_block"
+  }
+}

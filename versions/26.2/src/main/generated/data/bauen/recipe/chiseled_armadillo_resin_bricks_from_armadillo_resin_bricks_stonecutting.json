@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:armadillo_resin_bricks",
+  "result": {
+    "id": "bauen:chiseled_armadillo_resin_bricks"
+  }
+}

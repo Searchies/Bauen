@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 0.1,
+  "ingredient": "bauen:pearl_resin_clump",
+  "result": {
+    "id": "bauen:pearl_resin_brick"
+  }
+}

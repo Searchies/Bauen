@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:aberrant_red_nether_bricks",
+  "result": {
+    "id": "bauen:aberrant_red_nether_bricks_stairs"
+  }
+}

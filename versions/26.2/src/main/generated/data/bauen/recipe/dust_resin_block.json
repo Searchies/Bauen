@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "bauen:dust_resin_clump",
+    "bauen:dust_resin_clump",
+    "bauen:dust_resin_clump",
+    "bauen:dust_resin_clump",
+    "bauen:dust_resin_clump",
+    "bauen:dust_resin_clump",
+    "bauen:dust_resin_clump",
+    "bauen:dust_resin_clump",
+    "bauen:dust_resin_clump"
+  ],
+  "result": {
+    "id": "bauen:dust_resin_block"
+  }
+}

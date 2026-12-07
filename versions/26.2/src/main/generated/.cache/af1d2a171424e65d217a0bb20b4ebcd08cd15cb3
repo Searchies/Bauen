@@ -1,0 +1,10 @@
+// 26.2	-999999999-01-01T00:00:00	Bauen/Tags for minecraft:block
+c2e332626fb022b69b153f37f1313e26d5c3df74 data/c/tags/block/chains.json
+7733cfce2bae09df8ac97435bc5c0f5e541e905e data/minecraft/tags/block/bars.json
+c2e332626fb022b69b153f37f1313e26d5c3df74 data/minecraft/tags/block/chains.json
+4ea561cec2a5095f081e3b96754996108425d38f data/minecraft/tags/block/fences.json
+af8ab2381ecd5434685d32f973800e20efa7e10f data/minecraft/tags/block/lanterns.json
+b8c8b71e6b11a717b2a05c0dc5e3409c922ccb09 data/minecraft/tags/block/mineable/pickaxe.json
+6a5e04162b65b38afbd567381f168f072cb5a28b data/minecraft/tags/block/soul_speed_blocks.json
+6bfdaa890b4e2a616f3d673a0709801d6c3909ae data/minecraft/tags/block/walls.json
+6d8b867177cb65b1dee09955a5ed561de510d206 data/minecraft/tags/block/wool.json

@@ -1,55 +1,25 @@
 package net.searchies.bauen.init;
 
+//? if <26.1 {
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+//? } else {
+/*import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+*///? }
 import net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry;
-import net.fabricmc.fabric.impl.content.registry.OxidizableBlocksRegistryImpl;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+//? if >= 26.2 {
+/*import net.minecraft.references.BlockItemId;
+import net.minecraft.references.BlockItemIds;
+*///? }
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.AmethystClusterBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CarvedPumpkinBlock;
-import net.minecraft.world.level.block.ChainBlock;
-import net.minecraft.world.level.block.ConcretePowderBlock;
-import net.minecraft.world.level.block.CopperBulbBlock;
-import net.minecraft.world.level.block.CryingObsidianBlock;
-import net.minecraft.world.level.block.DoorBlock;
-import net.minecraft.world.level.block.FenceBlock;
-import net.minecraft.world.level.block.GlazedTerracottaBlock;
-import net.minecraft.world.level.block.IronBarsBlock;
-import net.minecraft.world.level.block.LanternBlock;
-import net.minecraft.world.level.block.LeafLitterBlock;
-import net.minecraft.world.level.block.MultifaceBlock;
-import net.minecraft.world.level.block.PumpkinBlock;
-import net.minecraft.world.level.block.RedstoneLampBlock;
-import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoulSandBlock;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.TrapDoorBlock;
-import net.minecraft.world.level.block.WallBlock;
-import net.minecraft.world.level.block.WaterloggedTransparentBlock;
-import net.minecraft.world.level.block.WeatheringCopper;
-import net.minecraft.world.level.block.WeatheringCopperBarsBlock;
-import net.minecraft.world.level.block.WeatheringCopperBlocks;
-import net.minecraft.world.level.block.WeatheringCopperBulbBlock;
-import net.minecraft.world.level.block.WeatheringCopperChainBlock;
-import net.minecraft.world.level.block.WeatheringCopperDoorBlock;
-import net.minecraft.world.level.block.WeatheringCopperFullBlock;
-import net.minecraft.world.level.block.WeatheringCopperGrateBlock;
-import net.minecraft.world.level.block.WeatheringCopperSlabBlock;
-import net.minecraft.world.level.block.WeatheringCopperStairBlock;
-import net.minecraft.world.level.block.WeatheringCopperTrapDoorBlock;
-import net.minecraft.world.level.block.WeatheringLanternBlock;
-import net.minecraft.world.level.block.WoolCarpetBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -60,16 +30,23 @@ import net.searchies.bauen.block.BuddingAberrantAmethystBlock;
 import net.searchies.bauen.block.GoldHoardBlock;
 import net.searchies.bauen.block.SeatBlock;
 
+import java.util.Map;
 import java.util.function.Function;
 
 public class ModBlocks {
 
     private static final BlockBehaviour.Properties ABS_COPPER = BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(3.0F, 6.0F).instrument(NoteBlockInstrument.BASEDRUM).noOcclusion();
+    //? if <26.2 {
     private static final BlockBehaviour.Properties ABS_COPPER_BLOCK = BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK);
     private static final BlockBehaviour.Properties ABS_CHAIN = BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_CHAIN.unaffected());
+    //?} else {
+    
+    /*private static final BlockBehaviour.Properties ABS_COPPER_BLOCK = BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected());
+    private static final BlockBehaviour.Properties ABS_CHAIN = BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_CHAIN.weathering().unaffected());
+    *///?}
     private static final BlockBehaviour.Properties ABS_BRICKS = BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS);
     private static final BlockBehaviour.Properties ABS_COBBLE = BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLESTONE).strength(3.0F);
-    private static final BlockBehaviour.Properties ABS_DOOR = BlockBehaviour.Properties.of().strength(3.0F, 6.0F).noOcclusion().pushReaction(PushReaction.DESTROY);
+    private static final BlockBehaviour.Properties ABS_DOOR = BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_DOOR);
     private static final BlockBehaviour.Properties ABS_TRAPDOOR = BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(3.0F, 6.0F).noOcclusion().isValidSpawn(Blocks::never);
     private static final BlockBehaviour.Properties ABS_MUD = BlockBehaviour.Properties.ofFullCopy(Blocks.MUD);
     private static final BlockBehaviour.Properties ABS_TUFF = BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF);
@@ -83,8 +60,14 @@ public class ModBlocks {
     private static final BlockBehaviour.Properties ABS_SOUL_SAND = BlockBehaviour.Properties.ofFullCopy(Blocks.SOUL_SAND);
     private static final BlockBehaviour.Properties ABS_SOUL_SOIL = BlockBehaviour.Properties.ofFullCopy(Blocks.SOUL_SOIL);
     private static final BlockBehaviour.Properties ABS_TERRACOTA = BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA);
+    //? if <26.2 {
     private static final BlockBehaviour.Properties ABS_WOOL = BlockBehaviour.Properties.ofFullCopy(Blocks.RED_WOOL);
     private static final BlockBehaviour.Properties ABS_CONCRETE = BlockBehaviour.Properties.ofFullCopy(Blocks.RED_CONCRETE);
+    //?} else {
+    
+    /*private static final BlockBehaviour.Properties ABS_WOOL = BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.red());
+    private static final BlockBehaviour.Properties ABS_CONCRETE = BlockBehaviour.Properties.ofFullCopy(Blocks.CONCRETE.red());
+    *///?}
     private static final BlockBehaviour.Properties ABS_RESIN_BLOCK = BlockBehaviour.Properties.ofFullCopy(Blocks.RESIN_BLOCK);
     private static final BlockBehaviour.Properties ABS_CLUMPS = BlockBehaviour.Properties.ofFullCopy(Blocks.RESIN_CLUMP);
     private static final BlockBehaviour.Properties ABS_AMETHYST = BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK);
@@ -135,9 +118,28 @@ public class ModBlocks {
     public static final Block GOLD_TRAPDOOR = registerCustomBlock("gold_trapdoor", settings -> new TrapDoorBlock(BlockSetType.COPPER, settings), ABS_TRAPDOOR);
     public static final Block GOLD_DOOR = registerCustomBlock("gold_door", settings -> new DoorBlock(BlockSetType.COPPER, settings), ABS_DOOR);
     public static final Block GOLD_COINS = registerCustomBlock("gold_coins", LeafLitterBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).replaceable().noCollision().sound(SoundType.CHAIN).pushReaction(PushReaction.DESTROY));
+            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).replaceable().noCollision().sound(SoundType.CHAIN).pushReaction(
+                    //? if <26.3 {
+                    PushReaction.DESTROY
+                    //? } else {
+                    /*PushReaction.POPPED
+                    *///?}
+            ));
+
     public static final Block GOLD_HOARD = registerCustomBlock("gold_hoard", GoldHoardBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).replaceable().forceSolidOff().randomTicks().strength(2.0f,4.0f).requiresCorrectToolForDrops().sound(SoundType.CHAIN).isViewBlocking((state, world, pos) -> state.getValue(GoldHoardBlock.LAYERS) >= 8).pushReaction(PushReaction.DESTROY));
+            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).replaceable().forceSolidOff().randomTicks().strength(2.0f,4.0f).requiresCorrectToolForDrops().sound(SoundType.CHAIN).isViewBlocking(
+                    //? if <26.3 {
+                    (state, world, pos) 
+                    //?} else {
+                    /*(state, world, pos, s)
+                    *///?}
+                    -> state.getValue(GoldHoardBlock.LAYERS) >= 8).pushReaction(
+                    //? if <26.3 {
+                    PushReaction.DESTROY
+                    //? } else {
+                    /*PushReaction.POPPED
+                    *///?}
+            ));
     public static final Block GOLD_HOARD_BLOCK = registerBlock("gold_hoard_block",
             BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).requiresCorrectToolForDrops().strength(3.0f,6.0f).sound(SoundType.CHAIN));
 
@@ -415,22 +417,150 @@ public class ModBlocks {
     public static final Block KELPY_OCEANSLATE_BRICKS_SLAB = registerCustomBlock("kelpy_oceanslate_bricks_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_BRICKS), ABS_BRICKS);
     public static final Block KELPY_OCEANSLATE_BRICKS_WALL = registerCustomBlock("kelpy_oceanslate_bricks_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_BRICKS), ABS_BRICKS);
 
-    public static final Block RED_SEAT = registerCustomBlock("red_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(Blocks.RED_WOOL).strength(0.4f));
-    public static final Block ORANGE_SEAT = registerCustomBlock("orange_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(Blocks.ORANGE_WOOL).strength(0.4f));
-    public static final Block YELLOW_SEAT = registerCustomBlock("yellow_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(Blocks.YELLOW_WOOL).strength(0.4f));
-    public static final Block LIME_SEAT = registerCustomBlock("lime_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(Blocks.LIME_WOOL).strength(0.4f));
-    public static final Block GREEN_SEAT = registerCustomBlock("green_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(Blocks.GREEN_WOOL).strength(0.4f));
-    public static final Block CYAN_SEAT = registerCustomBlock("cyan_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(Blocks.CYAN_WOOL).strength(0.4f));
-    public static final Block LIGHT_BLUE_SEAT = registerCustomBlock("light_blue_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(Blocks.LIGHT_BLUE_WOOL).strength(0.4f));
-    public static final Block BLUE_SEAT = registerCustomBlock("blue_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(Blocks.BLUE_WOOL).strength(0.4f));
-    public static final Block PINK_SEAT = registerCustomBlock("pink_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_WOOL).strength(0.4f));
-    public static final Block MAGENTA_SEAT = registerCustomBlock("magenta_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(Blocks.MAGENTA_WOOL).strength(0.4f));
-    public static final Block PURPLE_SEAT = registerCustomBlock("purple_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(Blocks.PURPLE_WOOL).strength(0.4f));
-    public static final Block BROWN_SEAT = registerCustomBlock("brown_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_WOOL).strength(0.4f));
-    public static final Block LIGHT_GRAY_SEAT = registerCustomBlock("light_gray_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(Blocks.LIGHT_GRAY_WOOL).strength(0.4f));
-    public static final Block GRAY_SEAT = registerCustomBlock("gray_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(Blocks.GRAY_WOOL).strength(0.4f));
-    public static final Block BLACK_SEAT = registerCustomBlock("black_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(Blocks.BLACK_WOOL).strength(0.4f));
-    public static final Block WHITE_SEAT = registerCustomBlock("white_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL).strength(0.4f));
+    public static final Block RED_SEAT = registerCustomBlock("red_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.RED_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.red()
+             
+            *///?}
+    ).strength(0.4f));
+    public static final Block ORANGE_SEAT = registerCustomBlock("orange_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.ORANGE_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.orange()
+             
+            *///?}
+    ).strength(0.4f));
+    public static final Block YELLOW_SEAT = registerCustomBlock("yellow_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.YELLOW_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.yellow()
+             
+            *///?}
+    ).strength(0.4f));
+    public static final Block LIME_SEAT = registerCustomBlock("lime_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.LIME_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.lime()
+             
+            *///?}
+    ).strength(0.4f));
+    public static final Block GREEN_SEAT = registerCustomBlock("green_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.GREEN_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.green()
+             
+            *///?}
+    ).strength(0.4f));
+    public static final Block CYAN_SEAT = registerCustomBlock("cyan_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.CYAN_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.cyan()
+             
+            *///?}
+    ).strength(0.4f));
+    public static final Block LIGHT_BLUE_SEAT = registerCustomBlock("light_blue_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.LIGHT_BLUE_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.lightBlue()
+             
+            *///?}
+    ).strength(0.4f));
+    public static final Block BLUE_SEAT = registerCustomBlock("blue_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.BLUE_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.blue()
+             
+            *///?}
+    ).strength(0.4f));
+    public static final Block PINK_SEAT = registerCustomBlock("pink_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.PINK_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.pink()
+             
+            *///?}
+    ).strength(0.4f));
+    public static final Block MAGENTA_SEAT = registerCustomBlock("magenta_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.MAGENTA_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.magenta()
+             
+            *///?}
+    ).strength(0.4f));
+    public static final Block PURPLE_SEAT = registerCustomBlock("purple_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.PURPLE_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.purple()
+             
+            *///?}
+    ).strength(0.4f));
+    public static final Block BROWN_SEAT = registerCustomBlock("brown_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.BROWN_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.brown()
+             
+            *///?}
+    ).strength(0.4f));
+    public static final Block LIGHT_GRAY_SEAT = registerCustomBlock("light_gray_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.LIGHT_GRAY_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.lightGray()
+             
+            *///?}
+    ).strength(0.4f));
+    public static final Block GRAY_SEAT = registerCustomBlock("gray_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.GRAY_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.gray()
+             
+            *///?}
+    ).strength(0.4f));
+    public static final Block BLACK_SEAT = registerCustomBlock("black_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.BLACK_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.black()
+             
+            *///?}
+    ).strength(0.4f));
+    public static final Block WHITE_SEAT = registerCustomBlock("white_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.WHITE_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.white()
+             
+            *///?}
+    ).strength(0.4f));
 
     public static final Block ABERRANT = registerBlock("aberrant",  ABS_BRICKS);
     public static final Block ABERRANT_SEA_LANTERN = registerBlock("aberrant_sea_lantern",  ABS_SEA_LANTERN);
@@ -491,34 +621,106 @@ public class ModBlocks {
     public static final Block ABERRANT_RED_CONCRETE_STAIRS = registerCustomBlock("aberrant_red_concrete_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_RED_CONCRETE.defaultBlockState(), ABS_CONCRETE), ABS_CONCRETE);
     public static final Block ABERRANT_RED_CONCRETE_SLAB = registerCustomBlock("aberrant_red_concrete_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_CONCRETE), ABS_CONCRETE);
     public static final Block ABERRANT_RED_CONCRETE_WALL = registerCustomBlock("aberrant_red_concrete_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_CONCRETE), ABS_CONCRETE);
-    public static final Block ABERRANT_RED_CONCRETE_POWER = registerCustomBlock("aberrant_red_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_RED_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.RED_CONCRETE_POWDER));
+    public static final Block ABERRANT_RED_CONCRETE_POWER = registerCustomBlock("aberrant_red_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_RED_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.RED_CONCRETE_POWDER
+            //?} else {
+            
+            /*Blocks.CONCRETE_POWDER.red()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_RED_TERRACOTTA = registerBlock("aberrant_red_terracotta", ABS_TERRACOTA);
     public static final Block ABERRANT_RED_TERRACOTTA_STAIRS = registerCustomBlock("aberrant_red_terracotta_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_RED_TERRACOTTA.defaultBlockState(), ABS_TERRACOTA), ABS_TERRACOTA);
     public static final Block ABERRANT_RED_TERRACOTTA_SLAB = registerCustomBlock("aberrant_red_terracotta_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_TERRACOTA), ABS_TERRACOTA);
     public static final Block ABERRANT_RED_TERRACOTTA_WALL = registerCustomBlock("aberrant_red_terracotta_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_TERRACOTA), ABS_TERRACOTA);
-    public static final Block ABERRANT_RED_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_red_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.RED_GLAZED_TERRACOTTA));
+    public static final Block ABERRANT_RED_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_red_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.RED_GLAZED_TERRACOTTA
+            //?} else {
+            
+            /*Blocks.GLAZED_TERRACOTTA.red()
+             
+            *///?}
+    ));
 
     public static final Block ABERRANT_ORANGE_WOOL = registerCustomBlock("aberrant_orange_wool", Block::new, ABS_WOOL);
     public static final Block ABERRANT_ORANGE_WOOL_STAIRS = registerCustomBlock("aberrant_orange_wool_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_ORANGE_WOOL.defaultBlockState(), ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_ORANGE_WOOL_SLAB = registerCustomBlock("aberrant_orange_wool_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_ORANGE_SEAT = registerCustomBlock("aberrant_orange_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(ModBlocks.ABERRANT_ORANGE_WOOL).strength(0.4f));
-    public static final Block ABERRANT_ORANGE_CONCRETE = registerCustomBlock("aberrant_orange_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.ORANGE_CONCRETE));
+    public static final Block ABERRANT_ORANGE_CONCRETE = registerCustomBlock("aberrant_orange_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.ORANGE_CONCRETE
+            //?} else {
+            
+            /*Blocks.CONCRETE.orange()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_ORANGE_CONCRETE_STAIRS = registerCustomBlock("aberrant_orange_concrete_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_ORANGE_CONCRETE.defaultBlockState(), ABS_CONCRETE), ABS_CONCRETE);
     public static final Block ABERRANT_ORANGE_CONCRETE_SLAB = registerCustomBlock("aberrant_orange_concrete_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_CONCRETE), ABS_CONCRETE);
     public static final Block ABERRANT_ORANGE_CONCRETE_WALL = registerCustomBlock("aberrant_orange_concrete_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_CONCRETE), ABS_CONCRETE);
-    public static final Block ABERRANT_ORANGE_CONCRETE_POWER = registerCustomBlock("aberrant_orange_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_ORANGE_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.ORANGE_CONCRETE_POWDER));
+    public static final Block ABERRANT_ORANGE_CONCRETE_POWER = registerCustomBlock("aberrant_orange_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_ORANGE_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.ORANGE_CONCRETE_POWDER
+            //?} else {
+            
+            /*Blocks.CONCRETE_POWDER.orange()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_ORANGE_TERRACOTTA = registerBlock("aberrant_orange_terracotta", ABS_TERRACOTA);
     public static final Block ABERRANT_ORANGE_TERRACOTTA_STAIRS = registerCustomBlock("aberrant_orange_terracotta_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_ORANGE_TERRACOTTA.defaultBlockState(), ABS_TERRACOTA), ABS_TERRACOTA);
     public static final Block ABERRANT_ORANGE_TERRACOTTA_SLAB = registerCustomBlock("aberrant_orange_terracotta_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_TERRACOTA), ABS_TERRACOTA);
     public static final Block ABERRANT_ORANGE_TERRACOTTA_WALL = registerCustomBlock("aberrant_orange_terracotta_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_TERRACOTA), ABS_TERRACOTA);
-    public static final Block ABERRANT_ORANGE_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_orange_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.ORANGE_GLAZED_TERRACOTTA));
+    public static final Block ABERRANT_ORANGE_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_orange_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.ORANGE_GLAZED_TERRACOTTA
+            //?} else {
+            
+            /*Blocks.GLAZED_TERRACOTTA.orange()
+             
+            *///?}
+    ));
 
-    public static final Block ABERRANT_YELLOW_WOOL = registerCustomBlock("aberrant_yellow_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.YELLOW_WOOL));
+    public static final Block ABERRANT_YELLOW_WOOL = registerCustomBlock("aberrant_yellow_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.YELLOW_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.yellow()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_YELLOW_SEAT = registerCustomBlock("aberrant_yellow_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(ModBlocks.ABERRANT_YELLOW_WOOL).strength(0.4f));
-    public static final Block ABERRANT_YELLOW_CONCRETE = registerCustomBlock("aberrant_yellow_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.YELLOW_CONCRETE));
-    public static final Block ABERRANT_YELLOW_CONCRETE_POWER = registerCustomBlock("aberrant_yellow_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_YELLOW_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.YELLOW_CONCRETE_POWDER));
+    public static final Block ABERRANT_YELLOW_CONCRETE = registerCustomBlock("aberrant_yellow_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.YELLOW_CONCRETE
+            //?} else {
+            
+            /*Blocks.CONCRETE.yellow()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_YELLOW_CONCRETE_POWER = registerCustomBlock("aberrant_yellow_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_YELLOW_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.YELLOW_CONCRETE_POWDER
+            //?} else {
+            
+            /*Blocks.CONCRETE_POWDER.yellow()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_YELLOW_TERRACOTTA = registerBlock("aberrant_yellow_terracotta", ABS_TERRACOTA);
-    public static final Block ABERRANT_YELLOW_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_yellow_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.YELLOW_GLAZED_TERRACOTTA));
+    public static final Block ABERRANT_YELLOW_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_yellow_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.YELLOW_GLAZED_TERRACOTTA
+            //?} else {
+            
+            /*Blocks.GLAZED_TERRACOTTA.yellow()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_YELLOW_WOOL_STAIRS = registerCustomBlock("aberrant_yellow_wool_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_YELLOW_WOOL.defaultBlockState(), ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_YELLOW_WOOL_SLAB = registerCustomBlock("aberrant_yellow_wool_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_YELLOW_CONCRETE_STAIRS = registerCustomBlock("aberrant_yellow_concrete_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_YELLOW_CONCRETE.defaultBlockState(), ABS_CONCRETE), ABS_CONCRETE);
@@ -528,12 +730,44 @@ public class ModBlocks {
     public static final Block ABERRANT_YELLOW_TERRACOTTA_SLAB = registerCustomBlock("aberrant_yellow_terracotta_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_TERRACOTA), ABS_TERRACOTA);
     public static final Block ABERRANT_YELLOW_TERRACOTTA_WALL = registerCustomBlock("aberrant_yellow_terracotta_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_TERRACOTA), ABS_TERRACOTA);
 
-    public static final Block ABERRANT_LIME_WOOL = registerCustomBlock("aberrant_lime_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LIME_WOOL));
+    public static final Block ABERRANT_LIME_WOOL = registerCustomBlock("aberrant_lime_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.LIME_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.lime()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_LIME_SEAT = registerCustomBlock("aberrant_lime_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(ModBlocks.ABERRANT_LIME_WOOL).strength(0.4f));
-    public static final Block ABERRANT_LIME_CONCRETE = registerCustomBlock("aberrant_lime_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LIME_CONCRETE));
-    public static final Block ABERRANT_LIME_CONCRETE_POWER = registerCustomBlock("aberrant_lime_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_LIME_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.LIME_CONCRETE_POWDER));
+    public static final Block ABERRANT_LIME_CONCRETE = registerCustomBlock("aberrant_lime_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.LIME_CONCRETE
+            //?} else {
+            
+            /*Blocks.CONCRETE.lime()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_LIME_CONCRETE_POWER = registerCustomBlock("aberrant_lime_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_LIME_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.LIME_CONCRETE_POWDER
+            //?} else {
+            
+            /*Blocks.CONCRETE_POWDER.lime()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_LIME_TERRACOTTA = registerBlock("aberrant_lime_terracotta", ABS_TERRACOTA);
-    public static final Block ABERRANT_LIME_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_lime_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LIME_GLAZED_TERRACOTTA));
+    public static final Block ABERRANT_LIME_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_lime_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.LIME_GLAZED_TERRACOTTA
+            //?} else {
+            
+            /*Blocks.GLAZED_TERRACOTTA.lime()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_LIME_WOOL_STAIRS = registerCustomBlock("aberrant_lime_wool_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_LIME_WOOL.defaultBlockState(), ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_LIME_WOOL_SLAB = registerCustomBlock("aberrant_lime_wool_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_LIME_CONCRETE_STAIRS = registerCustomBlock("aberrant_lime_concrete_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_LIME_CONCRETE.defaultBlockState(), ABS_CONCRETE), ABS_CONCRETE);
@@ -543,12 +777,44 @@ public class ModBlocks {
     public static final Block ABERRANT_LIME_TERRACOTTA_SLAB = registerCustomBlock("aberrant_lime_terracotta_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_TERRACOTA), ABS_TERRACOTA);
     public static final Block ABERRANT_LIME_TERRACOTTA_WALL = registerCustomBlock("aberrant_lime_terracotta_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_TERRACOTA), ABS_TERRACOTA);
 
-    public static final Block ABERRANT_GREEN_WOOL = registerCustomBlock("aberrant_green_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GREEN_WOOL));
+    public static final Block ABERRANT_GREEN_WOOL = registerCustomBlock("aberrant_green_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.GREEN_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.green()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_GREEN_SEAT = registerCustomBlock("aberrant_green_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(ModBlocks.ABERRANT_GREEN_WOOL).strength(0.4f));
-    public static final Block ABERRANT_GREEN_CONCRETE = registerCustomBlock("aberrant_green_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GREEN_CONCRETE));
-    public static final Block ABERRANT_GREEN_CONCRETE_POWER = registerCustomBlock("aberrant_green_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_GREEN_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.GREEN_CONCRETE_POWDER));
+    public static final Block ABERRANT_GREEN_CONCRETE = registerCustomBlock("aberrant_green_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.GREEN_CONCRETE
+            //?} else {
+            
+            /*Blocks.CONCRETE.green()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_GREEN_CONCRETE_POWER = registerCustomBlock("aberrant_green_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_GREEN_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.GREEN_CONCRETE_POWDER
+            //?} else {
+            
+            /*Blocks.CONCRETE_POWDER.green()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_GREEN_TERRACOTTA = registerBlock("aberrant_green_terracotta", ABS_TERRACOTA);
-    public static final Block ABERRANT_GREEN_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_green_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GREEN_GLAZED_TERRACOTTA));
+    public static final Block ABERRANT_GREEN_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_green_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.GREEN_GLAZED_TERRACOTTA
+            //?} else {
+            
+            /*Blocks.GLAZED_TERRACOTTA.green()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_GREEN_WOOL_STAIRS = registerCustomBlock("aberrant_green_wool_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_GREEN_WOOL.defaultBlockState(), ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_GREEN_WOOL_SLAB = registerCustomBlock("aberrant_green_wool_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_GREEN_CONCRETE_STAIRS = registerCustomBlock("aberrant_green_concrete_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_GREEN_CONCRETE.defaultBlockState(), ABS_CONCRETE), ABS_CONCRETE);
@@ -558,12 +824,44 @@ public class ModBlocks {
     public static final Block ABERRANT_GREEN_TERRACOTTA_SLAB = registerCustomBlock("aberrant_green_terracotta_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_TERRACOTA), ABS_TERRACOTA);
     public static final Block ABERRANT_GREEN_TERRACOTTA_WALL = registerCustomBlock("aberrant_green_terracotta_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_TERRACOTA), ABS_TERRACOTA);
 
-    public static final Block ABERRANT_CYAN_WOOL = registerCustomBlock("aberrant_cyan_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CYAN_WOOL));
+    public static final Block ABERRANT_CYAN_WOOL = registerCustomBlock("aberrant_cyan_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.GREEN_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.green()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_CYAN_SEAT = registerCustomBlock("aberrant_cyan_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(ModBlocks.ABERRANT_CYAN_WOOL).strength(0.4f));
-    public static final Block ABERRANT_CYAN_CONCRETE = registerCustomBlock("aberrant_cyan_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CYAN_CONCRETE));
-    public static final Block ABERRANT_CYAN_CONCRETE_POWER = registerCustomBlock("aberrant_cyan_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_CYAN_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.CYAN_CONCRETE_POWDER));
+    public static final Block ABERRANT_CYAN_CONCRETE = registerCustomBlock("aberrant_cyan_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.CYAN_CONCRETE
+            //?} else {
+            
+            /*Blocks.CONCRETE.cyan()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_CYAN_CONCRETE_POWER = registerCustomBlock("aberrant_cyan_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_CYAN_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.CYAN_CONCRETE_POWDER
+            //?} else {
+            
+            /*Blocks.CONCRETE_POWDER.cyan()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_CYAN_TERRACOTTA = registerBlock("aberrant_cyan_terracotta", ABS_TERRACOTA);
-    public static final Block ABERRANT_CYAN_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_cyan_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CYAN_GLAZED_TERRACOTTA));
+    public static final Block ABERRANT_CYAN_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_cyan_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.CYAN_GLAZED_TERRACOTTA
+            //?} else {
+            
+            /*Blocks.GLAZED_TERRACOTTA.cyan()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_CYAN_WOOL_STAIRS = registerCustomBlock("aberrant_cyan_wool_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_CYAN_WOOL.defaultBlockState(), ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_CYAN_WOOL_SLAB = registerCustomBlock("aberrant_cyan_wool_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_CYAN_CONCRETE_STAIRS = registerCustomBlock("aberrant_cyan_concrete_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_CYAN_CONCRETE.defaultBlockState(), ABS_CONCRETE), ABS_CONCRETE);
@@ -573,12 +871,44 @@ public class ModBlocks {
     public static final Block ABERRANT_CYAN_TERRACOTTA_SLAB = registerCustomBlock("aberrant_cyan_terracotta_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_TERRACOTA), ABS_TERRACOTA);
     public static final Block ABERRANT_CYAN_TERRACOTTA_WALL = registerCustomBlock("aberrant_cyan_terracotta_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_TERRACOTA), ABS_TERRACOTA);
 
-    public static final Block ABERRANT_LIGHT_BLUE_WOOL = registerCustomBlock("aberrant_light_blue_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LIGHT_BLUE_WOOL));
+    public static final Block ABERRANT_LIGHT_BLUE_WOOL = registerCustomBlock("aberrant_light_blue_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.LIGHT_BLUE_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.lightBlue()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_LIGHT_BLUE_SEAT = registerCustomBlock("aberrant_light_blue_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(ModBlocks.ABERRANT_LIGHT_BLUE_WOOL).strength(0.4f));
-    public static final Block ABERRANT_LIGHT_BLUE_CONCRETE = registerCustomBlock("aberrant_light_blue_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LIGHT_BLUE_CONCRETE));
-    public static final Block ABERRANT_LIGHT_BLUE_CONCRETE_POWER = registerCustomBlock("aberrant_light_blue_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_LIGHT_BLUE_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.LIGHT_BLUE_CONCRETE_POWDER));
+    public static final Block ABERRANT_LIGHT_BLUE_CONCRETE = registerCustomBlock("aberrant_light_blue_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.LIGHT_BLUE_CONCRETE
+            //?} else {
+            
+            /*Blocks.CONCRETE.lightBlue()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_LIGHT_BLUE_CONCRETE_POWER = registerCustomBlock("aberrant_light_blue_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_LIGHT_BLUE_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.LIGHT_BLUE_CONCRETE_POWDER
+            //?} else {
+            
+            /*Blocks.CONCRETE_POWDER.lightBlue()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_LIGHT_BLUE_TERRACOTTA = registerBlock("aberrant_light_blue_terracotta", ABS_TERRACOTA);
-    public static final Block ABERRANT_LIGHT_BLUE_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_light_blue_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LIGHT_BLUE_GLAZED_TERRACOTTA));
+    public static final Block ABERRANT_LIGHT_BLUE_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_light_blue_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.LIGHT_BLUE_GLAZED_TERRACOTTA
+            //?} else {
+            
+            /*Blocks.GLAZED_TERRACOTTA.lightBlue()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_LIGHT_BLUE_WOOL_STAIRS = registerCustomBlock("aberrant_light_blue_wool_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_LIGHT_BLUE_WOOL.defaultBlockState(), ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_LIGHT_BLUE_WOOL_SLAB = registerCustomBlock("aberrant_light_blue_wool_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_LIGHT_BLUE_CONCRETE_STAIRS = registerCustomBlock("aberrant_light_blue_concrete_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_LIGHT_BLUE_CONCRETE.defaultBlockState(), ABS_CONCRETE), ABS_CONCRETE);
@@ -588,12 +918,44 @@ public class ModBlocks {
     public static final Block ABERRANT_LIGHT_BLUE_TERRACOTTA_SLAB = registerCustomBlock("aberrant_light_blue_terracotta_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_TERRACOTA), ABS_TERRACOTA);
     public static final Block ABERRANT_LIGHT_BLUE_TERRACOTTA_WALL = registerCustomBlock("aberrant_light_blue_terracotta_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_TERRACOTA), ABS_TERRACOTA);
 
-    public static final Block ABERRANT_BLUE_WOOL = registerCustomBlock("aberrant_blue_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BLUE_WOOL));
+    public static final Block ABERRANT_BLUE_WOOL = registerCustomBlock("aberrant_blue_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.BLUE_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.blue()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_BLUE_SEAT = registerCustomBlock("aberrant_blue_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(ModBlocks.ABERRANT_BLUE_WOOL).strength(0.4f));
-    public static final Block ABERRANT_BLUE_CONCRETE = registerCustomBlock("aberrant_blue_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BLUE_CONCRETE));
-    public static final Block ABERRANT_BLUE_CONCRETE_POWER = registerCustomBlock("aberrant_blue_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_BLUE_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.BLUE_CONCRETE_POWDER));
+    public static final Block ABERRANT_BLUE_CONCRETE = registerCustomBlock("aberrant_blue_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.BLUE_CONCRETE
+            //?} else {
+            
+            /*Blocks.CONCRETE.blue()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_BLUE_CONCRETE_POWER = registerCustomBlock("aberrant_blue_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_BLUE_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.BLUE_CONCRETE_POWDER
+            //?} else {
+            
+            /*Blocks.CONCRETE_POWDER.blue()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_BLUE_TERRACOTTA = registerBlock("aberrant_blue_terracotta", ABS_TERRACOTA);
-    public static final Block ABERRANT_BLUE_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_blue_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BLUE_GLAZED_TERRACOTTA));
+    public static final Block ABERRANT_BLUE_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_blue_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.BLUE_GLAZED_TERRACOTTA
+            //?} else {
+            
+            /*Blocks.GLAZED_TERRACOTTA.blue()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_BLUE_WOOL_STAIRS = registerCustomBlock("aberrant_blue_wool_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_BLUE_WOOL.defaultBlockState(), ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_BLUE_WOOL_SLAB = registerCustomBlock("aberrant_blue_wool_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_BLUE_CONCRETE_STAIRS = registerCustomBlock("aberrant_blue_concrete_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_BLUE_CONCRETE.defaultBlockState(), ABS_CONCRETE), ABS_CONCRETE);
@@ -603,12 +965,44 @@ public class ModBlocks {
     public static final Block ABERRANT_BLUE_TERRACOTTA_SLAB = registerCustomBlock("aberrant_blue_terracotta_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_TERRACOTA), ABS_TERRACOTA);
     public static final Block ABERRANT_BLUE_TERRACOTTA_WALL = registerCustomBlock("aberrant_blue_terracotta_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_TERRACOTA), ABS_TERRACOTA);
 
-    public static final Block ABERRANT_PINK_WOOL = registerCustomBlock("aberrant_pink_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_WOOL));
+    public static final Block ABERRANT_PINK_WOOL = registerCustomBlock("aberrant_pink_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.PINK_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.pink()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_PINK_SEAT = registerCustomBlock("aberrant_pink_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(ModBlocks.ABERRANT_PINK_WOOL).strength(0.4f));
-    public static final Block ABERRANT_PINK_CONCRETE = registerCustomBlock("aberrant_pink_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_CONCRETE));
-    public static final Block ABERRANT_PINK_CONCRETE_POWER = registerCustomBlock("aberrant_pink_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_PINK_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_CONCRETE_POWDER));
+    public static final Block ABERRANT_PINK_CONCRETE = registerCustomBlock("aberrant_pink_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.PINK_CONCRETE
+            //?} else {
+            
+            /*Blocks.CONCRETE.pink()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_PINK_CONCRETE_POWER = registerCustomBlock("aberrant_pink_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_PINK_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.PINK_CONCRETE_POWDER
+            //?} else {
+            
+            /*Blocks.CONCRETE_POWDER.pink()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_PINK_TERRACOTTA = registerBlock("aberrant_pink_terracotta", ABS_TERRACOTA);
-    public static final Block ABERRANT_PINK_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_pink_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_GLAZED_TERRACOTTA));
+    public static final Block ABERRANT_PINK_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_pink_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.PINK_GLAZED_TERRACOTTA
+            //?} else {
+            
+            /*Blocks.GLAZED_TERRACOTTA.pink()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_PINK_WOOL_STAIRS = registerCustomBlock("aberrant_pink_wool_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_PINK_WOOL.defaultBlockState(), ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_PINK_WOOL_SLAB = registerCustomBlock("aberrant_pink_wool_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_PINK_CONCRETE_STAIRS = registerCustomBlock("aberrant_pink_concrete_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_PINK_CONCRETE.defaultBlockState(), ABS_CONCRETE), ABS_CONCRETE);
@@ -618,12 +1012,44 @@ public class ModBlocks {
     public static final Block ABERRANT_PINK_TERRACOTTA_SLAB = registerCustomBlock("aberrant_pink_terracotta_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_TERRACOTA), ABS_TERRACOTA);
     public static final Block ABERRANT_PINK_TERRACOTTA_WALL = registerCustomBlock("aberrant_pink_terracotta_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_TERRACOTA), ABS_TERRACOTA);
 
-    public static final Block ABERRANT_MAGENTA_WOOL = registerCustomBlock("aberrant_magenta_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.MAGENTA_WOOL));
+    public static final Block ABERRANT_MAGENTA_WOOL = registerCustomBlock("aberrant_magenta_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.MAGENTA_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.magenta()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_MAGENTA_SEAT = registerCustomBlock("aberrant_magenta_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(ModBlocks.ABERRANT_MAGENTA_WOOL).strength(0.4f));
-    public static final Block ABERRANT_MAGENTA_CONCRETE = registerCustomBlock("aberrant_magenta_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.MAGENTA_CONCRETE));
-    public static final Block ABERRANT_MAGENTA_CONCRETE_POWER = registerCustomBlock("aberrant_magenta_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_MAGENTA_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.MAGENTA_CONCRETE_POWDER));
+    public static final Block ABERRANT_MAGENTA_CONCRETE = registerCustomBlock("aberrant_magenta_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.MAGENTA_CONCRETE
+            //?} else {
+            
+            /*Blocks.CONCRETE.magenta()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_MAGENTA_CONCRETE_POWER = registerCustomBlock("aberrant_magenta_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_MAGENTA_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.MAGENTA_CONCRETE_POWDER
+            //?} else {
+            
+            /*Blocks.CONCRETE_POWDER.magenta()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_MAGENTA_TERRACOTTA = registerBlock("aberrant_magenta_terracotta", ABS_TERRACOTA);
-    public static final Block ABERRANT_MAGENTA_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_magenta_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.MAGENTA_GLAZED_TERRACOTTA));
+    public static final Block ABERRANT_MAGENTA_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_magenta_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.MAGENTA_GLAZED_TERRACOTTA
+            //?} else {
+            
+            /*Blocks.GLAZED_TERRACOTTA.magenta()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_MAGENTA_WOOL_STAIRS = registerCustomBlock("aberrant_magenta_wool_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_MAGENTA_WOOL.defaultBlockState(), ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_MAGENTA_WOOL_SLAB = registerCustomBlock("aberrant_magenta_wool_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_MAGENTA_CONCRETE_STAIRS = registerCustomBlock("aberrant_magenta_concrete_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_MAGENTA_CONCRETE.defaultBlockState(), ABS_CONCRETE), ABS_CONCRETE);
@@ -633,12 +1059,44 @@ public class ModBlocks {
     public static final Block ABERRANT_MAGENTA_TERRACOTTA_SLAB = registerCustomBlock("aberrant_magenta_terracotta_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_TERRACOTA), ABS_TERRACOTA);
     public static final Block ABERRANT_MAGENTA_TERRACOTTA_WALL = registerCustomBlock("aberrant_magenta_terracotta_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_TERRACOTA), ABS_TERRACOTA);
 
-    public static final Block ABERRANT_PURPLE_WOOL = registerCustomBlock("aberrant_purple_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.PURPLE_WOOL));
+    public static final Block ABERRANT_PURPLE_WOOL = registerCustomBlock("aberrant_purple_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.PURPLE_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.purple()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_PURPLE_SEAT = registerCustomBlock("aberrant_purple_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(ModBlocks.ABERRANT_PURPLE_WOOL).strength(0.4f));
-    public static final Block ABERRANT_PURPLE_CONCRETE = registerCustomBlock("aberrant_purple_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.PURPLE_CONCRETE));
-    public static final Block ABERRANT_PURPLE_CONCRETE_POWER = registerCustomBlock("aberrant_purple_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_PURPLE_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.PURPLE_CONCRETE_POWDER));
+    public static final Block ABERRANT_PURPLE_CONCRETE = registerCustomBlock("aberrant_purple_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.PURPLE_CONCRETE
+            //?} else {
+            
+            /*Blocks.CONCRETE.purple()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_PURPLE_CONCRETE_POWER = registerCustomBlock("aberrant_purple_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_PURPLE_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.PURPLE_CONCRETE_POWDER
+            //?} else {
+            
+            /*Blocks.CONCRETE_POWDER.purple()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_PURPLE_TERRACOTTA = registerBlock("aberrant_purple_terracotta", ABS_TERRACOTA);
-    public static final Block ABERRANT_PURPLE_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_purple_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.PURPLE_GLAZED_TERRACOTTA));
+    public static final Block ABERRANT_PURPLE_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_purple_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.PURPLE_GLAZED_TERRACOTTA
+            //?} else {
+            
+            /*Blocks.GLAZED_TERRACOTTA.purple()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_PURPLE_WOOL_STAIRS = registerCustomBlock("aberrant_purple_wool_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_PURPLE_WOOL.defaultBlockState(), ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_PURPLE_WOOL_SLAB = registerCustomBlock("aberrant_purple_wool_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_PURPLE_CONCRETE_STAIRS = registerCustomBlock("aberrant_purple_concrete_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_PURPLE_CONCRETE.defaultBlockState(), ABS_CONCRETE), ABS_CONCRETE);
@@ -648,12 +1106,44 @@ public class ModBlocks {
     public static final Block ABERRANT_PURPLE_TERRACOTTA_SLAB = registerCustomBlock("aberrant_purple_terracotta_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_TERRACOTA), ABS_TERRACOTA);
     public static final Block ABERRANT_PURPLE_TERRACOTTA_WALL = registerCustomBlock("aberrant_purple_terracotta_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_TERRACOTA), ABS_TERRACOTA);
 
-    public static final Block ABERRANT_BROWN_WOOL = registerCustomBlock("aberrant_brown_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_WOOL));
+    public static final Block ABERRANT_BROWN_WOOL = registerCustomBlock("aberrant_brown_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.BROWN_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.brown()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_BROWN_SEAT = registerCustomBlock("aberrant_brown_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(ModBlocks.ABERRANT_BROWN_WOOL).strength(0.4f));
-    public static final Block ABERRANT_BROWN_CONCRETE = registerCustomBlock("aberrant_brown_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_CONCRETE));
-    public static final Block ABERRANT_BROWN_CONCRETE_POWER = registerCustomBlock("aberrant_brown_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_BROWN_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_CONCRETE_POWDER));
+    public static final Block ABERRANT_BROWN_CONCRETE = registerCustomBlock("aberrant_brown_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.BROWN_CONCRETE
+            //?} else {
+            
+            /*Blocks.CONCRETE.brown()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_BROWN_CONCRETE_POWER = registerCustomBlock("aberrant_brown_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_BROWN_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.BROWN_CONCRETE_POWDER
+            //?} else {
+            
+            /*Blocks.CONCRETE_POWDER.brown()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_BROWN_TERRACOTTA = registerBlock("aberrant_brown_terracotta", ABS_TERRACOTA);
-    public static final Block ABERRANT_BROWN_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_brown_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_GLAZED_TERRACOTTA));
+    public static final Block ABERRANT_BROWN_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_brown_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.BROWN_GLAZED_TERRACOTTA
+            //?} else {
+            
+            /*Blocks.GLAZED_TERRACOTTA.brown()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_BROWN_WOOL_STAIRS = registerCustomBlock("aberrant_brown_wool_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_BROWN_WOOL.defaultBlockState(), ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_BROWN_WOOL_SLAB = registerCustomBlock("aberrant_brown_wool_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_BROWN_CONCRETE_STAIRS = registerCustomBlock("aberrant_brown_concrete_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_BROWN_CONCRETE.defaultBlockState(), ABS_CONCRETE), ABS_CONCRETE);
@@ -663,12 +1153,44 @@ public class ModBlocks {
     public static final Block ABERRANT_BROWN_TERRACOTTA_SLAB = registerCustomBlock("aberrant_brown_terracotta_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_TERRACOTA), ABS_TERRACOTA);
     public static final Block ABERRANT_BROWN_TERRACOTTA_WALL = registerCustomBlock("aberrant_brown_terracotta_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_TERRACOTA), ABS_TERRACOTA);
 
-    public static final Block ABERRANT_BLACK_WOOL = registerCustomBlock("aberrant_black_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BLACK_WOOL));
+    public static final Block ABERRANT_BLACK_WOOL = registerCustomBlock("aberrant_black_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.BLACK_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.black()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_BLACK_SEAT = registerCustomBlock("aberrant_black_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(ModBlocks.ABERRANT_BLACK_WOOL).strength(0.4f));
-    public static final Block ABERRANT_BLACK_CONCRETE = registerCustomBlock("aberrant_black_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BLACK_CONCRETE));
-    public static final Block ABERRANT_BLACK_CONCRETE_POWER = registerCustomBlock("aberrant_black_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_BLACK_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.BLACK_CONCRETE_POWDER));
+    public static final Block ABERRANT_BLACK_CONCRETE = registerCustomBlock("aberrant_black_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.BLACK_CONCRETE
+            //?} else {
+            
+            /*Blocks.CONCRETE.black()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_BLACK_CONCRETE_POWER = registerCustomBlock("aberrant_black_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_BLACK_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.BLACK_CONCRETE_POWDER
+            //?} else {
+            
+            /*Blocks.CONCRETE_POWDER.black()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_BLACK_TERRACOTTA = registerBlock("aberrant_black_terracotta", ABS_TERRACOTA);
-    public static final Block ABERRANT_BLACK_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_black_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BLACK_GLAZED_TERRACOTTA));
+    public static final Block ABERRANT_BLACK_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_black_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.BLACK_GLAZED_TERRACOTTA
+            //?} else {
+            
+            /*Blocks.GLAZED_TERRACOTTA.black()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_BLACK_WOOL_STAIRS = registerCustomBlock("aberrant_black_wool_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_BLACK_WOOL.defaultBlockState(), ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_BLACK_WOOL_SLAB = registerCustomBlock("aberrant_black_wool_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_BLACK_CONCRETE_STAIRS = registerCustomBlock("aberrant_black_concrete_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_BLACK_CONCRETE.defaultBlockState(), ABS_CONCRETE), ABS_CONCRETE);
@@ -678,12 +1200,44 @@ public class ModBlocks {
     public static final Block ABERRANT_BLACK_TERRACOTTA_SLAB = registerCustomBlock("aberrant_black_terracotta_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_TERRACOTA), ABS_TERRACOTA);
     public static final Block ABERRANT_BLACK_TERRACOTTA_WALL = registerCustomBlock("aberrant_black_terracotta_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_TERRACOTA), ABS_TERRACOTA);
 
-    public static final Block ABERRANT_GRAY_WOOL = registerCustomBlock("aberrant_gray_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GRAY_WOOL));
+    public static final Block ABERRANT_GRAY_WOOL = registerCustomBlock("aberrant_gray_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.GRAY_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.gray()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_GRAY_SEAT = registerCustomBlock("aberrant_gray_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(ModBlocks.ABERRANT_GRAY_WOOL).strength(0.4f));
-    public static final Block ABERRANT_GRAY_CONCRETE = registerCustomBlock("aberrant_gray_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GRAY_CONCRETE));
-    public static final Block ABERRANT_GRAY_CONCRETE_POWER = registerCustomBlock("aberrant_gray_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_GRAY_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.GRAY_CONCRETE_POWDER));
+    public static final Block ABERRANT_GRAY_CONCRETE = registerCustomBlock("aberrant_gray_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.GRAY_CONCRETE
+            //?} else {
+            
+            /*Blocks.CONCRETE.gray()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_GRAY_CONCRETE_POWER = registerCustomBlock("aberrant_gray_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_GRAY_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.GRAY_CONCRETE_POWDER
+            //?} else {
+            
+            /*Blocks.CONCRETE_POWDER.gray()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_GRAY_TERRACOTTA = registerBlock("aberrant_gray_terracotta", ABS_TERRACOTA);
-    public static final Block ABERRANT_GRAY_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_gray_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GRAY_GLAZED_TERRACOTTA));
+    public static final Block ABERRANT_GRAY_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_gray_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.GRAY_GLAZED_TERRACOTTA
+            //?} else {
+            
+            /*Blocks.GLAZED_TERRACOTTA.gray()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_GRAY_WOOL_STAIRS = registerCustomBlock("aberrant_gray_wool_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_GRAY_WOOL.defaultBlockState(), ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_GRAY_WOOL_SLAB = registerCustomBlock("aberrant_gray_wool_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_GRAY_CONCRETE_STAIRS = registerCustomBlock("aberrant_gray_concrete_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_GRAY_CONCRETE.defaultBlockState(), ABS_CONCRETE), ABS_CONCRETE);
@@ -693,12 +1247,44 @@ public class ModBlocks {
     public static final Block ABERRANT_GRAY_TERRACOTTA_SLAB = registerCustomBlock("aberrant_gray_terracotta_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_TERRACOTA), ABS_TERRACOTA);
     public static final Block ABERRANT_GRAY_TERRACOTTA_WALL = registerCustomBlock("aberrant_gray_terracotta_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_TERRACOTA), ABS_TERRACOTA);
 
-    public static final Block ABERRANT_LIGHT_GRAY_WOOL = registerCustomBlock("aberrant_light_gray_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LIGHT_GRAY_WOOL));
+    public static final Block ABERRANT_LIGHT_GRAY_WOOL = registerCustomBlock("aberrant_light_gray_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.LIGHT_GRAY_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.lightGray()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_LIGHT_GRAY_SEAT = registerCustomBlock("aberrant_light_gray_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(ModBlocks.ABERRANT_LIGHT_GRAY_WOOL).strength(0.4f));
-    public static final Block ABERRANT_LIGHT_GRAY_CONCRETE = registerCustomBlock("aberrant_light_gray_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LIGHT_GRAY_CONCRETE));
-    public static final Block ABERRANT_LIGHT_GRAY_CONCRETE_POWER = registerCustomBlock("aberrant_light_gray_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_LIGHT_GRAY_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.LIGHT_GRAY_CONCRETE_POWDER));
+    public static final Block ABERRANT_LIGHT_GRAY_CONCRETE = registerCustomBlock("aberrant_light_gray_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.LIGHT_GRAY_CONCRETE
+            //?} else {
+            
+            /*Blocks.CONCRETE.lightGray()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_LIGHT_GRAY_CONCRETE_POWER = registerCustomBlock("aberrant_light_gray_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_LIGHT_GRAY_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.LIGHT_GRAY_CONCRETE_POWDER
+            //?} else {
+            
+            /*Blocks.CONCRETE_POWDER.lightGray()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_LIGHT_GRAY_TERRACOTTA = registerBlock("aberrant_light_gray_terracotta", ABS_TERRACOTA);
-    public static final Block ABERRANT_LIGHT_GRAY_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_light_gray_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LIGHT_GRAY_GLAZED_TERRACOTTA));
+    public static final Block ABERRANT_LIGHT_GRAY_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_light_gray_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.LIGHT_GRAY_GLAZED_TERRACOTTA
+            //?} else {
+            
+            /*Blocks.GLAZED_TERRACOTTA.lightGray()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_LIGHT_GRAY_WOOL_STAIRS = registerCustomBlock("aberrant_light_gray_wool_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_LIGHT_GRAY_WOOL.defaultBlockState(), ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_LIGHT_GRAY_WOOL_SLAB = registerCustomBlock("aberrant_light_gray_wool_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_LIGHT_GRAY_CONCRETE_STAIRS = registerCustomBlock("aberrant_light_gray_concrete_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_LIGHT_GRAY_CONCRETE.defaultBlockState(), ABS_CONCRETE), ABS_CONCRETE);
@@ -708,12 +1294,44 @@ public class ModBlocks {
     public static final Block ABERRANT_LIGHT_GRAY_TERRACOTTA_SLAB = registerCustomBlock("aberrant_light_gray_terracotta_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_TERRACOTA), ABS_TERRACOTA);
     public static final Block ABERRANT_LIGHT_GRAY_TERRACOTTA_WALL = registerCustomBlock("aberrant_light_gray_terracotta_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_TERRACOTA), ABS_TERRACOTA);
 
-    public static final Block ABERRANT_WHITE_WOOL = registerCustomBlock("aberrant_white_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL));
+    public static final Block ABERRANT_WHITE_WOOL = registerCustomBlock("aberrant_white_wool", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.WHITE_WOOL
+            //?} else {
+            
+            /*Blocks.WOOL.white()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_WHITE_SEAT = registerCustomBlock("aberrant_white_seat", settings -> new SeatBlock(settings.noOcclusion()), BlockBehaviour.Properties.ofFullCopy(ModBlocks.ABERRANT_WHITE_WOOL).strength(0.4f));
-    public static final Block ABERRANT_WHITE_CONCRETE = registerCustomBlock("aberrant_white_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_CONCRETE));
-    public static final Block ABERRANT_WHITE_CONCRETE_POWER = registerCustomBlock("aberrant_white_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_WHITE_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_CONCRETE_POWDER));
+    public static final Block ABERRANT_WHITE_CONCRETE = registerCustomBlock("aberrant_white_concrete", Block::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.WHITE_CONCRETE
+            //?} else {
+            
+            /*Blocks.CONCRETE.white()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_WHITE_CONCRETE_POWER = registerCustomBlock("aberrant_white_concrete_powder", settings -> new ConcretePowderBlock(ModBlocks.ABERRANT_WHITE_CONCRETE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.WHITE_CONCRETE_POWDER
+            //?} else {
+            
+            /*Blocks.CONCRETE_POWDER.white()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_WHITE_TERRACOTTA = registerBlock("aberrant_white_terracotta", ABS_TERRACOTA);
-    public static final Block ABERRANT_WHITE_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_white_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_GLAZED_TERRACOTTA));
+    public static final Block ABERRANT_WHITE_GLAZED_TERRACOTTA = registerCustomBlock("aberrant_white_glazed_terracotta", GlazedTerracottaBlock::new, BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.WHITE_GLAZED_TERRACOTTA
+            //?} else {
+            
+            /*Blocks.GLAZED_TERRACOTTA.white()
+             
+            *///?}
+    ));
     public static final Block ABERRANT_WHITE_WOOL_STAIRS = registerCustomBlock("aberrant_white_wool_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_WHITE_WOOL.defaultBlockState(), ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_WHITE_WOOL_SLAB = registerCustomBlock("aberrant_white_wool_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_WOOL), ABS_WOOL);
     public static final Block ABERRANT_WHITE_CONCRETE_STAIRS = registerCustomBlock("aberrant_white_concrete_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.ABERRANT_WHITE_CONCRETE.defaultBlockState(), ABS_CONCRETE), ABS_CONCRETE);
@@ -723,22 +1341,150 @@ public class ModBlocks {
     public static final Block ABERRANT_WHITE_TERRACOTTA_SLAB = registerCustomBlock("aberrant_white_terracotta_slab", (BlockBehaviour.Properties settings) -> new SlabBlock(ABS_TERRACOTA), ABS_TERRACOTA);
     public static final Block ABERRANT_WHITE_TERRACOTTA_WALL = registerCustomBlock("aberrant_white_terracotta_wall", (BlockBehaviour.Properties settings) -> new WallBlock(ABS_TERRACOTA), ABS_TERRACOTA);
 
-    public static final Block ABERRANT_RED_CARPET = registerCustomBlock("aberrant_red_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.RED, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.RED_CARPET));
-    public static final Block ABERRANT_ORANGE_CARPET = registerCustomBlock("aberrant_orange_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.ORANGE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.ORANGE_CARPET));
-    public static final Block ABERRANT_YELLOW_CARPET = registerCustomBlock("aberrant_yellow_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.YELLOW, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.YELLOW_CARPET));
-    public static final Block ABERRANT_LIME_CARPET = registerCustomBlock("aberrant_lime_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.LIME, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.LIME_CARPET));
-    public static final Block ABERRANT_GREEN_CARPET = registerCustomBlock("aberrant_green_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.GREEN, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.GREEN_CARPET));
-    public static final Block ABERRANT_CYAN_CARPET = registerCustomBlock("aberrant_cyan_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.CYAN, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.CYAN_CARPET));
-    public static final Block ABERRANT_LIGHT_BLUE_CARPET = registerCustomBlock("aberrant_light_blue_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.LIGHT_BLUE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.LIGHT_BLUE_CARPET));
-    public static final Block ABERRANT_BLUE_CARPET = registerCustomBlock("aberrant_blue_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.BLUE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.BLUE_CARPET));
-    public static final Block ABERRANT_PINK_CARPET = registerCustomBlock("aberrant_pink_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.PINK, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_CARPET));
-    public static final Block ABERRANT_MAGENTA_CARPET = registerCustomBlock("aberrant_magenta_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.MAGENTA, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.MAGENTA_CARPET));
-    public static final Block ABERRANT_PURPLE_CARPET = registerCustomBlock("aberrant_purple_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.PURPLE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.PURPLE_CARPET));
-    public static final Block ABERRANT_BROWN_CARPET = registerCustomBlock("aberrant_brown_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.BROWN, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_CARPET));
-    public static final Block ABERRANT_BLACK_CARPET = registerCustomBlock("aberrant_black_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.BLACK, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.BLACK_CARPET));
-    public static final Block ABERRANT_GRAY_CARPET = registerCustomBlock("aberrant_gray_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.GRAY, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.GRAY_CARPET));
-    public static final Block ABERRANT_LIGHT_GRAY_CARPET = registerCustomBlock("aberrant_light_gray_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.LIGHT_GRAY, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.LIGHT_GRAY_CARPET));
-    public static final Block ABERRANT_WHITE_CARPET = registerCustomBlock("aberrant_white_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.WHITE, settings), BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_CARPET));
+    public static final Block ABERRANT_RED_CARPET = registerCustomBlock("aberrant_red_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.RED, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.RED_CARPET
+            //?} else {
+            
+            /*Blocks.CARPET.red()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_ORANGE_CARPET = registerCustomBlock("aberrant_orange_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.ORANGE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.ORANGE_CARPET
+            //?} else {
+            
+            /*Blocks.CARPET.orange()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_YELLOW_CARPET = registerCustomBlock("aberrant_yellow_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.YELLOW, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.YELLOW_CARPET
+            //?} else {
+            
+            /*Blocks.CARPET.yellow()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_LIME_CARPET = registerCustomBlock("aberrant_lime_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.LIME, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.LIME_CARPET
+            //?} else {
+            
+            /*Blocks.CARPET.lime()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_GREEN_CARPET = registerCustomBlock("aberrant_green_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.GREEN, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.GREEN_CARPET
+            //?} else {
+            
+            /*Blocks.CARPET.green()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_CYAN_CARPET = registerCustomBlock("aberrant_cyan_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.CYAN, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.CYAN_CARPET
+            //?} else {
+            
+            /*Blocks.CARPET.cyan()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_LIGHT_BLUE_CARPET = registerCustomBlock("aberrant_light_blue_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.LIGHT_BLUE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.LIGHT_BLUE_CARPET
+            //?} else {
+            
+            /*Blocks.CARPET.lightBlue()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_BLUE_CARPET = registerCustomBlock("aberrant_blue_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.BLUE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.BLUE_CARPET
+            //?} else {
+            
+            /*Blocks.CARPET.blue()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_PINK_CARPET = registerCustomBlock("aberrant_pink_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.PINK, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.PINK_CARPET
+            //?} else {
+            
+            /*Blocks.CARPET.pink()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_MAGENTA_CARPET = registerCustomBlock("aberrant_magenta_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.MAGENTA, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.MAGENTA_CARPET
+            //?} else {
+            
+            /*Blocks.CARPET.magenta()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_PURPLE_CARPET = registerCustomBlock("aberrant_purple_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.PURPLE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.PURPLE_CARPET
+            //?} else {
+            
+            /*Blocks.CARPET.purple()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_BROWN_CARPET = registerCustomBlock("aberrant_brown_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.BROWN, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.BROWN_CARPET
+            //?} else {
+            
+            /*Blocks.CARPET.brown()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_BLACK_CARPET = registerCustomBlock("aberrant_black_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.BLACK, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.BLACK_CARPET
+            //?} else {
+            
+            /*Blocks.CARPET.black()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_GRAY_CARPET = registerCustomBlock("aberrant_gray_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.GRAY, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.GRAY_CARPET
+            //?} else {
+            
+            /*Blocks.CARPET.gray()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_LIGHT_GRAY_CARPET = registerCustomBlock("aberrant_light_gray_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.LIGHT_GRAY, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.LIGHT_GRAY_CARPET
+            //?} else {
+            
+            /*Blocks.CARPET.lightGray()
+             
+            *///?}
+    ));
+    public static final Block ABERRANT_WHITE_CARPET = registerCustomBlock("aberrant_white_carpet", (BlockBehaviour.Properties settings) -> new WoolCarpetBlock(DyeColor.WHITE, settings), BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.WHITE_CARPET
+            //?} else {
+            
+            /*Blocks.CARPET.white()
+             
+            *///?}
+    ));
 
     public static final Block BEETROOT_RESIN_BRICKS = registerBlock("beetroot_resin_bricks", ABS_BRICKS);
     public static final Block BEETROOT_RESIN_BRICKS_STAIRS = registerCustomBlock("beetroot_resin_bricks_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.BEETROOT_RESIN_BRICKS.defaultBlockState(), ABS_BRICKS), ABS_BRICKS);
@@ -1080,12 +1826,46 @@ public class ModBlocks {
     public static final Block NETHERITE_FENCE = registerCustomBlock("netherite_fence", FenceBlock::new,BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERITE_BLOCK));
 
     public static final BlockBehaviour.Properties ABS_COPPER_BARS = BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(SoundType.COPPER).noOcclusion();
-    public static final BlockBehaviour.Properties ABS_COPPER_TRAPDOOR = BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_TRAPDOOR);
-    public static final BlockBehaviour.Properties ABS_COPPER_GRATE = BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_GRATE);
-    public static final BlockBehaviour.Properties ABS_COPPER_DOOR = BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_DOOR);
+    public static final BlockBehaviour.Properties ABS_COPPER_TRAPDOOR = BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.COPPER_TRAPDOOR);
+            //?} else {
+            
+            /*Blocks.COPPER_TRAPDOOR.weathering().unaffected());
+             
+            *///?}
+    public static final BlockBehaviour.Properties ABS_COPPER_GRATE = BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.COPPER_GRATE);
+            //?} else {
+            
+            /*Blocks.COPPER_GRATE.weathering().unaffected());
+             
+            *///?}
+    public static final BlockBehaviour.Properties ABS_COPPER_DOOR = BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.COPPER_DOOR);
+            //?} else {
+            
+            /*Blocks.COPPER_DOOR.weathering().unaffected());
+             
+            *///?}
     public static final BlockBehaviour.Properties ABS_COPPER_CHAINS = BlockBehaviour.Properties.of().forceSolidOn().requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(SoundType.CHAIN).noOcclusion();
-    public static final BlockBehaviour.Properties ABS_COPPER_LANTERNS = BlockBehaviour.Properties.of().mapColor(MapColor.METAL).forceSolidOn().strength(3.5f).sound(SoundType.LANTERN).lightLevel(state -> 15).noOcclusion().pushReaction(PushReaction.DESTROY);
-    public static final BlockBehaviour.Properties ABS_COPPER_BULB = BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BULB);
+    public static final BlockBehaviour.Properties ABS_COPPER_LANTERNS = BlockBehaviour.Properties.of().mapColor(MapColor.METAL).forceSolidOn().strength(3.5f).sound(SoundType.LANTERN).lightLevel(state -> 15).noOcclusion().pushReaction(
+            //? if <26.3 {
+            PushReaction.DESTROY
+            //? } else {
+            /*PushReaction.POPPED
+            *///?}
+    );
+    public static final BlockBehaviour.Properties ABS_COPPER_BULB = BlockBehaviour.Properties.ofFullCopy(
+            //? if <26.2 {
+            Blocks.COPPER_BULB);
+            //?} else {
+            
+            /*Blocks.COPPER_BULB.weathering().unaffected());
+             
+            *///?}
 
     public static final Block ABERRANT_CUT_COPPER = registerCustomBlock("aberrant_cut_copper", (BlockBehaviour.Properties settings) -> new WeatheringCopperFullBlock(WeatheringCopper.WeatherState.UNAFFECTED, settings), ABS_COPPER_BLOCK);
     public static final Block ABERRANT_CUT_COPPER_STAIRS = registerCustomBlock("aberrant_cut_copper_stairs", (BlockBehaviour.Properties settings) -> new WeatheringCopperStairBlock(WeatheringCopper.WeatherState.UNAFFECTED, ABERRANT_CUT_COPPER.defaultBlockState(), settings), ABS_COPPER_BLOCK);
@@ -1096,9 +1876,19 @@ public class ModBlocks {
     public static final Block ABERRANT_COPPER_GRATE = registerCustomBlock("aberrant_copper_grate", (BlockBehaviour.Properties settings) -> new WeatheringCopperGrateBlock(WeatheringCopper.WeatherState.UNAFFECTED, settings), ABS_COPPER_GRATE);
     public static final Block ABERRANT_COPPER_DOOR = registerCustomBlock("aberrant_copper_door", (BlockBehaviour.Properties settings) -> new WeatheringCopperDoorBlock(BlockSetType.COPPER, WeatheringCopper.WeatherState.UNAFFECTED, settings), ABS_COPPER_DOOR);
     public static final Block ABERRANT_COPPER_BULB = registerCustomBlock("aberrant_copper_bulb", (BlockBehaviour.Properties settings) -> new WeatheringCopperBulbBlock(WeatheringCopper.WeatherState.UNAFFECTED, settings), ABS_COPPER_BULB);
+    //? if <26.2 {
     public static final WeatheringCopperBlocks ABERRANT_COPPER_BARS = WeatheringCopperBlocks.create("aberrant_copper_bars", ModBlocks::registerCustomBlock, IronBarsBlock::new, WeatheringCopperBarsBlock::new, oxidationLevel -> ABS_COPPER_BARS);
     public static final WeatheringCopperBlocks ABERRANT_COPPER_CHAINS = WeatheringCopperBlocks.create("aberrant_copper_chain", ModBlocks::registerCustomBlock, ChainBlock::new, WeatheringCopperChainBlock::new, oxidationLevel -> ABS_COPPER_CHAINS);
     public static final WeatheringCopperBlocks ABERRANT_COPPER_LANTERNS = WeatheringCopperBlocks.create("aberrant_copper_lantern", ModBlocks::registerCustomBlock, LanternBlock::new, WeatheringLanternBlock::new, oxidationLevel -> ABS_COPPER_LANTERNS);
+    //? } else {
+    /*private static WeatheringCopperCollection<BlockItemId> createSimpleCopper(String baseName) {
+        return WeatheringCopperCollection.prefixWithState(WeatheringCopperCollection.create(baseName))
+                .map(BlockItemId::create);
+    }
+    public static final WeatheringCopperCollection<Block> ABERRANT_COPPER_BARS = WeatheringCopperCollection.registerBlocks(createSimpleCopper("aberrant_copper_bars"), (a, b, c) -> registerCustomBlock(a.block().identifier().getPath(), b, c), (s, p) -> new IronBarsBlock(p), WeatheringCopperBarsBlock::new, oxidationLevel -> ABS_COPPER_BARS);
+    public static final WeatheringCopperCollection<Block> ABERRANT_COPPER_CHAINS = WeatheringCopperCollection.registerBlocks(createSimpleCopper("aberrant_copper_chain"), (a, b, c) -> registerCustomBlock(a.block().identifier().getPath(), b, c), (s, p) -> new ChainBlock(p), WeatheringCopperChainBlock::new, oxidationLevel -> ABS_COPPER_CHAINS);
+    public static final WeatheringCopperCollection<Block> ABERRANT_COPPER_LANTERNS = WeatheringCopperCollection.registerBlocks(createSimpleCopper("aberrant_copper_lantern"), (a, b, c) -> registerCustomBlock(a.block().identifier().getPath(), b, c), (s, p) -> new LanternBlock(p), WeatheringLanternBlock::new, oxidationLevel -> ABS_COPPER_LANTERNS);
+    *///?}
 
     public static final Block EXPOSED_ABERRANT_CUT_COPPER = registerCustomBlock("exposed_aberrant_cut_copper", (BlockBehaviour.Properties settings) -> new WeatheringCopperFullBlock(WeatheringCopper.WeatherState.EXPOSED, settings), ABS_COPPER_BLOCK);
     public static final Block EXPOSED_ABERRANT_CUT_COPPER_STAIRS = registerCustomBlock("exposed_aberrant_cut_copper_stairs", (BlockBehaviour.Properties settings) -> new WeatheringCopperStairBlock(WeatheringCopper.WeatherState.EXPOSED, ABERRANT_CUT_COPPER.defaultBlockState(), settings), ABS_COPPER_BLOCK);
@@ -1572,75 +2362,88 @@ public class ModBlocks {
 
     // making copper oxidize and able to be waxed
     private static void registerCopperBlocks() {
+        Map<Block, Block> oxidize = Map.ofEntries(
+                Map.entry(ModBlocks.ABERRANT_COPPER_BLOCK, ModBlocks.EXPOSED_ABERRANT_COPPER),
+                Map.entry(ModBlocks.EXPOSED_ABERRANT_COPPER, ModBlocks.WEATHERED_ABERRANT_COPPER),
+                Map.entry(ModBlocks.WEATHERED_ABERRANT_COPPER, ModBlocks.OXIDIZED_ABERRANT_COPPER),
+                Map.entry(ModBlocks.ABERRANT_CUT_COPPER, ModBlocks.EXPOSED_ABERRANT_CUT_COPPER),
+                Map.entry(ModBlocks.EXPOSED_ABERRANT_CUT_COPPER, ModBlocks.WEATHERED_ABERRANT_CUT_COPPER),
+                Map.entry(ModBlocks.WEATHERED_ABERRANT_CUT_COPPER, ModBlocks.OXIDIZED_ABERRANT_CUT_COPPER),
+                Map.entry(ModBlocks.ABERRANT_CHISELED_COPPER, ModBlocks.EXPOSED_ABERRANT_CHISELED_COPPER),
+                Map.entry(ModBlocks.EXPOSED_ABERRANT_CHISELED_COPPER, ModBlocks.WEATHERED_ABERRANT_CHISELED_COPPER),
+                Map.entry(ModBlocks.WEATHERED_ABERRANT_CHISELED_COPPER, ModBlocks.OXIDIZED_ABERRANT_CHISELED_COPPER),
+                Map.entry(ModBlocks.ABERRANT_CUT_COPPER_SLAB, ModBlocks.EXPOSED_ABERRANT_CUT_COPPER_SLAB),
+                Map.entry(ModBlocks.EXPOSED_ABERRANT_CUT_COPPER_SLAB, ModBlocks.WEATHERED_ABERRANT_CUT_COPPER_SLAB),
+                Map.entry(ModBlocks.WEATHERED_ABERRANT_CUT_COPPER_SLAB, ModBlocks.OXIDIZED_ABERRANT_CUT_COPPER_SLAB),
+                Map.entry(ModBlocks.ABERRANT_CUT_COPPER_STAIRS, ModBlocks.EXPOSED_ABERRANT_CUT_COPPER_STAIRS),
+                Map.entry(ModBlocks.EXPOSED_ABERRANT_CUT_COPPER_STAIRS, ModBlocks.WEATHERED_ABERRANT_CUT_COPPER_STAIRS),
+                Map.entry(ModBlocks.WEATHERED_ABERRANT_CUT_COPPER_STAIRS, ModBlocks.OXIDIZED_ABERRANT_CUT_COPPER_STAIRS),
+                Map.entry(ModBlocks.ABERRANT_COPPER_DOOR, ModBlocks.EXPOSED_ABERRANT_COPPER_DOOR),
+                Map.entry(ModBlocks.EXPOSED_ABERRANT_COPPER_DOOR, ModBlocks.WEATHERED_ABERRANT_COPPER_DOOR),
+                Map.entry(ModBlocks.WEATHERED_ABERRANT_COPPER_DOOR, ModBlocks.OXIDIZED_ABERRANT_COPPER_DOOR),
+                Map.entry(ModBlocks.ABERRANT_COPPER_TRAPDOOR, ModBlocks.EXPOSED_ABERRANT_COPPER_TRAPDOOR),
+                Map.entry(ModBlocks.EXPOSED_ABERRANT_COPPER_TRAPDOOR, ModBlocks.WEATHERED_ABERRANT_COPPER_TRAPDOOR),
+                Map.entry(ModBlocks.WEATHERED_ABERRANT_COPPER_TRAPDOOR, ModBlocks.OXIDIZED_ABERRANT_COPPER_TRAPDOOR),
+                Map.entry(ModBlocks.ABERRANT_COPPER_GRATE, ModBlocks.EXPOSED_ABERRANT_COPPER_GRATE),
+                Map.entry(ModBlocks.EXPOSED_ABERRANT_COPPER_GRATE, ModBlocks.WEATHERED_ABERRANT_COPPER_GRATE),
+                Map.entry(ModBlocks.WEATHERED_ABERRANT_COPPER_GRATE, ModBlocks.OXIDIZED_ABERRANT_COPPER_GRATE),
+                Map.entry(ModBlocks.ABERRANT_COPPER_BULB, ModBlocks.EXPOSED_ABERRANT_COPPER_BULB),
+                Map.entry(ModBlocks.EXPOSED_ABERRANT_COPPER_BULB, ModBlocks.WEATHERED_ABERRANT_COPPER_BULB),
+                Map.entry(ModBlocks.WEATHERED_ABERRANT_COPPER_BULB, ModBlocks.OXIDIZED_ABERRANT_COPPER_BULB)
+        );
+
+        Map<Block, Block> waxable = Map.ofEntries(
+                Map.entry(ModBlocks.ABERRANT_CUT_COPPER, ModBlocks.WAXED_ABERRANT_CUT_COPPER),
+                Map.entry(ModBlocks.ABERRANT_CUT_COPPER_STAIRS, ModBlocks.WAXED_ABERRANT_CUT_COPPER_STAIRS),
+                Map.entry(ModBlocks.ABERRANT_CUT_COPPER_SLAB, ModBlocks.WAXED_ABERRANT_CUT_COPPER_SLAB),
+                Map.entry(ModBlocks.ABERRANT_CHISELED_COPPER, ModBlocks.WAXED_ABERRANT_CHISELED_COPPER),
+                Map.entry(ModBlocks.ABERRANT_COPPER_BLOCK, ModBlocks.WAXED_ABERRANT_COPPER_BLOCK),
+                Map.entry(ModBlocks.ABERRANT_COPPER_TRAPDOOR, ModBlocks.WAXED_ABERRANT_COPPER_TRAPDOOR),
+                Map.entry(ModBlocks.ABERRANT_COPPER_GRATE, ModBlocks.WAXED_ABERRANT_COPPER_GRATE),
+                Map.entry(ModBlocks.ABERRANT_COPPER_DOOR, ModBlocks.WAXED_ABERRANT_COPPER_DOOR),
+                Map.entry(ModBlocks.ABERRANT_COPPER_BULB, ModBlocks.WAXED_ABERRANT_COPPER_BULB),
+                Map.entry(ModBlocks.EXPOSED_ABERRANT_CUT_COPPER, ModBlocks.WAXED_EXPOSED_ABERRANT_CUT_COPPER),
+                Map.entry(ModBlocks.EXPOSED_ABERRANT_CUT_COPPER_STAIRS, ModBlocks.WAXED_EXPOSED_ABERRANT_CUT_COPPER_STAIRS),
+                Map.entry(ModBlocks.EXPOSED_ABERRANT_CUT_COPPER_SLAB, ModBlocks.WAXED_EXPOSED_ABERRANT_CUT_COPPER_SLAB),
+                Map.entry(ModBlocks.EXPOSED_ABERRANT_CHISELED_COPPER, ModBlocks.WAXED_EXPOSED_ABERRANT_CHISELED_COPPER),
+                Map.entry(ModBlocks.EXPOSED_ABERRANT_COPPER, ModBlocks.WAXED_EXPOSED_ABERRANT_COPPER),
+                Map.entry(ModBlocks.EXPOSED_ABERRANT_COPPER_TRAPDOOR, ModBlocks.WAXED_EXPOSED_ABERRANT_COPPER_TRAPDOOR),
+                Map.entry(ModBlocks.EXPOSED_ABERRANT_COPPER_GRATE, ModBlocks.WAXED_EXPOSED_ABERRANT_COPPER_GRATE),
+                Map.entry(ModBlocks.EXPOSED_ABERRANT_COPPER_DOOR, ModBlocks.WAXED_EXPOSED_ABERRANT_COPPER_DOOR),
+                Map.entry(ModBlocks.EXPOSED_ABERRANT_COPPER_BULB, ModBlocks.WAXED_EXPOSED_ABERRANT_COPPER_BULB),
+                Map.entry(ModBlocks.WEATHERED_ABERRANT_CUT_COPPER, ModBlocks.WAXED_WEATHERED_ABERRANT_CUT_COPPER),
+                Map.entry(ModBlocks.WEATHERED_ABERRANT_CUT_COPPER_STAIRS, ModBlocks.WAXED_WEATHERED_ABERRANT_CUT_COPPER_STAIRS),
+                Map.entry(ModBlocks.WEATHERED_ABERRANT_CUT_COPPER_SLAB, ModBlocks.WAXED_WEATHERED_ABERRANT_CUT_COPPER_SLAB),
+                Map.entry(ModBlocks.WEATHERED_ABERRANT_CHISELED_COPPER, ModBlocks.WAXED_WEATHERED_ABERRANT_CHISELED_COPPER),
+                Map.entry(ModBlocks.WEATHERED_ABERRANT_COPPER, ModBlocks.WAXED_WEATHERED_ABERRANT_COPPER),
+                Map.entry(ModBlocks.WEATHERED_ABERRANT_COPPER_TRAPDOOR, ModBlocks.WAXED_WEATHERED_ABERRANT_COPPER_TRAPDOOR),
+                Map.entry(ModBlocks.WEATHERED_ABERRANT_COPPER_GRATE, ModBlocks.WAXED_WEATHERED_ABERRANT_COPPER_GRATE),
+                Map.entry(ModBlocks.WEATHERED_ABERRANT_COPPER_DOOR, ModBlocks.WAXED_WEATHERED_ABERRANT_COPPER_DOOR),
+                Map.entry(ModBlocks.WEATHERED_ABERRANT_COPPER_BULB, ModBlocks.WAXED_WEATHERED_ABERRANT_COPPER_BULB),
+                Map.entry(ModBlocks.OXIDIZED_ABERRANT_CUT_COPPER, ModBlocks.WAXED_OXIDIZED_ABERRANT_CUT_COPPER),
+                Map.entry(ModBlocks.OXIDIZED_ABERRANT_CUT_COPPER_STAIRS, ModBlocks.WAXED_OXIDIZED_ABERRANT_CUT_COPPER_STAIRS),
+                Map.entry(ModBlocks.OXIDIZED_ABERRANT_CUT_COPPER_SLAB, ModBlocks.WAXED_OXIDIZED_ABERRANT_CUT_COPPER_SLAB),
+                Map.entry(ModBlocks.OXIDIZED_ABERRANT_CHISELED_COPPER, ModBlocks.WAXED_OXIDIZED_ABERRANT_CHISELED_COPPER),
+                Map.entry(ModBlocks.OXIDIZED_ABERRANT_COPPER, ModBlocks.WAXED_OXIDIZED_ABERRANT_COPPER),
+                Map.entry(ModBlocks.OXIDIZED_ABERRANT_COPPER_TRAPDOOR, ModBlocks.WAXED_OXIDIZED_ABERRANT_COPPER_TRAPDOOR),
+                Map.entry(ModBlocks.OXIDIZED_ABERRANT_COPPER_GRATE, ModBlocks.WAXED_OXIDIZED_ABERRANT_COPPER_GRATE),
+                Map.entry(ModBlocks.OXIDIZED_ABERRANT_COPPER_DOOR, ModBlocks.WAXED_OXIDIZED_ABERRANT_COPPER_DOOR),
+                Map.entry(ModBlocks.OXIDIZED_ABERRANT_COPPER_BULB, ModBlocks.WAXED_OXIDIZED_ABERRANT_COPPER_BULB)
+        );
+
+        //? if <26.1 {
         OxidizableBlocksRegistry.registerCopperBlockSet(ModBlocks.ABERRANT_COPPER_CHAINS);
         OxidizableBlocksRegistry.registerCopperBlockSet(ModBlocks.ABERRANT_COPPER_LANTERNS);
         OxidizableBlocksRegistry.registerCopperBlockSet(ModBlocks.ABERRANT_COPPER_BARS);
-
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.ABERRANT_COPPER_BLOCK, ModBlocks.EXPOSED_ABERRANT_COPPER);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.EXPOSED_ABERRANT_COPPER, ModBlocks.WEATHERED_ABERRANT_COPPER);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.WEATHERED_ABERRANT_COPPER, ModBlocks.OXIDIZED_ABERRANT_COPPER);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.ABERRANT_CUT_COPPER, ModBlocks.EXPOSED_ABERRANT_CUT_COPPER);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.EXPOSED_ABERRANT_CUT_COPPER, ModBlocks.WEATHERED_ABERRANT_CUT_COPPER);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.WEATHERED_ABERRANT_CUT_COPPER, ModBlocks.OXIDIZED_ABERRANT_CUT_COPPER);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.ABERRANT_CHISELED_COPPER, ModBlocks.EXPOSED_ABERRANT_CHISELED_COPPER);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.EXPOSED_ABERRANT_CHISELED_COPPER, ModBlocks.WEATHERED_ABERRANT_CHISELED_COPPER);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.WEATHERED_ABERRANT_CHISELED_COPPER, ModBlocks.OXIDIZED_ABERRANT_CHISELED_COPPER);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.ABERRANT_CUT_COPPER_SLAB, ModBlocks.EXPOSED_ABERRANT_CUT_COPPER_SLAB);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.EXPOSED_ABERRANT_CUT_COPPER_SLAB, ModBlocks.WEATHERED_ABERRANT_CUT_COPPER_SLAB);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.WEATHERED_ABERRANT_CUT_COPPER_SLAB, ModBlocks.OXIDIZED_ABERRANT_CUT_COPPER_SLAB);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.ABERRANT_CUT_COPPER_STAIRS, ModBlocks.EXPOSED_ABERRANT_CUT_COPPER_STAIRS);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.EXPOSED_ABERRANT_CUT_COPPER_STAIRS, ModBlocks.WEATHERED_ABERRANT_CUT_COPPER_STAIRS);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.WEATHERED_ABERRANT_CUT_COPPER_STAIRS, ModBlocks.OXIDIZED_ABERRANT_CUT_COPPER_STAIRS);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.ABERRANT_COPPER_DOOR, ModBlocks.EXPOSED_ABERRANT_COPPER_DOOR);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.EXPOSED_ABERRANT_COPPER_DOOR, ModBlocks.WEATHERED_ABERRANT_COPPER_DOOR);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.WEATHERED_ABERRANT_COPPER_DOOR, ModBlocks.OXIDIZED_ABERRANT_COPPER_DOOR);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.ABERRANT_COPPER_TRAPDOOR, ModBlocks.EXPOSED_ABERRANT_COPPER_TRAPDOOR);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.EXPOSED_ABERRANT_COPPER_TRAPDOOR, ModBlocks.WEATHERED_ABERRANT_COPPER_TRAPDOOR);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.WEATHERED_ABERRANT_COPPER_TRAPDOOR, ModBlocks.OXIDIZED_ABERRANT_COPPER_TRAPDOOR);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.ABERRANT_COPPER_GRATE, ModBlocks.EXPOSED_ABERRANT_COPPER_GRATE);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.EXPOSED_ABERRANT_COPPER_GRATE, ModBlocks.WEATHERED_ABERRANT_COPPER_GRATE);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.WEATHERED_ABERRANT_COPPER_GRATE, ModBlocks.OXIDIZED_ABERRANT_COPPER_GRATE);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.ABERRANT_COPPER_BULB, ModBlocks.EXPOSED_ABERRANT_COPPER_BULB);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.EXPOSED_ABERRANT_COPPER_BULB, ModBlocks.WEATHERED_ABERRANT_COPPER_BULB);
-        OxidizableBlocksRegistry.registerOxidizableBlockPair(ModBlocks.WEATHERED_ABERRANT_COPPER_BULB, ModBlocks.OXIDIZED_ABERRANT_COPPER_BULB);
-
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.ABERRANT_CUT_COPPER, ModBlocks.WAXED_ABERRANT_CUT_COPPER);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.ABERRANT_CUT_COPPER_STAIRS, ModBlocks.WAXED_ABERRANT_CUT_COPPER_STAIRS);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.ABERRANT_CUT_COPPER_SLAB, ModBlocks.WAXED_ABERRANT_CUT_COPPER_SLAB);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.ABERRANT_CHISELED_COPPER, ModBlocks.WAXED_ABERRANT_CHISELED_COPPER);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.ABERRANT_COPPER_BLOCK, ModBlocks.WAXED_ABERRANT_COPPER_BLOCK);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.ABERRANT_COPPER_TRAPDOOR, ModBlocks.WAXED_ABERRANT_COPPER_TRAPDOOR);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.ABERRANT_COPPER_GRATE, ModBlocks.WAXED_ABERRANT_COPPER_GRATE);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.ABERRANT_COPPER_DOOR, ModBlocks.WAXED_ABERRANT_COPPER_DOOR);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.ABERRANT_COPPER_BULB, ModBlocks.WAXED_ABERRANT_COPPER_BULB);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.EXPOSED_ABERRANT_CUT_COPPER, ModBlocks.WAXED_EXPOSED_ABERRANT_CUT_COPPER);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.EXPOSED_ABERRANT_CUT_COPPER_STAIRS, ModBlocks.WAXED_EXPOSED_ABERRANT_CUT_COPPER_STAIRS);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.EXPOSED_ABERRANT_CUT_COPPER_SLAB, ModBlocks.WAXED_EXPOSED_ABERRANT_CUT_COPPER_SLAB);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.EXPOSED_ABERRANT_CHISELED_COPPER, ModBlocks.WAXED_EXPOSED_ABERRANT_CHISELED_COPPER);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.EXPOSED_ABERRANT_COPPER, ModBlocks.WAXED_EXPOSED_ABERRANT_COPPER);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.EXPOSED_ABERRANT_COPPER_TRAPDOOR, ModBlocks.WAXED_EXPOSED_ABERRANT_COPPER_TRAPDOOR);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.EXPOSED_ABERRANT_COPPER_GRATE, ModBlocks.WAXED_EXPOSED_ABERRANT_COPPER_GRATE);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.EXPOSED_ABERRANT_COPPER_DOOR, ModBlocks.WAXED_EXPOSED_ABERRANT_COPPER_DOOR);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.EXPOSED_ABERRANT_COPPER_BULB, ModBlocks.WAXED_EXPOSED_ABERRANT_COPPER_BULB);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.WEATHERED_ABERRANT_CUT_COPPER, ModBlocks.WAXED_WEATHERED_ABERRANT_CUT_COPPER);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.WEATHERED_ABERRANT_CUT_COPPER_STAIRS, ModBlocks.WAXED_WEATHERED_ABERRANT_CUT_COPPER_STAIRS);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.WEATHERED_ABERRANT_CUT_COPPER_SLAB, ModBlocks.WAXED_WEATHERED_ABERRANT_CUT_COPPER_SLAB);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.WEATHERED_ABERRANT_CHISELED_COPPER, ModBlocks.WAXED_WEATHERED_ABERRANT_CHISELED_COPPER);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.WEATHERED_ABERRANT_COPPER, ModBlocks.WAXED_WEATHERED_ABERRANT_COPPER);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.WEATHERED_ABERRANT_COPPER_TRAPDOOR, ModBlocks.WAXED_WEATHERED_ABERRANT_COPPER_TRAPDOOR);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.WEATHERED_ABERRANT_COPPER_GRATE, ModBlocks.WAXED_WEATHERED_ABERRANT_COPPER_GRATE);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.WEATHERED_ABERRANT_COPPER_DOOR, ModBlocks.WAXED_WEATHERED_ABERRANT_COPPER_DOOR);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.WEATHERED_ABERRANT_COPPER_BULB, ModBlocks.WAXED_WEATHERED_ABERRANT_COPPER_BULB);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.OXIDIZED_ABERRANT_CUT_COPPER, ModBlocks.WAXED_OXIDIZED_ABERRANT_CUT_COPPER);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.OXIDIZED_ABERRANT_CUT_COPPER_STAIRS, ModBlocks.WAXED_OXIDIZED_ABERRANT_CUT_COPPER_STAIRS);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.OXIDIZED_ABERRANT_CUT_COPPER_SLAB, ModBlocks.WAXED_OXIDIZED_ABERRANT_CUT_COPPER_SLAB);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.OXIDIZED_ABERRANT_CHISELED_COPPER, ModBlocks.WAXED_OXIDIZED_ABERRANT_CHISELED_COPPER);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.OXIDIZED_ABERRANT_COPPER, ModBlocks.WAXED_OXIDIZED_ABERRANT_COPPER);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.OXIDIZED_ABERRANT_COPPER_TRAPDOOR, ModBlocks.WAXED_OXIDIZED_ABERRANT_COPPER_TRAPDOOR);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.OXIDIZED_ABERRANT_COPPER_GRATE, ModBlocks.WAXED_OXIDIZED_ABERRANT_COPPER_GRATE);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.OXIDIZED_ABERRANT_COPPER_DOOR, ModBlocks.WAXED_OXIDIZED_ABERRANT_COPPER_DOOR);
-        OxidizableBlocksRegistry.registerWaxableBlockPair(ModBlocks.OXIDIZED_ABERRANT_COPPER_BULB, ModBlocks.WAXED_OXIDIZED_ABERRANT_COPPER_BULB);
-
+        waxable.forEach(OxidizableBlocksRegistry::registerWaxableBlockPair);
+        oxidize.forEach(OxidizableBlocksRegistry::registerOxidizableBlockPair);
+         //? } else {
+        /*OxidizableBlocksRegistry.registerWeatheringCopperBlocks(ModBlocks.ABERRANT_COPPER_CHAINS);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(ModBlocks.ABERRANT_COPPER_LANTERNS);
+        OxidizableBlocksRegistry.registerWeatheringCopperBlocks(ModBlocks.ABERRANT_COPPER_BARS);
+        waxable.forEach(OxidizableBlocksRegistry::registerWaxable);
+        oxidize.forEach(OxidizableBlocksRegistry::registerNextStage);
+        *///? }
     }
 
     public static void registerModBlocks() {
@@ -1648,7 +2451,11 @@ public class ModBlocks {
 
         registerCopperBlocks();
 
+        //? if <26.1 {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
+         //? } else {
+        /*CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
+        *///? }
             entries.accept(ModBlocks.MOSSY_BRICKS);
             entries.accept(ModBlocks.MOSSY_BRICKS_STAIRS);
             entries.accept(ModBlocks.MOSSY_BRICKS_SLAB);

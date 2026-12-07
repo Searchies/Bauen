@@ -1,0 +1,263 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {}
+      },
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:alternatives",
+              "children": [
+                {
+                  "type": "minecraft:item",
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "bauen:gold_hoard",
+                    "state": {
+                      "layers": "1"
+                    }
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 0
+                  },
+                  "name": "bauen:gold_coins"
+                },
+                {
+                  "type": "minecraft:item",
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "bauen:gold_hoard",
+                    "state": {
+                      "layers": "2"
+                    }
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 1
+                  },
+                  "name": "bauen:gold_coins"
+                },
+                {
+                  "type": "minecraft:item",
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "bauen:gold_hoard",
+                    "state": {
+                      "layers": "3"
+                    }
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 1
+                  },
+                  "name": "bauen:gold_coins"
+                },
+                {
+                  "type": "minecraft:item",
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "bauen:gold_hoard",
+                    "state": {
+                      "layers": "4"
+                    }
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 2
+                  },
+                  "name": "bauen:gold_coins"
+                },
+                {
+                  "type": "minecraft:item",
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "bauen:gold_hoard",
+                    "state": {
+                      "layers": "5"
+                    }
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 2
+                  },
+                  "name": "bauen:gold_coins"
+                },
+                {
+                  "type": "minecraft:item",
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "bauen:gold_hoard",
+                    "state": {
+                      "layers": "6"
+                    }
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 3
+                  },
+                  "name": "bauen:gold_coins"
+                },
+                {
+                  "type": "minecraft:item",
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "bauen:gold_hoard",
+                    "state": {
+                      "layers": "7"
+                    }
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 3
+                  },
+                  "name": "bauen:gold_coins"
+                },
+                {
+                  "type": "minecraft:item",
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "bauen:gold_hoard",
+                    "state": {
+                      "layers": "8"
+                    }
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 4
+                  },
+                  "name": "bauen:gold_coins"
+                }
+              ],
+              "condition": {
+                "type": "minecraft:inverted",
+                "term": "minecraft:tool/can_silk_touch"
+              }
+            },
+            {
+              "type": "minecraft:alternatives",
+              "children": [
+                {
+                  "type": "minecraft:item",
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "bauen:gold_hoard",
+                    "state": {
+                      "layers": "1"
+                    }
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 0
+                  },
+                  "name": "bauen:gold_coins"
+                },
+                {
+                  "type": "minecraft:item",
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "bauen:gold_hoard",
+                    "state": {
+                      "layers": "2"
+                    }
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 1
+                  },
+                  "name": "bauen:gold_coins"
+                },
+                {
+                  "type": "minecraft:item",
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "bauen:gold_hoard",
+                    "state": {
+                      "layers": "3"
+                    }
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 1
+                  },
+                  "name": "bauen:gold_coins"
+                },
+                {
+                  "type": "minecraft:item",
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "bauen:gold_hoard",
+                    "state": {
+                      "layers": "4"
+                    }
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 2
+                  },
+                  "name": "bauen:gold_coins"
+                },
+                {
+                  "type": "minecraft:item",
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "bauen:gold_hoard",
+                    "state": {
+                      "layers": "5"
+                    }
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 2
+                  },
+                  "name": "bauen:gold_coins"
+                },
+                {
+                  "type": "minecraft:item",
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "bauen:gold_hoard",
+                    "state": {
+                      "layers": "6"
+                    }
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 3
+                  },
+                  "name": "bauen:gold_coins"
+                },
+                {
+                  "type": "minecraft:item",
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "bauen:gold_hoard",
+                    "state": {
+                      "layers": "7"
+                    }
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 3
+                  },
+                  "name": "bauen:gold_coins"
+                },
+                {
+                  "type": "minecraft:item",
+                  "name": "bauen:gold_hoard_block"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

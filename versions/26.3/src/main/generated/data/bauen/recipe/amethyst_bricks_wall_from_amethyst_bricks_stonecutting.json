@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:amethyst_bricks",
+  "result": {
+    "id": "bauen:amethyst_bricks_wall"
+  }
+}

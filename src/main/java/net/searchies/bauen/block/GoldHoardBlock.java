@@ -22,15 +22,17 @@ import org.jspecify.annotations.Nullable;
 
 public class GoldHoardBlock extends Block {
 
+    //? if <26.3 {
     public static final MapCodec<GoldHoardBlock> CODEC = GoldHoardBlock.simpleCodec(GoldHoardBlock::new);
+    public MapCodec<GoldHoardBlock> codec() {
+        return CODEC;
+    }
+    //?}
     public static final int MAX_LAYERS = 8;
     public static final IntegerProperty LAYERS = BlockStateProperties.LAYERS;
     private static final VoxelShape[] SHAPES_BY_LAYERS = Block.boxes(8, layers -> Block.column(16.0, 0.0, layers * 2));
     public static final int field_31248 = 5;
 
-    public MapCodec<GoldHoardBlock> codec() {
-        return CODEC;
-    }
 
     public GoldHoardBlock(BlockBehaviour.Properties settings) {
         super(settings);

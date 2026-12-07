@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:packed_mud",
+    "minecraft:vine"
+  ],
+  "result": {
+    "id": "bauen:mossy_packed_mud"
+  }
+}

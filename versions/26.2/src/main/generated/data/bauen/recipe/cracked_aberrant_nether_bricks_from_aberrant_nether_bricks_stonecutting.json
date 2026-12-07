@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:aberrant_nether_bricks",
+  "result": {
+    "id": "bauen:cracked_aberrant_nether_bricks"
+  }
+}

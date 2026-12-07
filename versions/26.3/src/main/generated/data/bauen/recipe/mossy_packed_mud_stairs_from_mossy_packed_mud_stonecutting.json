@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:mossy_packed_mud",
+  "result": {
+    "id": "bauen:mossy_packed_mud_stairs"
+  }
+}

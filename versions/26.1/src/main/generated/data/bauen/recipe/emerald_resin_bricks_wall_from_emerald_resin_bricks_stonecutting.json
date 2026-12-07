@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:emerald_resin_bricks",
+  "result": {
+    "id": "bauen:emerald_resin_bricks_wall"
+  }
+}

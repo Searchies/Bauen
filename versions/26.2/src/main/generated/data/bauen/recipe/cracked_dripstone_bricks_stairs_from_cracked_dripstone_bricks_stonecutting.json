@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:cracked_dripstone_bricks",
+  "result": {
+    "id": "bauen:cracked_dripstone_bricks_stairs"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 0.1,
+  "ingredient": "bauen:calcite_bricks",
+  "result": {
+    "id": "bauen:cracked_calcite_bricks"
+  }
+}

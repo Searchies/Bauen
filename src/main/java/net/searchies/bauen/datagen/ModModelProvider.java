@@ -2,7 +2,11 @@ package net.searchies.bauen.datagen;
 
 import com.google.common.collect.ImmutableMap;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
+//? if <26.1 {
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+ //? } else {
+/*import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+*///? }
 import net.minecraft.client.data.*;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.BlockModelGenerators.BlockFamilyProvider;
@@ -15,6 +19,9 @@ import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TexturedModel;
+//? if >=26.1 {
+/*import net.minecraft.client.resources.model.sprite.Material;
+*///?}
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -23,13 +30,19 @@ import net.searchies.bauen.Bauen;
 import net.searchies.bauen.init.ModBlocks;
 import net.searchies.bauen.init.ModItems;
 
+import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
 
 import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
 
+//? if <26.1 {
 public class ModModelProvider extends FabricModelProvider {
     public ModModelProvider(FabricDataOutput output) {
+ //? } else {
+/*public class ModModelProvider extends FabricModelProvider {
+    public ModModelProvider(FabricPackOutput output) {
+*///? }
         super(output);
     }
 
@@ -554,6 +567,7 @@ public class ModModelProvider extends FabricModelProvider {
                 .wall(ModBlocks.ABERRANT_WHITE_TERRACOTTA_WALL);
 
         blockStateModelGenerator.createColoredBlockWithStateRotations(TexturedModel.GLAZED_TERRACOTTA,
+                //? if <26.2 {
                 ModBlocks.ABERRANT_WHITE_GLAZED_TERRACOTTA,
                 ModBlocks.ABERRANT_ORANGE_GLAZED_TERRACOTTA,
                 ModBlocks.ABERRANT_MAGENTA_GLAZED_TERRACOTTA,
@@ -569,7 +583,26 @@ public class ModModelProvider extends FabricModelProvider {
                 ModBlocks.ABERRANT_BROWN_GLAZED_TERRACOTTA,
                 ModBlocks.ABERRANT_GREEN_GLAZED_TERRACOTTA,
                 ModBlocks.ABERRANT_RED_GLAZED_TERRACOTTA,
-                ModBlocks.ABERRANT_BLACK_GLAZED_TERRACOTTA);
+                ModBlocks.ABERRANT_BLACK_GLAZED_TERRACOTTA
+                 //? } else {
+                /*List.of(ModBlocks.ABERRANT_WHITE_GLAZED_TERRACOTTA,
+                        ModBlocks.ABERRANT_ORANGE_GLAZED_TERRACOTTA,
+                        ModBlocks.ABERRANT_MAGENTA_GLAZED_TERRACOTTA,
+                        ModBlocks.ABERRANT_LIGHT_BLUE_GLAZED_TERRACOTTA,
+                        ModBlocks.ABERRANT_YELLOW_GLAZED_TERRACOTTA,
+                        ModBlocks.ABERRANT_LIME_GLAZED_TERRACOTTA,
+                        ModBlocks.ABERRANT_PINK_GLAZED_TERRACOTTA,
+                        ModBlocks.ABERRANT_GRAY_GLAZED_TERRACOTTA,
+                        ModBlocks.ABERRANT_LIGHT_GRAY_GLAZED_TERRACOTTA,
+                        ModBlocks.ABERRANT_CYAN_GLAZED_TERRACOTTA,
+                        ModBlocks.ABERRANT_PURPLE_GLAZED_TERRACOTTA,
+                        ModBlocks.ABERRANT_BLUE_GLAZED_TERRACOTTA,
+                        ModBlocks.ABERRANT_BROWN_GLAZED_TERRACOTTA,
+                        ModBlocks.ABERRANT_GREEN_GLAZED_TERRACOTTA,
+                        ModBlocks.ABERRANT_RED_GLAZED_TERRACOTTA,
+                        ModBlocks.ABERRANT_BLACK_GLAZED_TERRACOTTA)
+                *///? }
+                );
 
         registerCustomWoolAndCarpet(blockStateModelGenerator, ModBlocks.ABERRANT_RED_WOOL, ModBlocks.ABERRANT_RED_CARPET, ModBlocks.ABERRANT_RED_WOOL_STAIRS, ModBlocks.ABERRANT_RED_WOOL_SLAB);
         registerCustomWoolAndCarpet(blockStateModelGenerator, ModBlocks.ABERRANT_ORANGE_WOOL, ModBlocks.ABERRANT_ORANGE_CARPET, ModBlocks.ABERRANT_ORANGE_WOOL_STAIRS, ModBlocks.ABERRANT_ORANGE_WOOL_SLAB);
@@ -907,12 +940,21 @@ public class ModModelProvider extends FabricModelProvider {
 
         // Custom Copper //
 
+        //? if <26.2 {
         ModBlocks.ABERRANT_COPPER_BARS.waxedMapping().forEach(blockStateModelGenerator::createBarsAndItem);
         ModBlocks.ABERRANT_COPPER_LANTERNS.waxedMapping().forEach(blockStateModelGenerator::createCopperLantern);
         ModBlocks.ABERRANT_COPPER_CHAINS.waxedMapping().forEach((block, waxed) -> {
             blockStateModelGenerator.createCopperChain(block, waxed);
             blockStateModelGenerator.createCopperChainItem(block.asItem(), waxed.asItem());
         });
+         //? } else {
+        /*ModBlocks.ABERRANT_COPPER_BARS.zipUnwaxedWaxed(blockStateModelGenerator::createBarsAndItem);
+        ModBlocks.ABERRANT_COPPER_LANTERNS.zipUnwaxedWaxed(blockStateModelGenerator::createCopperLantern);
+        ModBlocks.ABERRANT_COPPER_CHAINS.zipUnwaxedWaxed((block, waxed) -> {
+            blockStateModelGenerator.createCopperChain(block, waxed);
+            blockStateModelGenerator.createCopperChainItem(block.asItem(), waxed.asItem());
+        });
+        *///?}
 
         blockStateModelGenerator.family(ModBlocks.ABERRANT_CUT_COPPER)
                 .stairs(ModBlocks.ABERRANT_CUT_COPPER_STAIRS)
@@ -1145,7 +1187,12 @@ public class ModModelProvider extends FabricModelProvider {
 
     public void registerSeat(Block block, BlockModelGenerators generator) {
         // Modified TextureMap.sideTopBottom()
-        TextureMapping textureMap = new TextureMapping().put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block, "_side")).put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_top")).put(TextureSlot.BOTTOM, Identifier.fromNamespaceAndPath(Bauen.MOD_ID, "block/seat_bottom"));
+        TextureMapping textureMap = new TextureMapping().put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block, "_side")).put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_top")).put(TextureSlot.BOTTOM,
+                //? if <26.1 {
+                Identifier.fromNamespaceAndPath(Bauen.MOD_ID, "block/seat_bottom")); 
+                //? } else {
+                /*new Material(Identifier.fromNamespaceAndPath(Bauen.MOD_ID, "block/seat_bottom")));
+                *///?}
 
         MultiVariant weightedVariant = BlockModelGenerators.plainVariant(ModelTemplates.SLAB_BOTTOM.create(block, textureMap, generator.modelOutput));
         generator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, weightedVariant));

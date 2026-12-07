@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "bauen:oceanslate_bricks",
+    "minecraft:kelp"
+  ],
+  "result": {
+    "id": "bauen:kelpy_oceanslate_bricks"
+  }
+}

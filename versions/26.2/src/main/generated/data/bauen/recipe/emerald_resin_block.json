@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "bauen:emerald_resin_clump",
+    "bauen:emerald_resin_clump",
+    "bauen:emerald_resin_clump",
+    "bauen:emerald_resin_clump",
+    "bauen:emerald_resin_clump",
+    "bauen:emerald_resin_clump",
+    "bauen:emerald_resin_clump",
+    "bauen:emerald_resin_clump",
+    "bauen:emerald_resin_clump"
+  ],
+  "result": {
+    "id": "bauen:emerald_resin_block"
+  }
+}

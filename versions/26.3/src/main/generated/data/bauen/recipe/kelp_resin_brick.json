@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "bauen:kelp_resin_clump",
+  "result": {
+    "id": "bauen:kelp_resin_brick"
+  }
+}

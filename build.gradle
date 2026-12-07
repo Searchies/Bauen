@@ -1,5 +1,5 @@
 plugins {
-	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+	id("dev.kikugie.loom-back-compat")
 	id 'maven-publish'
 }
 
@@ -11,24 +11,37 @@ repositories {
 }
 
 dependencies {
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings loom.officialMojangMappings()
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	minecraft "com.mojang:minecraft:${property('minecraft_version') as String}"
+	loomx.applyMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${property('loader_version') as String}"
 
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${property('fabric_api_version') as String}"
 }
+
+def minecraft = sc.current.version as String
+def accesswidener = sc.eval(minecraft, "=1.21.11") ? "1.21.11.accesswidener"
+		: sc.eval(minecraft, "=26.1") ? "26.1.accesswidener"
+		: sc.eval(minecraft, "=26.2") ? "26.2.accesswidener"
+		: "26.3.accesswidener"
 
 processResources {
 	def version = project.version
 	inputs.property "version", version
 
+
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand "version": version,
+		"minecraft_version": "${minecraft}",
+		aw_file: accesswidener
 	}
 }
 
+loom {
+	accessWidenerPath = rootProject.file("src/main/resources/accesswideners/${accesswidener}")
+}
+
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 21
+	it.options.release = 25
 	it.options.fork = true
 	it.options.forkOptions.jvmArgs.addAll(['-Xss4m'])
 }
@@ -36,8 +49,8 @@ tasks.withType(JavaCompile).configureEach {
 java {
 	withSourcesJar()
 
-	sourceCompatibility = JavaVersion.VERSION_21
-	targetCompatibility = JavaVersion.VERSION_21
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
 }
 
 jar {
@@ -67,7 +80,7 @@ fabricApi {
 	}
 }
 
-loom {
-	accessWidenerPath = file("src/main/resources/bauen.accesswidener")
+base {
+	archivesName.set("bauen+${property('minecraft_version') as String}")
 }
 

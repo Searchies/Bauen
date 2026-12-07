@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 0.1,
+  "ingredient": "bauen:blaze_resin_clump",
+  "result": {
+    "id": "bauen:blaze_resin_brick"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:mossy_chiseled_bricks",
+  "result": {
+    "id": "bauen:mossy_chiseled_bricks_stairs"
+  }
+}

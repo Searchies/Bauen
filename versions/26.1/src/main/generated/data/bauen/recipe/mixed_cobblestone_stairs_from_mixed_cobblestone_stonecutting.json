@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:mixed_cobblestone",
+  "result": {
+    "id": "bauen:mixed_cobblestone_stairs"
+  }
+}

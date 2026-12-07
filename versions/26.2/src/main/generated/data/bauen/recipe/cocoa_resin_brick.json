@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 0.1,
+  "ingredient": "bauen:cocoa_resin_clump",
+  "result": {
+    "id": "bauen:cocoa_resin_brick"
+  }
+}

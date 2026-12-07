@@ -1,9 +1,31 @@
 package net.searchies.bauen.datagen;
 
+//? if <26.1 {
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
+ //? } else {
+/*import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+*///? }
+
+//? if <26.2 {
 import net.minecraft.advancements.criterion.ItemPredicate;
 import net.minecraft.advancements.criterion.StatePropertiesPredicate;
+ //? } else {
+/*import net.minecraft.advancements.predicates.ItemPredicate;
+import net.minecraft.advancements.predicates.StatePropertiesPredicate;
+*///? }
+//? if <26.3 {
+import net.minecraft.world.level.storage.loot.IntRange;
+import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+//?} else {
+/*import net.minecraft.world.level.storage.loot.IntLimit;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+*///?}
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.ItemTags;
@@ -11,30 +33,30 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.storage.loot.IntRange;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.AlternativesEntry;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
-import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.LimitCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.searchies.bauen.block.GoldHoardBlock;
 import net.searchies.bauen.init.ModBlocks;
 import net.searchies.bauen.init.ModItems;
 
 import java.util.concurrent.CompletableFuture;
 
+//? if <26.1 {
 public class ModLootTableProvider extends FabricBlockLootTableProvider {
     public ModLootTableProvider(FabricDataOutput dataOutput,
+ //? } else {
+/*public class ModLootTableProvider extends FabricBlockLootSubProvider {
+    public ModLootTableProvider(FabricPackOutput dataOutput,
+*///? }
                            CompletableFuture<HolderLookup.Provider> registryLookup) {
         super(dataOutput, registryLookup);
     }
@@ -76,9 +98,15 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         add(ModBlocks.GOLD_DOOR, createDoorTable(ModBlocks.GOLD_DOOR));
         add(ModBlocks.GOLD_COINS, createSegmentedBlockDrops(ModBlocks.GOLD_COINS));
 
+        //? if <26.3 {
+        
         add(ModBlocks.GOLD_HOARD, (Block block) -> LootTable.lootTable().withPool(LootPool.lootPool().when(LootItemEntityPropertyCondition.entityPresent(LootContext.EntityTarget.THIS)).add(AlternativesEntry.alternatives(new LootPoolEntryContainer.Builder[]{AlternativesEntry.alternatives(GoldHoardBlock.LAYERS.getPossibleValues(), layers -> ((LootPoolSingletonContainer.Builder) LootItem.lootTableItem(ModBlocks.GOLD_COINS).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(GoldHoardBlock.LAYERS, layers.intValue())))).apply(SetItemCountFunction.setCount(ConstantValue.exactly(layers.intValue() / 2)))), AlternativesEntry.alternatives(GoldHoardBlock.LAYERS.getPossibleValues(), layers -> layers == 8 ? LootItem.lootTableItem(ModBlocks.GOLD_HOARD_BLOCK) : ((LootPoolEntryContainer.Builder)((Object)LootItem.lootTableItem(ModBlocks.GOLD_COINS).apply(SetItemCountFunction.setCount(ConstantValue.exactly(layers.intValue() / 2))))).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(GoldHoardBlock.LAYERS, layers.intValue()))))}))));
-
         add(ModBlocks.GOLD_HOARD_BLOCK, (Block block) -> createSingleItemTableWithSilkTouch(block, ModBlocks.GOLD_COINS, ConstantValue.exactly(4.0f)));
+         //?} else {
+        /*add(ModBlocks.GOLD_HOARD, (Block block) -> LootTable.lootTable().withPool(LootPool.lootPool().when(LootItemEntityPropertyCondition.entityPresent(LootContext.EntityTarget.THIS)).add(AlternativesEntry.alternatives(AlternativesEntry.alternatives(GoldHoardBlock.LAYERS.getPossibleValues(),layers -> LootItem.lootTableItem(ModBlocks.GOLD_COINS).when(MatchBlock.blockMatches(blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(GoldHoardBlock.LAYERS, layers.intValue()))).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(layers.intValue() / 2)))).when(this.doesNotHaveSilkTouch()), AlternativesEntry.alternatives(GoldHoardBlock.LAYERS.getPossibleValues(), layers -> layers == 8 ? LootItem.lootTableItem(ModBlocks.GOLD_HOARD_BLOCK) : ((LootItem.lootTableItem(ModBlocks.GOLD_COINS).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(layers.intValue() / 2))))).when(MatchBlock.blockMatches(blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(GoldHoardBlock.LAYERS, layers.intValue()))))))));
+        add(ModBlocks.GOLD_HOARD_BLOCK, (Block block) -> createSingleItemTableWithSilkTouch(block, ModBlocks.GOLD_COINS, ContextIntProviders.exactly(4)));
+        *///?}
+
 
         dropSelf(ModBlocks.MIXED_COBBLESTONE);
         dropSelf(ModBlocks.MIXED_COBBLESTONE_STAIRS);
@@ -137,7 +165,11 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         add(ModBlocks.SCULKED_DEEPSLATE_BRICKS_SLAB, createSlabItemTable(ModBlocks.SCULKED_DEEPSLATE_BRICKS_SLAB));
         dropSelf(ModBlocks.SCULKED_DEEPSLATE_BRICKS_WALL);
 
+        //? if <26.3 {
         add(ModBlocks.KAOLIN_CLAY, block -> createSingleItemTableWithSilkTouch(block, ModItems.KAOLIN_CLAY_BALL, ConstantValue.exactly(4.0F)));
+        //?} else {
+        /*add(ModBlocks.KAOLIN_CLAY, block -> createSingleItemTableWithSilkTouch(block, ModItems.KAOLIN_CLAY_BALL, ContextIntProviders.exactly(4)));
+        *///?}
 
         dropSelf(ModBlocks.MIDNIGHT_BRICKS);
         dropSelf(ModBlocks.MIDNIGHT_BRICKS_STAIRS);
@@ -940,7 +972,12 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         dropWhenSilkTouch(ModBlocks.SMALL_ABERRANT_AMETHYST_BUD);
         dropWhenSilkTouch(ModBlocks.MEDIUM_ABERRANT_AMETHYST_BUD);
         dropWhenSilkTouch(ModBlocks.LARGE_ABERRANT_AMETHYST_BUD);
+
+        //? if <26.3 {
         add(ModBlocks.ABERRANT_AMETHYST_CLUSTER, (Block block) -> createSilkTouchDispatchTable((Block)block, ((LootPoolSingletonContainer.Builder)((LootPoolEntryContainer.Builder)((Object)((LootPoolSingletonContainer.Builder) LootItem.lootTableItem(ModItems.ABERRANT_AMETHYST_SHARD).apply(SetItemCountFunction.setCount(ConstantValue.exactly(4.0f)))).apply(ApplyBonusCount.addOreBonusCount(((HolderLookup.RegistryLookup)registries.lookupOrThrow(Registries.ENCHANTMENT)).getOrThrow(Enchantments.FORTUNE))))).when(MatchTool.toolMatches(ItemPredicate.Builder.item().of((HolderLookup.RegistryLookup)registries.lookupOrThrow(Registries.ITEM), ItemTags.CLUSTER_MAX_HARVESTABLES)))).otherwise((LootPoolEntryContainer.Builder)this.applyExplosionDecay((ItemLike)block, LootItem.lootTableItem(ModItems.ABERRANT_AMETHYST_SHARD).apply(SetItemCountFunction.setCount(ConstantValue.exactly(2.0f)))))));
+        //?} else {
+        /*add(ModBlocks.ABERRANT_AMETHYST_CLUSTER, (Block block) -> createSilkTouchDispatchTable(block, LootItem.lootTableItem(ModItems.ABERRANT_AMETHYST_SHARD).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(4))).apply(ApplyBonusCount.addOreBonusCount((enchantments.getOrThrow(Enchantments.FORTUNE))).when(MatchTool.toolMatches(ItemPredicate.Builder.item().of(items, ItemTags.CLUSTER_MAX_HARVESTABLES)))).otherwise(this.applyExplosionDecay(block, LootItem.lootTableItem(ModItems.ABERRANT_AMETHYST_SHARD).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))))));
+        *///?}
 
         dropSelf(ModBlocks.ABERRANT_AMETHYST_TILES);
         dropSelf(ModBlocks.ABERRANT_AMETHYST_BRICKS);
@@ -996,8 +1033,11 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         add(ModBlocks.ABERRANT_RED_NETHER_BRICKS_SLAB, createSlabItemTable(ModBlocks.ABERRANT_RED_NETHER_BRICKS_SLAB));
         dropSelf(ModBlocks.ABERRANT_RED_NETHER_BRICKS_WALL);
 
+        //? if <26.3 {
         add(ModBlocks.ABERRANT_GLOWSTONE, (Block block) -> createSilkTouchDispatchTable((Block)block, (LootPoolEntryContainer.Builder)applyExplosionDecay((ItemLike)block, ((LootPoolSingletonContainer.Builder)((LootPoolSingletonContainer.Builder)LootItem.lootTableItem(Items.GLOWSTONE_DUST).apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0f, 4.0f)))).apply(ApplyBonusCount.addUniformBonusCount(((HolderLookup.RegistryLookup)registries.lookupOrThrow(Registries.ENCHANTMENT)).getOrThrow(Enchantments.FORTUNE)))).apply(LimitCount.limitCount(IntRange.range(1, 4))))));
-
+        //?} else {
+        /*add(ModBlocks.ABERRANT_GLOWSTONE, (block) -> createSilkTouchDispatchTable(block, (LootPoolEntryContainer.Builder)applyExplosionDecay((ItemLike)block, LootItem.lootTableItem(Items.GLOWSTONE_DUST).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))).apply(ApplyBonusCount.addUniformBonusCount(((enchantments).getOrThrow(Enchantments.FORTUNE)))).apply(LimitCount.limitCount(IntLimit.range(1, 4))))));
+        *///?}
         dropSelf(ModBlocks.ABERRANT_REDSTONE_LAMP);
         dropSelf(ModBlocks.ABERRANT_OCHRE_FROGLIGHT);
         dropSelf(ModBlocks.ABERRANT_VERDANT_FROGLIGHT);

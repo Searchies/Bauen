@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:caramel_resin_bricks",
+  "result": {
+    "id": "bauen:chiseled_caramel_resin_bricks"
+  }
+}

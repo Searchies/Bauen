@@ -1,6 +1,10 @@
 package net.searchies.bauen.datagen;
 
+//? if <26.1 {
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+//? } else {
+/*import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+*///? }
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
 import net.searchies.bauen.init.ModBlocks;
@@ -9,7 +13,11 @@ import net.searchies.bauen.init.ModItems;
 import java.util.concurrent.CompletableFuture;
 
 public class ModLangProvider extends FabricLanguageProvider {
+    //? if <26.1 {
     public ModLangProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
+     //? } else {
+    /*public ModLangProvider(FabricPackOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
+    *///? }
         super(dataOutput, "en_us", registryLookup);
     }
 
@@ -930,6 +938,7 @@ public class ModLangProvider extends FabricLanguageProvider {
 
         translationBuilder.add(ModBlocks.NETHERITE_FENCE.asItem(), "Netherite Fence");
 
+        //? if <26.2 {
         translationBuilder.add(ModBlocks.ABERRANT_COPPER_CHAINS.unaffected().asItem(), "Aberrant Copper Chain");
         translationBuilder.add(ModBlocks.ABERRANT_COPPER_LANTERNS.unaffected().asItem(), "Aberrant Copper Lantern");
         translationBuilder.add(ModBlocks.ABERRANT_COPPER_BARS.unaffected().asItem(), "Aberrant Copper Bars");
@@ -954,6 +963,32 @@ public class ModLangProvider extends FabricLanguageProvider {
         translationBuilder.add(ModBlocks.ABERRANT_COPPER_CHAINS.waxedOxidized().asItem(), "Waxed Oxidized Aberrant Copper Chain");
         translationBuilder.add(ModBlocks.ABERRANT_COPPER_LANTERNS.waxedOxidized().asItem(), "Waxed Oxidized Aberrant Copper Lantern");
         translationBuilder.add(ModBlocks.ABERRANT_COPPER_BARS.waxedOxidized().asItem(), "Waxed Oxidized Aberrant Copper Bars");
+        //?} else {
+        /*translationBuilder.add(ModBlocks.ABERRANT_COPPER_CHAINS.weathering().unaffected().asItem(), "Aberrant Copper Chain");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_LANTERNS.weathering().unaffected().asItem(), "Aberrant Copper Lantern");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_BARS.weathering().unaffected().asItem(), "Aberrant Copper Bars");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_CHAINS.weathering().exposed().asItem(), "Exposed Aberrant Copper Chain");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_LANTERNS.weathering().exposed().asItem(), "Exposed Aberrant Copper Lantern");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_BARS.weathering().exposed().asItem(), "Exposed Aberrant Copper Bars");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_CHAINS.weathering().weathered().asItem(), "Weathered Aberrant Copper Chain");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_LANTERNS.weathering().weathered().asItem(), "Weathered Aberrant Copper Lantern");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_BARS.weathering().weathered().asItem(), "Weathered Aberrant Copper Bars");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_CHAINS.weathering().oxidized().asItem(), "Oxidized Aberrant Copper Chain");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_LANTERNS.weathering().oxidized().asItem(), "Oxidized Aberrant Copper Lantern");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_BARS.weathering().oxidized().asItem(), "Oxidized Aberrant Copper Bars");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_CHAINS.waxed().unaffected().asItem(), "Waxed Aberrant Copper Chain");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_LANTERNS.waxed().unaffected().asItem(), "Waxed Aberrant Copper Lantern");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_BARS.waxed().unaffected().asItem(), "Waxed Aberrant Copper Bars");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_CHAINS.waxed().exposed().asItem(), "Waxed Exposed Aberrant Copper Chain");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_LANTERNS.waxed().exposed().asItem(), "Waxed Exposed Aberrant Copper Lantern");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_BARS.waxed().exposed().asItem(), "Waxed Exposed Aberrant Copper Bars");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_CHAINS.waxed().weathered().asItem(), "Waxed Weathered Aberrant Copper Chain");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_LANTERNS.waxed().weathered().asItem(), "Waxed Weathered Aberrant Copper Lantern");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_BARS.waxed().weathered().asItem(), "Waxed Weathered Aberrant Copper Bars");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_CHAINS.waxed().oxidized().asItem(), "Waxed Oxidized Aberrant Copper Chain");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_LANTERNS.waxed().oxidized().asItem(), "Waxed Oxidized Aberrant Copper Lantern");
+        translationBuilder.add(ModBlocks.ABERRANT_COPPER_BARS.waxed().oxidized().asItem(), "Waxed Oxidized Aberrant Copper Bars");
+        *///? }
 
         translationBuilder.add(ModBlocks.ABERRANT_CUT_COPPER.asItem(), "Aberrant Cut Copper");
         translationBuilder.add(ModBlocks.ABERRANT_CUT_COPPER_STAIRS.asItem(), "Aberrant Cut Copper Stairs");

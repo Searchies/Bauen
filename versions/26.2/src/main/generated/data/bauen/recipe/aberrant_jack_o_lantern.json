@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": "bauen:aberrant_carved_pumpkin",
+    "B": "minecraft:soul_torch"
+  },
+  "pattern": [
+    "A",
+    "B"
+  ],
+  "result": {
+    "id": "bauen:aberrant_jack_o_lantern"
+  }
+}

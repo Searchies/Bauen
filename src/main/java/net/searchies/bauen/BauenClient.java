@@ -1,17 +1,20 @@
 package net.searchies.bauen;
 
 import net.fabricmc.api.ClientModInitializer;
+//?if <26.1 {
 import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.searchies.bauen.init.ModBlocks;
+//?}
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.searchies.bauen.entity.SeatRenderer;
-import net.searchies.bauen.init.ModBlocks;
 import net.searchies.bauen.init.ModEntities;
 
 public class BauenClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        //? if <26.1 {
+        
         BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT,
             ModBlocks.GOLD_CHAIN,
             ModBlocks.GOLD_LANTERN,
@@ -103,7 +106,7 @@ public class BauenClient implements ClientModInitializer {
         ModBlocks.ABERRANT_COPPER_CHAINS.forEach(block -> BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT, block));
         ModBlocks.ABERRANT_COPPER_LANTERNS.forEach(block -> BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT, block));
         ModBlocks.ABERRANT_COPPER_BARS.forEach(block -> BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT, block));
-
+        //?}
         EntityRenderers.register(ModEntities.SEAT, SeatRenderer::new);
     }
 }

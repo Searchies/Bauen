@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 0.1,
+  "ingredient": "bauen:daybreak_resin_clump",
+  "result": {
+    "id": "bauen:daybreak_resin_brick"
+  }
+}

@@ -1,13 +1,21 @@
 package net.searchies.bauen.datagen;
 
+//? if <26.1 {
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+ //? } else {
+/*import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+*///? }
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import java.util.concurrent.CompletableFuture;
 
 public class ModRegistryDataGenerator extends FabricDynamicRegistryProvider {
+    //? if <26.1 {
     public ModRegistryDataGenerator(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+     //? } else {
+    /*public ModRegistryDataGenerator(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+    *///? }
         super(output, registriesFuture);
     }
 

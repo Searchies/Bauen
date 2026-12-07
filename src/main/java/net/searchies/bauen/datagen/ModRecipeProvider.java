@@ -1,6 +1,15 @@
 package net.searchies.bauen.datagen;
 
+//? if <26.1 {
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+ //? } else {
+/*import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+*///? }
+//? if >= 26.3 {
+/*import net.minecraft.advancements.Advancement;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.crafting.Recipe;
+*///?}
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -10,25 +19,42 @@ import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.searchies.bauen.init.ModBlocks;
 import net.searchies.bauen.init.ModItems;
-import org.apache.logging.log4j.core.pattern.AbstractStyleNameConverter;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeProvider extends FabricRecipeProvider {
+    //? if <26.1 {
+
     public ModRecipeProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+ //? } else {
+    /*public ModRecipeProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+    *///? }
         super(output, registriesFuture);
     }
 
     @Override
-    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput exporter) {
-        return new RecipeProvider(registries, exporter) {
+    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries,
+                                                  //? if <26.3 {
+                                                  RecipeOutput exporter
+                                                  //?} else {
+                                                  /*BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements
+                                                  *///?}
+    ) {
+        return new RecipeProvider(
+                //? if <26.3 {
+                registries, exporter
+                //?} else {
+                /*recipes, advancements
+                *///?}
+        ) {
             @Override
             public void buildRecipes() {
 
@@ -58,12 +84,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOSSY_CHISELED_BRICKS_WALL, ModBlocks.MOSSY_CHISELED_BRICKS);
                 easyStonecutting(ModBlocks.MOSSY_CHISELED_BRICKS, ModBlocks.MOSSY_CHISELED_BRICKS_STAIRS, ModBlocks.MOSSY_CHISELED_BRICKS_SLAB, ModBlocks.MOSSY_CHISELED_BRICKS_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                    Ingredient.of(Blocks.BRICKS), RecipeCategory.BUILDING_BLOCKS,
-                    ModBlocks.CRACKED_BRICKS, 0.1F, 200
-                )
-                .unlockedBy("has_bricks", has(Blocks.BRICKS))
-                .save(output);
+                portSmelting(
+                    Blocks.BRICKS, RecipeCategory.BUILDING_BLOCKS,
+                    ModBlocks.CRACKED_BRICKS, 0.1F, 200);
                 stairBuilder(ModBlocks.CRACKED_BRICKS_STAIRS, Ingredient.of(ModBlocks.CRACKED_BRICKS))
                     .unlockedBy(getHasName(ModBlocks.CRACKED_BRICKS), has(ModBlocks.CRACKED_BRICKS))
                     .save(output);
@@ -71,12 +94,10 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CRACKED_BRICKS_WALL, ModBlocks.CRACKED_BRICKS);
                 easyStonecutting(ModBlocks.CRACKED_BRICKS, ModBlocks.CRACKED_BRICKS_STAIRS, ModBlocks.CRACKED_BRICKS_SLAB, ModBlocks.CRACKED_BRICKS_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                    Ingredient.of(ModBlocks.CHISELED_BRICKS), RecipeCategory.BUILDING_BLOCKS,
+                portSmelting(
+                    ModBlocks.CHISELED_BRICKS, RecipeCategory.BUILDING_BLOCKS,
                     ModBlocks.CRACKED_CHISELED_BRICKS, 0.1F, 200
-                )
-                .unlockedBy(getHasName(ModBlocks.CHISELED_BRICKS), has(ModBlocks.CHISELED_MIDNIGHT_BRICKS))
-                .save(output);
+                );
                 stairBuilder(ModBlocks.CRACKED_CHISELED_BRICKS_STAIRS, Ingredient.of(ModBlocks.CRACKED_CHISELED_BRICKS))
                     .unlockedBy(getHasName(ModBlocks.CRACKED_CHISELED_BRICKS), has(ModBlocks.CRACKED_CHISELED_BRICKS))
                     .save(output);
@@ -150,12 +171,10 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOSSY_TUFF_BRICKS_WALL, ModBlocks.MOSSY_TUFF_BRICKS);
                 easyStonecutting(ModBlocks.MOSSY_TUFF_BRICKS, ModBlocks.MOSSY_TUFF_BRICKS_STAIRS, ModBlocks.MOSSY_TUFF_BRICKS_SLAB, ModBlocks.MOSSY_TUFF_BRICKS_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                                Ingredient.of(Blocks.TUFF_BRICKS), RecipeCategory.BUILDING_BLOCKS,
+                portSmelting(
+                                Blocks.TUFF_BRICKS, RecipeCategory.BUILDING_BLOCKS,
                                 ModBlocks.CRACKED_TUFF_BRICKS, 0.1F, 200
-                        )
-                        .unlockedBy(getHasName(Blocks.TUFF_BRICKS), has(Blocks.TUFF_BRICKS))
-                        .save(output);
+                        );
                 stairBuilder(ModBlocks.CRACKED_TUFF_BRICKS_STAIRS, Ingredient.of(ModBlocks.CRACKED_TUFF_BRICKS))
                         .unlockedBy(getHasName(ModBlocks.CRACKED_TUFF_BRICKS), has(ModBlocks.CRACKED_TUFF_BRICKS))
                         .save(output);
@@ -215,9 +234,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_GOLD, Blocks.GOLD_BLOCK, 4);
                 twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GOLD_TRAPDOOR, Items.GOLD_INGOT);
                 grate(ModBlocks.GOLD_GRATE, Blocks.GOLD_BLOCK);
-                SimpleCookingRecipeBuilder.smelting(Ingredient.of(Items.GOLD_NUGGET), RecipeCategory.MISC, ModBlocks.GOLD_COINS , 0.1F, 200)
-                    .unlockedBy(getHasName(Items.GOLD_NUGGET), has(Items.GOLD_NUGGET))
-                    .save(output);
+                portSmelting(Items.GOLD_NUGGET, RecipeCategory.MISC, ModBlocks.GOLD_COINS , 0.1F, 200);
                 doorBuilder(ModBlocks.GOLD_DOOR, Ingredient.of(Items.GOLD_INGOT))
                     .unlockedBy(getHasName(Items.GOLD_INGOT), has(Items.GOLD_INGOT))
                     .save(output);
@@ -275,9 +292,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                     .unlockedBy("has_clay_ball", has(Items.CLAY_BALL))
                     .save(output);
                 twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.KAOLIN_CLAY, ModItems.KAOLIN_CLAY_BALL);
-                SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.KAOLIN_CLAY_BALL), RecipeCategory.MISC, ModItems.MIDNIGHT_BRICK, 0.3F, 200)
-                    .unlockedBy(getHasName(ModItems.KAOLIN_CLAY_BALL), has(ModItems.KAOLIN_CLAY_BALL))
-                    .save(output);
+                portSmelting(ModItems.KAOLIN_CLAY_BALL, RecipeCategory.MISC, ModItems.MIDNIGHT_BRICK, 0.3F, 200);
 
                 // MIDNIGHT BRICKS //
 
@@ -326,12 +341,10 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOSSY_CHISELED_MIDNIGHT_BRICKS_WALL, ModBlocks.MOSSY_CHISELED_MIDNIGHT_BRICKS);
                 easyStonecutting(ModBlocks.MOSSY_CHISELED_MIDNIGHT_BRICKS, ModBlocks.MOSSY_CHISELED_MIDNIGHT_BRICKS_STAIRS, ModBlocks.MOSSY_CHISELED_MIDNIGHT_BRICKS_SLAB, ModBlocks.MOSSY_CHISELED_MIDNIGHT_BRICKS_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                    Ingredient.of(ModBlocks.MIDNIGHT_BRICKS), RecipeCategory.BUILDING_BLOCKS,
+                portSmelting(
+                    ModBlocks.MIDNIGHT_BRICKS, RecipeCategory.BUILDING_BLOCKS,
                     ModBlocks.CRACKED_MIDNIGHT_BRICKS, 0.1F, 200
-                )
-                .unlockedBy(getHasName(ModBlocks.MIDNIGHT_BRICKS), has(ModBlocks.MIDNIGHT_BRICKS))
-                .save(output);
+                );
                 stairBuilder(ModBlocks.CRACKED_MIDNIGHT_BRICKS_STAIRS, Ingredient.of(ModBlocks.CRACKED_MIDNIGHT_BRICKS))
                         .unlockedBy(getHasName(ModBlocks.CRACKED_MIDNIGHT_BRICKS), has(ModBlocks.CRACKED_MIDNIGHT_BRICKS))
                         .save(output);
@@ -339,12 +352,10 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CRACKED_MIDNIGHT_BRICKS_WALL, ModBlocks.CRACKED_MIDNIGHT_BRICKS);
                 easyStonecutting(ModBlocks.CRACKED_MIDNIGHT_BRICKS, ModBlocks.CRACKED_MIDNIGHT_BRICKS_STAIRS, ModBlocks.CRACKED_MIDNIGHT_BRICKS_SLAB, ModBlocks.CRACKED_MIDNIGHT_BRICKS_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                    Ingredient.of(ModBlocks.CHISELED_MIDNIGHT_BRICKS), RecipeCategory.BUILDING_BLOCKS,
+                portSmelting(
+                    ModBlocks.CHISELED_MIDNIGHT_BRICKS, RecipeCategory.BUILDING_BLOCKS,
                     ModBlocks.CRACKED_CHISELED_MIDNIGHT_BRICKS, 0.1F, 200
-                )
-                .unlockedBy(getHasName(ModBlocks.CHISELED_MIDNIGHT_BRICKS), has(ModBlocks.CHISELED_MIDNIGHT_BRICKS))
-                .save(output);
+                );
                 stairBuilder(ModBlocks.CRACKED_CHISELED_MIDNIGHT_BRICKS_STAIRS, Ingredient.of(ModBlocks.CRACKED_CHISELED_MIDNIGHT_BRICKS))
                         .unlockedBy(getHasName(ModBlocks.CRACKED_CHISELED_MIDNIGHT_BRICKS), has(ModBlocks.CRACKED_CHISELED_MIDNIGHT_BRICKS))
                         .save(output);
@@ -354,9 +365,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
                 // MIXED BRICKS //
 
-                SimpleCookingRecipeBuilder.blasting(Ingredient.of(Blocks.BRICKS), RecipeCategory.BUILDING_BLOCKS, ModBlocks.TREATED_BRICKS, 0.1F, 200)
-                    .unlockedBy("has_bricks", has(Blocks.BRICKS))
-                    .save(output, getBlastingRecipeName(Blocks.BRICKS));
+                portBlasting(Blocks.BRICKS, RecipeCategory.BUILDING_BLOCKS, ModBlocks.TREATED_BRICKS, 0.1F, 200);
                 stairBuilder(ModBlocks.TREATED_BRICKS_STAIRS, Ingredient.of(ModBlocks.TREATED_BRICKS))
                         .unlockedBy(getHasName(ModBlocks.TREATED_BRICKS), has(ModBlocks.TREATED_BRICKS))
                         .save(output);
@@ -376,11 +385,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOSSY_TREATED_BRICKS_WALL, ModBlocks.MOSSY_TREATED_BRICKS);
                 easyStonecutting(ModBlocks.MOSSY_TREATED_BRICKS, ModBlocks.MOSSY_TREATED_BRICKS_STAIRS, ModBlocks.MOSSY_TREATED_BRICKS_SLAB, ModBlocks.MOSSY_TREATED_BRICKS_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                    Ingredient.of(ModBlocks.TREATED_BRICKS), RecipeCategory.BUILDING_BLOCKS,
-                    ModBlocks.CRACKED_TREATED_BRICKS, 0.1F, 200)
-                    .unlockedBy(getHasName(ModBlocks.TREATED_BRICKS), has(ModBlocks.TREATED_BRICKS))
-                    .save(output);
+                portSmelting(ModBlocks.TREATED_BRICKS, RecipeCategory.BUILDING_BLOCKS,
+                    ModBlocks.CRACKED_TREATED_BRICKS, 0.1F, 200);
                 stairBuilder(ModBlocks.CRACKED_TREATED_BRICKS_STAIRS, Ingredient.of(ModBlocks.CRACKED_TREATED_BRICKS))
                         .unlockedBy(getHasName(ModBlocks.CRACKED_TREATED_BRICKS), has(ModBlocks.CRACKED_TREATED_BRICKS))
                         .save(output);
@@ -408,11 +414,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOSSY_CHISELED_TREATED_BRICKS_WALL, ModBlocks.MOSSY_CHISELED_TREATED_BRICKS);
                 easyStonecutting(ModBlocks.MOSSY_CHISELED_TREATED_BRICKS, ModBlocks.MOSSY_CHISELED_TREATED_BRICKS_STAIRS, ModBlocks.MOSSY_CHISELED_TREATED_BRICKS_SLAB, ModBlocks.MOSSY_CHISELED_TREATED_BRICKS_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                    Ingredient.of(ModBlocks.CHISELED_TREATED_BRICKS), RecipeCategory.BUILDING_BLOCKS,
-                    ModBlocks.CRACKED_CHISELED_TREATED_BRICKS, 0.1F, 200)
-                    .unlockedBy("has_bricks", has(Blocks.BRICKS))
-                    .save(output);
+                portSmelting(
+                    ModBlocks.CHISELED_TREATED_BRICKS, RecipeCategory.BUILDING_BLOCKS,
+                    ModBlocks.CRACKED_CHISELED_TREATED_BRICKS, 0.1F, 200);
                 stairBuilder(ModBlocks.CRACKED_CHISELED_TREATED_BRICKS_STAIRS, Ingredient.of(ModBlocks.CRACKED_CHISELED_TREATED_BRICKS))
                         .unlockedBy(getHasName(ModBlocks.CRACKED_CHISELED_TREATED_BRICKS), has(ModBlocks.CRACKED_CHISELED_TREATED_BRICKS))
                         .save(output);
@@ -444,11 +448,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOSSY_MIXED_BRICKS_WALL, ModBlocks.MOSSY_MIXED_BRICKS);
                 easyStonecutting(ModBlocks.MOSSY_MIXED_BRICKS, ModBlocks.MOSSY_MIXED_BRICKS_STAIRS, ModBlocks.MOSSY_MIXED_BRICKS_SLAB, ModBlocks.MOSSY_MIXED_BRICKS_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                    Ingredient.of(ModBlocks.MIXED_BRICKS), RecipeCategory.BUILDING_BLOCKS,
-                    ModBlocks.CRACKED_MIXED_BRICKS, 0.1F, 200)
-                .unlockedBy(getHasName(ModBlocks.MIXED_BRICKS), has(ModBlocks.MIXED_BRICKS))
-                .save(output);
+                portSmelting(
+                    ModBlocks.MIXED_BRICKS, RecipeCategory.BUILDING_BLOCKS,
+                    ModBlocks.CRACKED_MIXED_BRICKS, 0.1F, 200);
                 stairBuilder(ModBlocks.CRACKED_MIXED_BRICKS_STAIRS, Ingredient.of(ModBlocks.CRACKED_MIXED_BRICKS))
                         .unlockedBy(getHasName(ModBlocks.CRACKED_MIXED_BRICKS), has(ModBlocks.CRACKED_MIXED_BRICKS))
                         .save(output);
@@ -511,11 +513,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOSSY_CALCITE_BRICKS_WALL, ModBlocks.MOSSY_CALCITE_BRICKS);
                 easyStonecutting(ModBlocks.MOSSY_CALCITE_BRICKS, ModBlocks.MOSSY_CALCITE_BRICKS_STAIRS, ModBlocks.MOSSY_CALCITE_BRICKS_SLAB, ModBlocks.MOSSY_CALCITE_BRICKS_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                    Ingredient.of(ModBlocks.CALCITE_BRICKS), RecipeCategory.BUILDING_BLOCKS,
-                    ModBlocks.CRACKED_CALCITE_BRICKS, 0.1F, 200)
-                .unlockedBy(getHasName(ModBlocks.CALCITE_BRICKS), has(ModBlocks.CALCITE_BRICKS))
-                .save(output);
+                portSmelting(
+                    ModBlocks.CALCITE_BRICKS, RecipeCategory.BUILDING_BLOCKS,
+                    ModBlocks.CRACKED_CALCITE_BRICKS, 0.1F, 200);
                 stairBuilder(ModBlocks.CRACKED_CALCITE_BRICKS_STAIRS, Ingredient.of(ModBlocks.CRACKED_CALCITE_BRICKS))
                         .unlockedBy(getHasName(ModBlocks.CRACKED_CALCITE_BRICKS), has(ModBlocks.CRACKED_CALCITE_BRICKS))
                         .save(output);
@@ -564,11 +564,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOSSY_ANDESITE_BRICKS_WALL, ModBlocks.MOSSY_ANDESITE_BRICKS);
                 easyStonecutting(ModBlocks.MOSSY_ANDESITE_BRICKS, ModBlocks.MOSSY_ANDESITE_BRICKS_STAIRS, ModBlocks.MOSSY_ANDESITE_BRICKS_SLAB, ModBlocks.MOSSY_ANDESITE_BRICKS_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                    Ingredient.of(ModBlocks.ANDESITE_BRICKS), RecipeCategory.BUILDING_BLOCKS,
-                    ModBlocks.CRACKED_ANDESITE_BRICKS, 0.1F, 200)
-                .unlockedBy(getHasName(ModBlocks.ANDESITE_BRICKS), has(ModBlocks.ANDESITE_BRICKS))
-                .save(output);
+                portSmelting(
+                    ModBlocks.ANDESITE_BRICKS, RecipeCategory.BUILDING_BLOCKS,
+                    ModBlocks.CRACKED_ANDESITE_BRICKS, 0.1F, 200);
                 stairBuilder(ModBlocks.CRACKED_ANDESITE_BRICKS_STAIRS, Ingredient.of(ModBlocks.CRACKED_ANDESITE_BRICKS))
                         .unlockedBy(getHasName(ModBlocks.CRACKED_ANDESITE_BRICKS), has(ModBlocks.CRACKED_ANDESITE_BRICKS))
                         .save(output);
@@ -617,11 +615,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOSSY_DIORITE_BRICKS_WALL, ModBlocks.MOSSY_DIORITE_BRICKS);
                 easyStonecutting(ModBlocks.MOSSY_DIORITE_BRICKS, ModBlocks.MOSSY_DIORITE_BRICKS_STAIRS, ModBlocks.MOSSY_DIORITE_BRICKS_SLAB, ModBlocks.MOSSY_DIORITE_BRICKS_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                    Ingredient.of(ModBlocks.DIORITE_BRICKS), RecipeCategory.BUILDING_BLOCKS,
-                    ModBlocks.CRACKED_DIORITE_BRICKS, 0.1F, 200)
-                .unlockedBy(getHasName(ModBlocks.DIORITE_BRICKS), has(ModBlocks.DIORITE_BRICKS))
-                .save(output);
+                portSmelting(
+                    ModBlocks.DIORITE_BRICKS, RecipeCategory.BUILDING_BLOCKS,
+                    ModBlocks.CRACKED_DIORITE_BRICKS, 0.1F, 200);
                 stairBuilder(ModBlocks.CRACKED_DIORITE_BRICKS_STAIRS, Ingredient.of(ModBlocks.CRACKED_DIORITE_BRICKS))
                         .unlockedBy(getHasName(ModBlocks.CRACKED_DIORITE_BRICKS), has(ModBlocks.CRACKED_DIORITE_BRICKS))
                         .save(output);
@@ -684,11 +680,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOSSY_DRIPSTONE_BRICKS_WALL, ModBlocks.MOSSY_DRIPSTONE_BRICKS);
                 easyStonecutting(ModBlocks.MOSSY_DRIPSTONE_BRICKS, ModBlocks.MOSSY_DRIPSTONE_BRICKS_STAIRS, ModBlocks.MOSSY_DRIPSTONE_BRICKS_SLAB, ModBlocks.MOSSY_DRIPSTONE_BRICKS_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                    Ingredient.of(ModBlocks.DRIPSTONE_BRICKS), RecipeCategory.BUILDING_BLOCKS,
-                    ModBlocks.CRACKED_DRIPSTONE_BRICKS, 0.1F, 200)
-                .unlockedBy(getHasName(ModBlocks.DRIPSTONE_BRICKS), has(ModBlocks.DRIPSTONE_BRICKS))
-                .save(output);
+                portSmelting(
+                    ModBlocks.DRIPSTONE_BRICKS, RecipeCategory.BUILDING_BLOCKS,
+                    ModBlocks.CRACKED_DRIPSTONE_BRICKS, 0.1F, 200);
                 stairBuilder(ModBlocks.CRACKED_DRIPSTONE_BRICKS_STAIRS, Ingredient.of(ModBlocks.CRACKED_DRIPSTONE_BRICKS))
                         .unlockedBy(getHasName(ModBlocks.CRACKED_DRIPSTONE_BRICKS), has(ModBlocks.CRACKED_DRIPSTONE_BRICKS))
                         .save(output);
@@ -737,11 +731,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOSSY_GRANITE_BRICKS_WALL, ModBlocks.MOSSY_GRANITE_BRICKS);
                 easyStonecutting(ModBlocks.MOSSY_GRANITE_BRICKS, ModBlocks.MOSSY_GRANITE_BRICKS_STAIRS, ModBlocks.MOSSY_GRANITE_BRICKS_SLAB, ModBlocks.MOSSY_GRANITE_BRICKS_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                    Ingredient.of(ModBlocks.GRANITE_BRICKS), RecipeCategory.BUILDING_BLOCKS,
-                    ModBlocks.CRACKED_GRANITE_BRICKS, 0.1F, 200)
-                .unlockedBy(getHasName(ModBlocks.GRANITE_BRICKS), has(ModBlocks.GRANITE_BRICKS))
-                .save(output);
+                portSmelting(
+                    ModBlocks.GRANITE_BRICKS, RecipeCategory.BUILDING_BLOCKS,
+                    ModBlocks.CRACKED_GRANITE_BRICKS, 0.1F, 200);
                 stairBuilder(ModBlocks.CRACKED_GRANITE_BRICKS_STAIRS, Ingredient.of(ModBlocks.CRACKED_GRANITE_BRICKS))
                         .unlockedBy(getHasName(ModBlocks.CRACKED_GRANITE_BRICKS), has(ModBlocks.CRACKED_GRANITE_BRICKS))
                         .save(output);
@@ -804,11 +796,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_OCEANSLATE_WALL, ModBlocks.POLISHED_OCEANSLATE);
                 easyStonecutting(ModBlocks.POLISHED_OCEANSLATE, ModBlocks.POLISHED_OCEANSLATE_STAIRS, ModBlocks.POLISHED_OCEANSLATE_SLAB, ModBlocks.POLISHED_OCEANSLATE_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                    Ingredient.of(ModBlocks.OCEANSLATE_BRICKS), RecipeCategory.BUILDING_BLOCKS,
-                    ModBlocks.CRACKED_OCEANSLATE_BRICKS, 0.1F, 200)
-                .unlockedBy(getHasName(ModBlocks.OCEANSLATE_BRICKS), has(ModBlocks.OCEANSLATE_BRICKS))
-                .save(output);
+                portSmelting(
+                    ModBlocks.OCEANSLATE_BRICKS, RecipeCategory.BUILDING_BLOCKS,
+                    ModBlocks.CRACKED_OCEANSLATE_BRICKS, 0.1F, 200);
                 stairBuilder(ModBlocks.CRACKED_OCEANSLATE_BRICKS_STAIRS, Ingredient.of(ModBlocks.CRACKED_OCEANSLATE_BRICKS))
                         .unlockedBy(getHasName(ModBlocks.CRACKED_OCEANSLATE_BRICKS), has(ModBlocks.CRACKED_OCEANSLATE_BRICKS))
                         .save(output);
@@ -828,136 +818,80 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.KELPY_OCEANSLATE_BRICKS_WALL, ModBlocks.KELPY_OCEANSLATE_BRICKS);
                 easyStonecutting(ModBlocks.KELPY_OCEANSLATE_BRICKS, ModBlocks.KELPY_OCEANSLATE_BRICKS_STAIRS, ModBlocks.KELPY_OCEANSLATE_BRICKS_SLAB, ModBlocks.KELPY_OCEANSLATE_BRICKS_WALL);
 
+                //? if <26.2 {
+                Item portBlackDye = Items.BLACK_DYE;
+                Item portBlueDye = Items.BLUE_DYE;
+                Item portBrownDye = Items.BROWN_DYE;
+                Item portCyanDye = Items.CYAN_DYE;
+                Item portGrayDye = Items.GRAY_DYE;
+                Item portGreenDye = Items.GREEN_DYE;
+                Item portLightBlueDye = Items.LIGHT_BLUE_DYE;
+                Item portLightGrayDye = Items.LIGHT_GRAY_DYE;
+                Item portLimeDye = Items.LIME_DYE;
+                Item portMagentaDye = Items.MAGENTA_DYE;
+                Item portOrangeDye = Items.ORANGE_DYE;
+                Item portPinkDye = Items.PINK_DYE;
+                Item portPurpleDye = Items.PURPLE_DYE;
+                Item portRedDye = Items.RED_DYE;
+                Item portYellowDye = Items.YELLOW_DYE;
+                Item portWhiteDye = Items.WHITE_DYE;
+                //?} else {
+                /*Item portBlackDye = Items.DYE.black();
+                Item portBlueDye = Items.DYE.blue();
+                Item portBrownDye = Items.DYE.brown();
+                Item portCyanDye = Items.DYE.cyan();
+                Item portGrayDye = Items.DYE.gray();
+                Item portGreenDye = Items.DYE.green();
+                Item portLightBlueDye = Items.DYE.lightBlue();
+                Item portLightGrayDye = Items.DYE.lightGray();
+                Item portLimeDye = Items.DYE.lime();
+                Item portMagentaDye = Items.DYE.magenta();
+                Item portOrangeDye = Items.DYE.orange();
+                Item portPinkDye = Items.DYE.pink();
+                Item portPurpleDye = Items.DYE.purple();
+                Item portRedDye = Items.DYE.red();
+                Item portYellowDye = Items.DYE.yellow();
+                Item portWhiteDye = Items.DYE.white();
+                *///?}
+
+
                 // SEATS //
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RED_SEAT, 4)
-                        .define('W', Blocks.RED_WOOL)
-                        .define('S', ItemTags.WOODEN_SLABS)
-                        .pattern("WW")
-                        .pattern("SS")
-                        .unlockedBy(getHasName(Blocks.RED_WOOL), has(Blocks.RED_WOOL))
-                        .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ORANGE_SEAT, 4)
-                        .define('W', Blocks.ORANGE_WOOL)
-                        .define('S', ItemTags.WOODEN_SLABS)
-                        .pattern("WW")
-                        .pattern("SS")
-                        .unlockedBy(getHasName(Blocks.ORANGE_WOOL), has(Blocks.ORANGE_WOOL))
-                        .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.YELLOW_SEAT, 4)
-                        .define('W', Blocks.YELLOW_WOOL)
-                        .define('S', ItemTags.WOODEN_SLABS)
-                        .pattern("WW")
-                        .pattern("SS")
-                        .unlockedBy(getHasName(Blocks.YELLOW_WOOL), has(Blocks.YELLOW_WOOL))
-                        .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.LIME_SEAT, 4)
-                        .define('W', Blocks.LIME_WOOL)
-                        .define('S', ItemTags.WOODEN_SLABS)
-                        .pattern("WW")
-                        .pattern("SS")
-                        .unlockedBy(getHasName(Blocks.LIME_WOOL), has(Blocks.LIME_WOOL))
-                        .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GREEN_SEAT, 4)
-                        .define('W', Blocks.GREEN_WOOL)
-                        .define('S', ItemTags.WOODEN_SLABS)
-                        .pattern("WW")
-                        .pattern("SS")
-                        .unlockedBy(getHasName(Blocks.GREEN_WOOL), has(Blocks.GREEN_WOOL))
-                        .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CYAN_SEAT, 4)
-                        .define('W', Blocks.CYAN_WOOL)
-                        .define('S', ItemTags.WOODEN_SLABS)
-                        .pattern("WW")
-                        .pattern("SS")
-                        .unlockedBy(getHasName(Blocks.CYAN_WOOL), has(Blocks.CYAN_WOOL))
-                        .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.LIGHT_BLUE_SEAT, 4)
-                        .define('W', Blocks.LIGHT_BLUE_WOOL)
-                        .define('S', ItemTags.WOODEN_SLABS)
-                        .pattern("WW")
-                        .pattern("SS")
-                        .unlockedBy(getHasName(Blocks.LIGHT_BLUE_WOOL), has(Blocks.LIGHT_BLUE_WOOL))
-                        .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BLUE_SEAT, 4)
-                        .define('W', Blocks.BLUE_WOOL)
-                        .define('S', ItemTags.WOODEN_SLABS)
-                        .pattern("WW")
-                        .pattern("SS")
-                        .unlockedBy(getHasName(Blocks.BLUE_WOOL), has(Blocks.BLUE_WOOL))
-                        .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.PINK_SEAT, 4)
-                        .define('W', Blocks.PINK_WOOL)
-                        .define('S', ItemTags.WOODEN_SLABS)
-                        .pattern("WW")
-                        .pattern("SS")
-                        .unlockedBy(getHasName(Blocks.PINK_WOOL), has(Blocks.PINK_WOOL))
-                        .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MAGENTA_SEAT, 4)
-                        .define('W', Blocks.MAGENTA_WOOL)
-                        .define('S', ItemTags.WOODEN_SLABS)
-                        .pattern("WW")
-                        .pattern("SS")
-                        .unlockedBy(getHasName(Blocks.MAGENTA_WOOL), has(Blocks.MAGENTA_WOOL))
-                        .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.PURPLE_SEAT, 4)
-                        .define('W', Blocks.PURPLE_WOOL)
-                        .define('S', ItemTags.WOODEN_SLABS)
-                        .pattern("WW")
-                        .pattern("SS")
-                        .unlockedBy(getHasName(Blocks.PURPLE_WOOL), has(Blocks.PURPLE_WOOL))
-                        .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BROWN_SEAT, 4)
-                        .define('W', Blocks.BROWN_WOOL)
-                        .define('S', ItemTags.WOODEN_SLABS)
-                        .pattern("WW")
-                        .pattern("SS")
-                        .unlockedBy(getHasName(Blocks.BROWN_WOOL), has(Blocks.BROWN_WOOL))
-                        .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.LIGHT_GRAY_SEAT, 4)
-                        .define('W', Blocks.LIGHT_GRAY_WOOL)
-                        .define('S', ItemTags.WOODEN_SLABS)
-                        .pattern("WW")
-                        .pattern("SS")
-                        .unlockedBy(getHasName(Blocks.LIGHT_GRAY_WOOL), has(Blocks.LIGHT_GRAY_WOOL))
-                        .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GRAY_SEAT, 4)
-                        .define('W', Blocks.GRAY_WOOL)
-                        .define('S', ItemTags.WOODEN_SLABS)
-                        .pattern("WW")
-                        .pattern("SS")
-                        .unlockedBy(getHasName(Blocks.GRAY_WOOL), has(Blocks.GRAY_WOOL))
-                        .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BLACK_SEAT, 4)
-                        .define('W', Blocks.BLACK_WOOL)
-                        .define('S', ItemTags.WOODEN_SLABS)
-                        .pattern("WW")
-                        .pattern("SS")
-                        .unlockedBy(getHasName(Blocks.BLACK_WOOL), has(Blocks.BLACK_WOOL))
-                        .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WHITE_SEAT, 4)
-                        .define('W', Blocks.WHITE_WOOL)
-                        .define('S', ItemTags.WOODEN_SLABS)
-                        .pattern("WW")
-                        .pattern("SS")
-                        .unlockedBy(getHasName(Blocks.WHITE_WOOL), has(Blocks.WHITE_WOOL))
-                        .save(output);
-
-                List<Item> list = List.of(Items.BLACK_DYE, Items.BLUE_DYE, Items.BROWN_DYE, Items.CYAN_DYE, Items.GRAY_DYE, Items.GREEN_DYE, Items.LIGHT_BLUE_DYE, Items.LIGHT_GRAY_DYE, Items.LIME_DYE, Items.MAGENTA_DYE, Items.ORANGE_DYE, Items.PINK_DYE, Items.PURPLE_DYE, Items.RED_DYE, Items.YELLOW_DYE, Items.WHITE_DYE);
+                //? if <26.2 {
+                seatRecipe(ModBlocks.RED_SEAT, Blocks.RED_WOOL);
+                seatRecipe(ModBlocks.ORANGE_SEAT, Blocks.ORANGE_WOOL);
+                seatRecipe(ModBlocks.YELLOW_SEAT, Blocks.YELLOW_WOOL);
+                seatRecipe(ModBlocks.LIME_SEAT, Blocks.LIME_WOOL);
+                seatRecipe(ModBlocks.GREEN_SEAT, Blocks.GREEN_WOOL);
+                seatRecipe(ModBlocks.CYAN_SEAT, Blocks.CYAN_WOOL);
+                seatRecipe(ModBlocks.LIGHT_BLUE_SEAT, Blocks.LIGHT_BLUE_WOOL);
+                seatRecipe(ModBlocks.BLUE_SEAT, Blocks.BLUE_WOOL);
+                seatRecipe(ModBlocks.PINK_SEAT, Blocks.PINK_WOOL);
+                seatRecipe(ModBlocks.MAGENTA_SEAT, Blocks.MAGENTA_WOOL);
+                seatRecipe(ModBlocks.PURPLE_SEAT, Blocks.PURPLE_WOOL);
+                seatRecipe(ModBlocks.BROWN_SEAT, Blocks.BROWN_WOOL);
+                seatRecipe(ModBlocks.LIGHT_GRAY_SEAT, Blocks.LIGHT_GRAY_WOOL);
+                seatRecipe(ModBlocks.GRAY_SEAT, Blocks.GRAY_WOOL);
+                seatRecipe(ModBlocks.BLACK_SEAT, Blocks.BLACK_WOOL);
+                seatRecipe(ModBlocks.WHITE_SEAT, Blocks.WHITE_WOOL);
+                //? } else {
+                /*seatRecipe(ModBlocks.RED_SEAT, Blocks.WOOL.red());
+                seatRecipe(ModBlocks.ORANGE_SEAT, Blocks.WOOL.orange());
+                seatRecipe(ModBlocks.YELLOW_SEAT, Blocks.WOOL.yellow());
+                seatRecipe(ModBlocks.LIME_SEAT, Blocks.WOOL.lime());
+                seatRecipe(ModBlocks.GREEN_SEAT, Blocks.WOOL.green());
+                seatRecipe(ModBlocks.CYAN_SEAT, Blocks.WOOL.cyan());
+                seatRecipe(ModBlocks.LIGHT_BLUE_SEAT, Blocks.WOOL.lightBlue());
+                seatRecipe(ModBlocks.BLUE_SEAT, Blocks.WOOL.blue());
+                seatRecipe(ModBlocks.PINK_SEAT, Blocks.WOOL.pink());
+                seatRecipe(ModBlocks.MAGENTA_SEAT, Blocks.WOOL.magenta());
+                seatRecipe(ModBlocks.PURPLE_SEAT, Blocks.WOOL.purple());
+                seatRecipe(ModBlocks.BROWN_SEAT, Blocks.WOOL.brown());
+                seatRecipe(ModBlocks.LIGHT_GRAY_SEAT, Blocks.WOOL.lightGray());
+                seatRecipe(ModBlocks.GRAY_SEAT, Blocks.WOOL.gray());
+                seatRecipe(ModBlocks.BLACK_SEAT, Blocks.WOOL.black());
+                seatRecipe(ModBlocks.WHITE_SEAT, Blocks.WOOL.white());
+                *///?}
+                List<Item> list = List.of(portBlackDye, portBlueDye, portBrownDye, portCyanDye, portGrayDye, portGreenDye, portLightBlueDye, portLightGrayDye, portLimeDye, portMagentaDye, portOrangeDye, portPinkDye, portPurpleDye, portRedDye, portYellowDye, portWhiteDye);
                 List<Item> list2 = List.of(ModBlocks.BLACK_SEAT.asItem(), ModBlocks.BLUE_SEAT.asItem(), ModBlocks.BROWN_SEAT.asItem(), ModBlocks.CYAN_SEAT.asItem(), ModBlocks.GRAY_SEAT.asItem(), ModBlocks.GREEN_SEAT.asItem(), ModBlocks.LIGHT_BLUE_SEAT.asItem(), ModBlocks.LIGHT_GRAY_SEAT.asItem(), ModBlocks.LIME_SEAT.asItem(), ModBlocks.MAGENTA_SEAT.asItem(), ModBlocks.ORANGE_SEAT.asItem(), ModBlocks.PINK_SEAT.asItem(), ModBlocks.PURPLE_SEAT.asItem(), ModBlocks.RED_SEAT.asItem(), ModBlocks.YELLOW_SEAT.asItem(), ModBlocks.WHITE_SEAT.asItem());
                 colorItemWithDye(list, list2, "seat_dye", RecipeCategory.BUILDING_BLOCKS);
 
@@ -1140,9 +1074,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 chiseled(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_SOUL_SANDSTONE, ModBlocks.SOUL_SANDSTONE_SLAB);
                 cut(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CUT_SOUL_SANDSTONE, ModBlocks.SOUL_SANDSTONE);
 
-                SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModBlocks.SOUL_SANDSTONE), RecipeCategory.BUILDING_BLOCKS, ModBlocks.SMOOTH_SOUL_SANDSTONE.asItem(),0.1f, 200)
-                    .unlockedBy(getHasName(ModBlocks.SOUL_SANDSTONE), has(ModBlocks.SOUL_SANDSTONE))
-                    .save(output);
+                portSmelting(ModBlocks.SOUL_SANDSTONE, RecipeCategory.BUILDING_BLOCKS, ModBlocks.SMOOTH_SOUL_SANDSTONE.asItem(),0.1f, 200);
 
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CUT_SOUL_SANDSTONE, ModBlocks.SOUL_SANDSTONE);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SOUL_SANDSTONE_SLAB, ModBlocks.SOUL_SANDSTONE, 2);
@@ -1162,853 +1094,186 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                     .unlockedBy(getHasName(Blocks.TERRACOTTA), has(Blocks.TERRACOTTA))
                     .save(output);
 
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_RED_WOOL, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.RED_WOOL)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.RED_WOOL), has(Blocks.RED_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_RED_SEAT, 4)
-                    .define('W', ModBlocks.ABERRANT_RED_WOOL)
-                    .define('S', ItemTags.WOODEN_SLABS)
-                    .pattern("WW")
-                    .pattern("SS")
-                    .unlockedBy(getHasName(ModBlocks.ABERRANT_RED_WOOL), has(ModBlocks.ABERRANT_RED_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_RED_CONCRETE, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.RED_CONCRETE)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.RED_CONCRETE), has(Blocks.RED_CONCRETE))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_RED_CONCRETE_POWER, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.RED_CONCRETE_POWDER)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.RED_CONCRETE_POWDER), has(Blocks.RED_CONCRETE_POWDER))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_RED_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.RED_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.RED_TERRACOTTA), has(Blocks.RED_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_RED_GLAZED_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.RED_GLAZED_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.RED_GLAZED_TERRACOTTA), has(Blocks.RED_GLAZED_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_ORANGE_WOOL, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.ORANGE_WOOL)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.ORANGE_WOOL), has(Blocks.ORANGE_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_ORANGE_SEAT, 4)
-                    .define('W', ModBlocks.ABERRANT_ORANGE_WOOL)
-                    .define('S', ItemTags.WOODEN_SLABS)
-                    .pattern("WW")
-                    .pattern("SS")
-                    .unlockedBy(getHasName(ModBlocks.ABERRANT_ORANGE_WOOL), has(ModBlocks.ABERRANT_ORANGE_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_ORANGE_CONCRETE, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.ORANGE_CONCRETE)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.ORANGE_CONCRETE), has(Blocks.ORANGE_CONCRETE))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_ORANGE_CONCRETE_POWER, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.ORANGE_CONCRETE_POWDER)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.ORANGE_CONCRETE_POWDER), has(Blocks.ORANGE_CONCRETE_POWDER))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_ORANGE_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.ORANGE_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.ORANGE_TERRACOTTA), has(Blocks.ORANGE_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_ORANGE_GLAZED_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.ORANGE_GLAZED_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.ORANGE_GLAZED_TERRACOTTA), has(Blocks.ORANGE_GLAZED_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_YELLOW_WOOL, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.YELLOW_WOOL)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.YELLOW_WOOL), has(Blocks.YELLOW_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_YELLOW_SEAT, 4)
-                    .define('W', ModBlocks.ABERRANT_YELLOW_WOOL)
-                    .define('S', ItemTags.WOODEN_SLABS)
-                    .pattern("WW")
-                    .pattern("SS")
-                    .unlockedBy(getHasName(ModBlocks.ABERRANT_YELLOW_WOOL), has(ModBlocks.ABERRANT_YELLOW_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_YELLOW_CONCRETE, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.YELLOW_CONCRETE)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.YELLOW_CONCRETE), has(Blocks.YELLOW_CONCRETE))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_YELLOW_CONCRETE_POWER, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.YELLOW_CONCRETE_POWDER)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.YELLOW_CONCRETE_POWDER), has(Blocks.YELLOW_CONCRETE_POWDER))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_YELLOW_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.YELLOW_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.YELLOW_TERRACOTTA), has(Blocks.YELLOW_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_YELLOW_GLAZED_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.YELLOW_GLAZED_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.YELLOW_GLAZED_TERRACOTTA), has(Blocks.YELLOW_GLAZED_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIME_WOOL, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.LIME_WOOL)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.LIME_WOOL), has(Blocks.LIME_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIME_SEAT, 4)
-                    .define('W', ModBlocks.ABERRANT_LIME_WOOL)
-                    .define('S', ItemTags.WOODEN_SLABS)
-                    .pattern("WW")
-                    .pattern("SS")
-                    .unlockedBy(getHasName(ModBlocks.ABERRANT_LIME_WOOL), has(ModBlocks.ABERRANT_LIME_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIME_CONCRETE, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.LIME_CONCRETE)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.LIME_CONCRETE), has(Blocks.LIME_CONCRETE))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIME_CONCRETE_POWER, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.LIME_CONCRETE_POWDER)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.LIME_CONCRETE_POWDER), has(Blocks.LIME_CONCRETE_POWDER))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIME_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.LIME_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.LIME_TERRACOTTA), has(Blocks.LIME_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIME_GLAZED_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.LIME_GLAZED_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.LIME_GLAZED_TERRACOTTA), has(Blocks.LIME_GLAZED_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_GREEN_WOOL, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.GREEN_WOOL)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.GREEN_WOOL), has(Blocks.GREEN_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_GREEN_SEAT, 4)
-                    .define('W', ModBlocks.ABERRANT_GREEN_WOOL)
-                    .define('S', ItemTags.WOODEN_SLABS)
-                    .pattern("WW")
-                    .pattern("SS")
-                    .unlockedBy(getHasName(ModBlocks.ABERRANT_GREEN_WOOL), has(ModBlocks.ABERRANT_GREEN_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_GREEN_CONCRETE, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.GREEN_CONCRETE)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.GREEN_CONCRETE), has(Blocks.GREEN_CONCRETE))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_GREEN_CONCRETE_POWER, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.GREEN_CONCRETE_POWDER)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.GREEN_CONCRETE_POWDER), has(Blocks.GREEN_CONCRETE_POWDER))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_GREEN_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.GREEN_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.GREEN_TERRACOTTA), has(Blocks.GREEN_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_GREEN_GLAZED_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.GREEN_GLAZED_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.GREEN_GLAZED_TERRACOTTA), has(Blocks.GREEN_GLAZED_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_CYAN_WOOL, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.CYAN_WOOL)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.CYAN_WOOL), has(Blocks.CYAN_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_CYAN_SEAT, 4)
-                    .define('W', ModBlocks.ABERRANT_CYAN_WOOL)
-                    .define('S', ItemTags.WOODEN_SLABS)
-                    .pattern("WW")
-                    .pattern("SS")
-                    .unlockedBy(getHasName(ModBlocks.ABERRANT_CYAN_WOOL), has(ModBlocks.ABERRANT_CYAN_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_CYAN_CONCRETE, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.CYAN_CONCRETE)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.CYAN_CONCRETE), has(Blocks.CYAN_CONCRETE))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_CYAN_CONCRETE_POWER, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.CYAN_CONCRETE_POWDER)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.CYAN_CONCRETE_POWDER), has(Blocks.CYAN_CONCRETE_POWDER))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_CYAN_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.CYAN_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.CYAN_TERRACOTTA), has(Blocks.CYAN_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_CYAN_GLAZED_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.CYAN_GLAZED_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.CYAN_GLAZED_TERRACOTTA), has(Blocks.CYAN_GLAZED_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIGHT_BLUE_WOOL, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.LIGHT_BLUE_WOOL)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.LIGHT_BLUE_WOOL), has(Blocks.LIGHT_BLUE_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIGHT_BLUE_SEAT, 4)
-                    .define('W', ModBlocks.ABERRANT_LIGHT_BLUE_WOOL)
-                    .define('S', ItemTags.WOODEN_SLABS)
-                    .pattern("WW")
-                    .pattern("SS")
-                    .unlockedBy(getHasName(ModBlocks.ABERRANT_LIGHT_BLUE_WOOL), has(ModBlocks.ABERRANT_LIGHT_BLUE_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIGHT_BLUE_CONCRETE, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.LIGHT_BLUE_CONCRETE)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.LIGHT_BLUE_CONCRETE), has(Blocks.LIGHT_BLUE_CONCRETE))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIGHT_BLUE_CONCRETE_POWER, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.LIGHT_BLUE_CONCRETE_POWDER)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.LIGHT_BLUE_CONCRETE_POWDER), has(Blocks.LIGHT_BLUE_CONCRETE_POWDER))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIGHT_BLUE_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.LIGHT_BLUE_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.LIGHT_BLUE_TERRACOTTA), has(Blocks.LIGHT_BLUE_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIGHT_BLUE_GLAZED_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.LIGHT_BLUE_GLAZED_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.LIGHT_BLUE_GLAZED_TERRACOTTA), has(Blocks.LIGHT_BLUE_GLAZED_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BLUE_WOOL, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.BLUE_WOOL)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.BLUE_WOOL), has(Blocks.BLUE_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BLUE_SEAT, 4)
-                    .define('W', ModBlocks.ABERRANT_BLUE_WOOL)
-                    .define('S', ItemTags.WOODEN_SLABS)
-                    .pattern("WW")
-                    .pattern("SS")
-                    .unlockedBy(getHasName(ModBlocks.ABERRANT_BLUE_WOOL), has(ModBlocks.ABERRANT_BLUE_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BLUE_CONCRETE, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.BLUE_CONCRETE)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.BLUE_CONCRETE), has(Blocks.BLUE_CONCRETE))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BLUE_CONCRETE_POWER, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.BLUE_CONCRETE_POWDER)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.BLUE_CONCRETE_POWDER), has(Blocks.BLUE_CONCRETE_POWDER))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BLUE_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.BLUE_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.BLUE_TERRACOTTA), has(Blocks.BLUE_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BLUE_GLAZED_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.BLUE_GLAZED_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.BLUE_GLAZED_TERRACOTTA), has(Blocks.BLUE_GLAZED_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_PINK_WOOL, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.PINK_WOOL)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.PINK_WOOL), has(Blocks.PINK_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_PINK_SEAT, 4)
-                    .define('W', ModBlocks.ABERRANT_PINK_WOOL)
-                    .define('S', ItemTags.WOODEN_SLABS)
-                    .pattern("WW")
-                    .pattern("SS")
-                    .unlockedBy(getHasName(ModBlocks.ABERRANT_PINK_WOOL), has(ModBlocks.ABERRANT_PINK_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_PINK_CONCRETE, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.PINK_CONCRETE)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.PINK_CONCRETE), has(Blocks.PINK_CONCRETE))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_PINK_CONCRETE_POWER, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.PINK_CONCRETE_POWDER)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.PINK_CONCRETE_POWDER), has(Blocks.PINK_CONCRETE_POWDER))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_PINK_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.PINK_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.PINK_TERRACOTTA), has(Blocks.PINK_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_PINK_GLAZED_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.PINK_GLAZED_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.PINK_GLAZED_TERRACOTTA), has(Blocks.PINK_GLAZED_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_MAGENTA_WOOL, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.MAGENTA_WOOL)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.MAGENTA_WOOL), has(Blocks.MAGENTA_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_MAGENTA_SEAT, 4)
-                    .define('W', ModBlocks.ABERRANT_MAGENTA_WOOL)
-                    .define('S', ItemTags.WOODEN_SLABS)
-                    .pattern("WW")
-                    .pattern("SS")
-                    .unlockedBy(getHasName(ModBlocks.ABERRANT_MAGENTA_WOOL), has(ModBlocks.ABERRANT_MAGENTA_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_MAGENTA_CONCRETE, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.MAGENTA_CONCRETE)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.MAGENTA_CONCRETE), has(Blocks.MAGENTA_CONCRETE))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_MAGENTA_CONCRETE_POWER, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.MAGENTA_CONCRETE_POWDER)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.MAGENTA_CONCRETE_POWDER), has(Blocks.MAGENTA_CONCRETE_POWDER))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_MAGENTA_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.MAGENTA_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.MAGENTA_TERRACOTTA), has(Blocks.MAGENTA_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_MAGENTA_GLAZED_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.MAGENTA_GLAZED_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.MAGENTA_GLAZED_TERRACOTTA), has(Blocks.MAGENTA_GLAZED_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_PURPLE_WOOL, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.PURPLE_WOOL)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.PURPLE_WOOL), has(Blocks.PURPLE_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_PURPLE_SEAT, 4)
-                    .define('W', ModBlocks.ABERRANT_PURPLE_WOOL)
-                    .define('S', ItemTags.WOODEN_SLABS)
-                    .pattern("WW")
-                    .pattern("SS")
-                    .unlockedBy(getHasName(ModBlocks.ABERRANT_PURPLE_WOOL), has(ModBlocks.ABERRANT_PURPLE_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_PURPLE_CONCRETE, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.PURPLE_CONCRETE)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.PURPLE_CONCRETE), has(Blocks.PURPLE_CONCRETE))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_PURPLE_CONCRETE_POWER, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.PURPLE_CONCRETE_POWDER)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.PURPLE_CONCRETE_POWDER), has(Blocks.PURPLE_CONCRETE_POWDER))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_PURPLE_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.PURPLE_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.PURPLE_TERRACOTTA), has(Blocks.PURPLE_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_PURPLE_GLAZED_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.PURPLE_GLAZED_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.PURPLE_GLAZED_TERRACOTTA), has(Blocks.PURPLE_GLAZED_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BROWN_WOOL, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.BROWN_WOOL)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.BROWN_WOOL), has(Blocks.BROWN_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BROWN_SEAT, 4)
-                    .define('W', ModBlocks.ABERRANT_BROWN_WOOL)
-                    .define('S', ItemTags.WOODEN_SLABS)
-                    .pattern("WW")
-                    .pattern("SS")
-                    .unlockedBy(getHasName(ModBlocks.ABERRANT_BROWN_WOOL), has(ModBlocks.ABERRANT_BROWN_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BROWN_CONCRETE, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.BROWN_CONCRETE)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.BROWN_CONCRETE), has(Blocks.BROWN_CONCRETE))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BROWN_CONCRETE_POWER, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.BROWN_CONCRETE_POWDER)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.BROWN_CONCRETE_POWDER), has(Blocks.BROWN_CONCRETE_POWDER))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BROWN_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.BROWN_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.BROWN_TERRACOTTA), has(Blocks.BROWN_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BROWN_GLAZED_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.BROWN_GLAZED_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.BROWN_GLAZED_TERRACOTTA), has(Blocks.BROWN_GLAZED_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BLACK_WOOL, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.BLACK_WOOL)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.BLACK_WOOL), has(Blocks.BLACK_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BLACK_SEAT, 4)
-                    .define('W', ModBlocks.ABERRANT_BLACK_WOOL)
-                    .define('S', ItemTags.WOODEN_SLABS)
-                    .pattern("WW")
-                    .pattern("SS")
-                    .unlockedBy(getHasName(ModBlocks.ABERRANT_BLACK_WOOL), has(ModBlocks.ABERRANT_BLACK_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BLACK_CONCRETE, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.BLACK_CONCRETE)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.BLACK_CONCRETE), has(Blocks.BLACK_CONCRETE))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BLACK_CONCRETE_POWER, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.BLACK_CONCRETE_POWDER)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.BLACK_CONCRETE_POWDER), has(Blocks.BLACK_CONCRETE_POWDER))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BLACK_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.BLACK_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.BLACK_TERRACOTTA), has(Blocks.BLACK_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BLACK_GLAZED_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.BLACK_GLAZED_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.BLACK_GLAZED_TERRACOTTA), has(Blocks.BLACK_GLAZED_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_GRAY_WOOL, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.GRAY_WOOL)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.GRAY_WOOL), has(Blocks.GRAY_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_GRAY_SEAT, 4)
-                    .define('W', ModBlocks.ABERRANT_GRAY_WOOL)
-                    .define('S', ItemTags.WOODEN_SLABS)
-                    .pattern("WW")
-                    .pattern("SS")
-                    .unlockedBy(getHasName(ModBlocks.ABERRANT_GRAY_WOOL), has(ModBlocks.ABERRANT_GRAY_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_GRAY_CONCRETE, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.GRAY_CONCRETE)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.GRAY_CONCRETE), has(Blocks.GRAY_CONCRETE))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_GRAY_CONCRETE_POWER, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.GRAY_CONCRETE_POWDER)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.GRAY_CONCRETE_POWDER), has(Blocks.GRAY_CONCRETE_POWDER))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_GRAY_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.GRAY_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.GRAY_TERRACOTTA), has(Blocks.GRAY_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_GRAY_GLAZED_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.GRAY_GLAZED_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.GRAY_GLAZED_TERRACOTTA), has(Blocks.GRAY_GLAZED_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIGHT_GRAY_WOOL, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.LIGHT_GRAY_WOOL)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.LIGHT_GRAY_WOOL), has(Blocks.LIGHT_GRAY_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIGHT_GRAY_SEAT, 4)
-                    .define('W', ModBlocks.ABERRANT_LIGHT_GRAY_WOOL)
-                    .define('S', ItemTags.WOODEN_SLABS)
-                    .pattern("WW")
-                    .pattern("SS")
-                    .unlockedBy(getHasName(ModBlocks.ABERRANT_LIGHT_GRAY_WOOL), has(ModBlocks.ABERRANT_LIGHT_GRAY_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIGHT_GRAY_CONCRETE, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.LIGHT_GRAY_CONCRETE)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.LIGHT_GRAY_CONCRETE), has(Blocks.LIGHT_GRAY_CONCRETE))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIGHT_GRAY_CONCRETE_POWER, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.LIGHT_GRAY_CONCRETE_POWDER)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.LIGHT_GRAY_CONCRETE_POWDER), has(Blocks.LIGHT_GRAY_CONCRETE_POWDER))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIGHT_GRAY_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.LIGHT_GRAY_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.LIGHT_GRAY_TERRACOTTA), has(Blocks.LIGHT_GRAY_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIGHT_GRAY_GLAZED_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.LIGHT_GRAY_GLAZED_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.LIGHT_GRAY_GLAZED_TERRACOTTA), has(Blocks.LIGHT_GRAY_GLAZED_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_WHITE_WOOL, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.WHITE_WOOL)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.WHITE_WOOL), has(Blocks.WHITE_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_WHITE_SEAT, 4)
-                    .define('W', ModBlocks.ABERRANT_WHITE_WOOL)
-                    .define('S', ItemTags.WOODEN_SLABS)
-                    .pattern("WW")
-                    .pattern("SS")
-                    .unlockedBy(getHasName(ModBlocks.ABERRANT_WHITE_WOOL), has(ModBlocks.ABERRANT_WHITE_WOOL))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_WHITE_CONCRETE, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.WHITE_CONCRETE)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.WHITE_CONCRETE), has(Blocks.WHITE_CONCRETE))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_WHITE_CONCRETE_POWER, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.WHITE_CONCRETE_POWDER)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.WHITE_CONCRETE_POWDER), has(Blocks.WHITE_CONCRETE_POWDER))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_WHITE_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.WHITE_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.WHITE_TERRACOTTA), has(Blocks.WHITE_TERRACOTTA))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_WHITE_GLAZED_TERRACOTTA, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.WHITE_GLAZED_TERRACOTTA)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.WHITE_GLAZED_TERRACOTTA), has(Blocks.WHITE_GLAZED_TERRACOTTA))
-                    .save(output);
+                //? if <26.2 {
+                aberrantRecipe(ModBlocks.ABERRANT_RED_WOOL, Blocks.RED_WOOL);
+                aberrantRecipe(ModBlocks.ABERRANT_RED_CONCRETE, Blocks.RED_CONCRETE);
+                aberrantRecipe(ModBlocks.ABERRANT_RED_CONCRETE_POWER, Blocks.RED_CONCRETE_POWDER);
+                aberrantRecipe(ModBlocks.ABERRANT_RED_TERRACOTTA, Blocks.RED_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_RED_GLAZED_TERRACOTTA, Blocks.RED_GLAZED_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_ORANGE_WOOL, Blocks.ORANGE_WOOL);
+                aberrantRecipe(ModBlocks.ABERRANT_ORANGE_CONCRETE, Blocks.ORANGE_CONCRETE);
+                aberrantRecipe(ModBlocks.ABERRANT_ORANGE_CONCRETE_POWER, Blocks.ORANGE_CONCRETE_POWDER);
+                aberrantRecipe(ModBlocks.ABERRANT_ORANGE_TERRACOTTA, Blocks.ORANGE_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_ORANGE_GLAZED_TERRACOTTA, Blocks.ORANGE_GLAZED_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_YELLOW_WOOL, Blocks.YELLOW_WOOL);
+                aberrantRecipe(ModBlocks.ABERRANT_YELLOW_CONCRETE, Blocks.YELLOW_CONCRETE);
+                aberrantRecipe(ModBlocks.ABERRANT_YELLOW_CONCRETE_POWER, Blocks.YELLOW_CONCRETE_POWDER);
+                aberrantRecipe(ModBlocks.ABERRANT_YELLOW_TERRACOTTA, Blocks.YELLOW_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_YELLOW_GLAZED_TERRACOTTA, Blocks.YELLOW_GLAZED_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_LIME_WOOL, Blocks.LIME_WOOL);
+                aberrantRecipe(ModBlocks.ABERRANT_LIME_CONCRETE, Blocks.LIME_CONCRETE);
+                aberrantRecipe(ModBlocks.ABERRANT_LIME_CONCRETE_POWER, Blocks.LIME_CONCRETE_POWDER);
+                aberrantRecipe(ModBlocks.ABERRANT_LIME_TERRACOTTA, Blocks.LIME_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_LIME_GLAZED_TERRACOTTA, Blocks.LIME_GLAZED_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_GREEN_WOOL, Blocks.GREEN_WOOL);
+                aberrantRecipe(ModBlocks.ABERRANT_GREEN_CONCRETE, Blocks.GREEN_CONCRETE);
+                aberrantRecipe(ModBlocks.ABERRANT_GREEN_CONCRETE_POWER, Blocks.GREEN_CONCRETE_POWDER);
+                aberrantRecipe(ModBlocks.ABERRANT_GREEN_TERRACOTTA, Blocks.GREEN_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_GREEN_GLAZED_TERRACOTTA, Blocks.GREEN_GLAZED_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_CYAN_WOOL, Blocks.CYAN_WOOL);
+                aberrantRecipe(ModBlocks.ABERRANT_CYAN_CONCRETE, Blocks.CYAN_CONCRETE);
+                aberrantRecipe(ModBlocks.ABERRANT_CYAN_CONCRETE_POWER, Blocks.CYAN_CONCRETE_POWDER);
+                aberrantRecipe(ModBlocks.ABERRANT_CYAN_TERRACOTTA, Blocks.CYAN_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_CYAN_GLAZED_TERRACOTTA, Blocks.CYAN_GLAZED_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_BLUE_WOOL, Blocks.LIGHT_BLUE_WOOL);
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_BLUE_CONCRETE, Blocks.LIGHT_BLUE_CONCRETE);
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_BLUE_CONCRETE_POWER, Blocks.LIGHT_BLUE_CONCRETE_POWDER);
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_BLUE_TERRACOTTA, Blocks.LIGHT_BLUE_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_BLUE_GLAZED_TERRACOTTA, Blocks.LIGHT_BLUE_GLAZED_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_BLUE_WOOL, Blocks.BLUE_WOOL);
+                aberrantRecipe(ModBlocks.ABERRANT_BLUE_CONCRETE, Blocks.BLUE_CONCRETE);
+                aberrantRecipe(ModBlocks.ABERRANT_BLUE_CONCRETE_POWER, Blocks.BLUE_CONCRETE_POWDER);
+                aberrantRecipe(ModBlocks.ABERRANT_BLUE_TERRACOTTA, Blocks.BLUE_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_BLUE_GLAZED_TERRACOTTA, Blocks.BLUE_GLAZED_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_PINK_WOOL, Blocks.PINK_WOOL);
+                aberrantRecipe(ModBlocks.ABERRANT_PINK_CONCRETE, Blocks.PINK_CONCRETE);
+                aberrantRecipe(ModBlocks.ABERRANT_PINK_CONCRETE_POWER, Blocks.PINK_CONCRETE_POWDER);
+                aberrantRecipe(ModBlocks.ABERRANT_PINK_TERRACOTTA, Blocks.PINK_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_PINK_GLAZED_TERRACOTTA, Blocks.PINK_GLAZED_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_MAGENTA_WOOL, Blocks.MAGENTA_WOOL);
+                aberrantRecipe(ModBlocks.ABERRANT_MAGENTA_CONCRETE, Blocks.MAGENTA_CONCRETE);
+                aberrantRecipe(ModBlocks.ABERRANT_MAGENTA_CONCRETE_POWER, Blocks.MAGENTA_CONCRETE_POWDER);
+                aberrantRecipe(ModBlocks.ABERRANT_MAGENTA_TERRACOTTA, Blocks.MAGENTA_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_MAGENTA_GLAZED_TERRACOTTA, Blocks.MAGENTA_GLAZED_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_PURPLE_WOOL, Blocks.PURPLE_WOOL);
+                aberrantRecipe(ModBlocks.ABERRANT_PURPLE_CONCRETE, Blocks.PURPLE_CONCRETE);
+                aberrantRecipe(ModBlocks.ABERRANT_PURPLE_CONCRETE_POWER, Blocks.PURPLE_CONCRETE_POWDER);
+                aberrantRecipe(ModBlocks.ABERRANT_PURPLE_TERRACOTTA, Blocks.PURPLE_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_PURPLE_GLAZED_TERRACOTTA, Blocks.PURPLE_GLAZED_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_BROWN_WOOL, Blocks.BROWN_WOOL);
+                aberrantRecipe(ModBlocks.ABERRANT_BROWN_CONCRETE, Blocks.BROWN_CONCRETE);
+                aberrantRecipe(ModBlocks.ABERRANT_BROWN_CONCRETE_POWER, Blocks.BROWN_CONCRETE_POWDER);
+                aberrantRecipe(ModBlocks.ABERRANT_BROWN_TERRACOTTA, Blocks.BROWN_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_BROWN_GLAZED_TERRACOTTA, Blocks.BROWN_GLAZED_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_BLACK_WOOL, Blocks.BLACK_WOOL);
+                aberrantRecipe(ModBlocks.ABERRANT_BLACK_CONCRETE, Blocks.BLACK_CONCRETE);
+                aberrantRecipe(ModBlocks.ABERRANT_BLACK_CONCRETE_POWER, Blocks.BLACK_CONCRETE_POWDER);
+                aberrantRecipe(ModBlocks.ABERRANT_BLACK_TERRACOTTA, Blocks.BLACK_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_BLACK_GLAZED_TERRACOTTA, Blocks.BLACK_GLAZED_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_GRAY_WOOL, Blocks.GRAY_WOOL);
+                aberrantRecipe(ModBlocks.ABERRANT_GRAY_CONCRETE, Blocks.GRAY_CONCRETE);
+                aberrantRecipe(ModBlocks.ABERRANT_GRAY_CONCRETE_POWER, Blocks.GRAY_CONCRETE_POWDER);
+                aberrantRecipe(ModBlocks.ABERRANT_GRAY_TERRACOTTA, Blocks.GRAY_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_GRAY_GLAZED_TERRACOTTA, Blocks.GRAY_GLAZED_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_GRAY_WOOL, Blocks.LIGHT_GRAY_WOOL);
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_GRAY_CONCRETE, Blocks.LIGHT_GRAY_CONCRETE);
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_GRAY_CONCRETE_POWER, Blocks.LIGHT_GRAY_CONCRETE_POWDER);
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_GRAY_TERRACOTTA, Blocks.LIGHT_GRAY_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_GRAY_GLAZED_TERRACOTTA, Blocks.LIGHT_GRAY_GLAZED_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_WHITE_WOOL, Blocks.WHITE_WOOL);
+                aberrantRecipe(ModBlocks.ABERRANT_WHITE_CONCRETE, Blocks.WHITE_CONCRETE);
+                aberrantRecipe(ModBlocks.ABERRANT_WHITE_CONCRETE_POWER, Blocks.WHITE_CONCRETE_POWDER);
+                aberrantRecipe(ModBlocks.ABERRANT_WHITE_TERRACOTTA, Blocks.WHITE_TERRACOTTA);
+                aberrantRecipe(ModBlocks.ABERRANT_WHITE_GLAZED_TERRACOTTA, Blocks.WHITE_GLAZED_TERRACOTTA);
+                //?} else {
+                /*aberrantRecipe(ModBlocks.ABERRANT_RED_WOOL, Blocks.WOOL.red());
+                aberrantRecipe(ModBlocks.ABERRANT_RED_CONCRETE, Blocks.CONCRETE.red());
+                aberrantRecipe(ModBlocks.ABERRANT_RED_CONCRETE_POWER, Blocks.CONCRETE_POWDER.red());
+                aberrantRecipe(ModBlocks.ABERRANT_RED_TERRACOTTA, Blocks.DYED_TERRACOTTA.red());
+                aberrantRecipe(ModBlocks.ABERRANT_RED_GLAZED_TERRACOTTA, Blocks.GLAZED_TERRACOTTA.red());
+                aberrantRecipe(ModBlocks.ABERRANT_ORANGE_WOOL, Blocks.WOOL.orange());
+                aberrantRecipe(ModBlocks.ABERRANT_ORANGE_CONCRETE, Blocks.CONCRETE.orange());
+                aberrantRecipe(ModBlocks.ABERRANT_ORANGE_CONCRETE_POWER, Blocks.CONCRETE_POWDER.orange());
+                aberrantRecipe(ModBlocks.ABERRANT_ORANGE_TERRACOTTA, Blocks.DYED_TERRACOTTA.orange());
+                aberrantRecipe(ModBlocks.ABERRANT_ORANGE_GLAZED_TERRACOTTA, Blocks.GLAZED_TERRACOTTA.orange());
+                aberrantRecipe(ModBlocks.ABERRANT_YELLOW_WOOL, Blocks.WOOL.yellow());
+                aberrantRecipe(ModBlocks.ABERRANT_YELLOW_CONCRETE, Blocks.CONCRETE.yellow());
+                aberrantRecipe(ModBlocks.ABERRANT_YELLOW_CONCRETE_POWER, Blocks.CONCRETE_POWDER.yellow());
+                aberrantRecipe(ModBlocks.ABERRANT_YELLOW_TERRACOTTA, Blocks.DYED_TERRACOTTA.yellow());
+                aberrantRecipe(ModBlocks.ABERRANT_YELLOW_GLAZED_TERRACOTTA, Blocks.GLAZED_TERRACOTTA.yellow());
+                aberrantRecipe(ModBlocks.ABERRANT_LIME_WOOL, Blocks.WOOL.lime());
+                aberrantRecipe(ModBlocks.ABERRANT_LIME_CONCRETE, Blocks.CONCRETE.lime());
+                aberrantRecipe(ModBlocks.ABERRANT_LIME_CONCRETE_POWER, Blocks.CONCRETE_POWDER.lime());
+                aberrantRecipe(ModBlocks.ABERRANT_LIME_TERRACOTTA, Blocks.DYED_TERRACOTTA.lime());
+                aberrantRecipe(ModBlocks.ABERRANT_LIME_GLAZED_TERRACOTTA, Blocks.GLAZED_TERRACOTTA.lime());
+                aberrantRecipe(ModBlocks.ABERRANT_GREEN_WOOL, Blocks.WOOL.green());
+                aberrantRecipe(ModBlocks.ABERRANT_GREEN_CONCRETE, Blocks.CONCRETE.green());
+                aberrantRecipe(ModBlocks.ABERRANT_GREEN_CONCRETE_POWER, Blocks.CONCRETE_POWDER.green());
+                aberrantRecipe(ModBlocks.ABERRANT_GREEN_TERRACOTTA, Blocks.DYED_TERRACOTTA.green());
+                aberrantRecipe(ModBlocks.ABERRANT_GREEN_GLAZED_TERRACOTTA, Blocks.GLAZED_TERRACOTTA.green());
+                aberrantRecipe(ModBlocks.ABERRANT_CYAN_WOOL, Blocks.WOOL.cyan());
+                aberrantRecipe(ModBlocks.ABERRANT_CYAN_CONCRETE, Blocks.CONCRETE.cyan());
+                aberrantRecipe(ModBlocks.ABERRANT_CYAN_CONCRETE_POWER, Blocks.CONCRETE_POWDER.cyan());
+                aberrantRecipe(ModBlocks.ABERRANT_CYAN_TERRACOTTA, Blocks.DYED_TERRACOTTA.cyan());
+                aberrantRecipe(ModBlocks.ABERRANT_CYAN_GLAZED_TERRACOTTA, Blocks.GLAZED_TERRACOTTA.cyan());
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_BLUE_WOOL, Blocks.WOOL.lightBlue());
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_BLUE_CONCRETE, Blocks.CONCRETE.lightBlue());
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_BLUE_CONCRETE_POWER, Blocks.CONCRETE_POWDER.lightBlue());
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_BLUE_TERRACOTTA, Blocks.DYED_TERRACOTTA.lightBlue());
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_BLUE_GLAZED_TERRACOTTA, Blocks.GLAZED_TERRACOTTA.lightBlue());
+                aberrantRecipe(ModBlocks.ABERRANT_BLUE_WOOL, Blocks.WOOL.blue());
+                aberrantRecipe(ModBlocks.ABERRANT_BLUE_CONCRETE, Blocks.CONCRETE.blue());
+                aberrantRecipe(ModBlocks.ABERRANT_BLUE_CONCRETE_POWER, Blocks.CONCRETE_POWDER.blue());
+                aberrantRecipe(ModBlocks.ABERRANT_BLUE_TERRACOTTA, Blocks.DYED_TERRACOTTA.blue());
+                aberrantRecipe(ModBlocks.ABERRANT_BLUE_GLAZED_TERRACOTTA, Blocks.GLAZED_TERRACOTTA.blue());
+                aberrantRecipe(ModBlocks.ABERRANT_PINK_WOOL, Blocks.WOOL.pink());
+                aberrantRecipe(ModBlocks.ABERRANT_PINK_CONCRETE, Blocks.CONCRETE.pink());
+                aberrantRecipe(ModBlocks.ABERRANT_PINK_CONCRETE_POWER, Blocks.CONCRETE_POWDER.pink());
+                aberrantRecipe(ModBlocks.ABERRANT_PINK_TERRACOTTA, Blocks.DYED_TERRACOTTA.pink());
+                aberrantRecipe(ModBlocks.ABERRANT_PINK_GLAZED_TERRACOTTA, Blocks.GLAZED_TERRACOTTA.pink());
+                aberrantRecipe(ModBlocks.ABERRANT_MAGENTA_WOOL, Blocks.WOOL.magenta());
+                aberrantRecipe(ModBlocks.ABERRANT_MAGENTA_CONCRETE, Blocks.CONCRETE.magenta());
+                aberrantRecipe(ModBlocks.ABERRANT_MAGENTA_CONCRETE_POWER, Blocks.CONCRETE_POWDER.magenta());
+                aberrantRecipe(ModBlocks.ABERRANT_MAGENTA_TERRACOTTA, Blocks.DYED_TERRACOTTA.magenta());
+                aberrantRecipe(ModBlocks.ABERRANT_MAGENTA_GLAZED_TERRACOTTA, Blocks.GLAZED_TERRACOTTA.magenta());
+                aberrantRecipe(ModBlocks.ABERRANT_PURPLE_WOOL, Blocks.WOOL.purple());
+                aberrantRecipe(ModBlocks.ABERRANT_PURPLE_CONCRETE, Blocks.CONCRETE.purple());
+                aberrantRecipe(ModBlocks.ABERRANT_PURPLE_CONCRETE_POWER, Blocks.CONCRETE_POWDER.purple());
+                aberrantRecipe(ModBlocks.ABERRANT_PURPLE_TERRACOTTA, Blocks.DYED_TERRACOTTA.purple());
+                aberrantRecipe(ModBlocks.ABERRANT_PURPLE_GLAZED_TERRACOTTA, Blocks.GLAZED_TERRACOTTA.purple());
+                aberrantRecipe(ModBlocks.ABERRANT_BROWN_WOOL, Blocks.WOOL.brown());
+                aberrantRecipe(ModBlocks.ABERRANT_BROWN_CONCRETE, Blocks.CONCRETE.brown());
+                aberrantRecipe(ModBlocks.ABERRANT_BROWN_CONCRETE_POWER, Blocks.CONCRETE_POWDER.brown());
+                aberrantRecipe(ModBlocks.ABERRANT_BROWN_TERRACOTTA, Blocks.DYED_TERRACOTTA.brown());
+                aberrantRecipe(ModBlocks.ABERRANT_BROWN_GLAZED_TERRACOTTA, Blocks.GLAZED_TERRACOTTA.brown());
+                aberrantRecipe(ModBlocks.ABERRANT_BLACK_WOOL, Blocks.WOOL.black());
+                aberrantRecipe(ModBlocks.ABERRANT_BLACK_CONCRETE, Blocks.CONCRETE.black());
+                aberrantRecipe(ModBlocks.ABERRANT_BLACK_CONCRETE_POWER, Blocks.CONCRETE_POWDER.black());
+                aberrantRecipe(ModBlocks.ABERRANT_BLACK_TERRACOTTA, Blocks.DYED_TERRACOTTA.black());
+                aberrantRecipe(ModBlocks.ABERRANT_BLACK_GLAZED_TERRACOTTA, Blocks.GLAZED_TERRACOTTA.black());
+                aberrantRecipe(ModBlocks.ABERRANT_GRAY_WOOL, Blocks.WOOL.gray());
+                aberrantRecipe(ModBlocks.ABERRANT_GRAY_CONCRETE, Blocks.CONCRETE.gray());
+                aberrantRecipe(ModBlocks.ABERRANT_GRAY_CONCRETE_POWER, Blocks.CONCRETE_POWDER.gray());
+                aberrantRecipe(ModBlocks.ABERRANT_GRAY_TERRACOTTA, Blocks.DYED_TERRACOTTA.gray());
+                aberrantRecipe(ModBlocks.ABERRANT_GRAY_GLAZED_TERRACOTTA, Blocks.GLAZED_TERRACOTTA.gray());
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_GRAY_WOOL, Blocks.WOOL.lightGray());
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_GRAY_CONCRETE, Blocks.CONCRETE.lightGray());
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_GRAY_CONCRETE_POWER, Blocks.CONCRETE_POWDER.lightGray());
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_GRAY_TERRACOTTA, Blocks.DYED_TERRACOTTA.lightGray());
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_GRAY_GLAZED_TERRACOTTA, Blocks.GLAZED_TERRACOTTA.lightGray());
+                aberrantRecipe(ModBlocks.ABERRANT_WHITE_WOOL, Blocks.WOOL.white());
+                aberrantRecipe(ModBlocks.ABERRANT_WHITE_CONCRETE, Blocks.CONCRETE.white());
+                aberrantRecipe(ModBlocks.ABERRANT_WHITE_CONCRETE_POWER, Blocks.CONCRETE_POWDER.white());
+                aberrantRecipe(ModBlocks.ABERRANT_WHITE_TERRACOTTA, Blocks.DYED_TERRACOTTA.white());
+                aberrantRecipe(ModBlocks.ABERRANT_WHITE_GLAZED_TERRACOTTA, Blocks.GLAZED_TERRACOTTA.white());
+                *///?}
+
+                seatRecipe(ModBlocks.ABERRANT_RED_SEAT, ModBlocks.ABERRANT_RED_WOOL);
+                seatRecipe(ModBlocks.ABERRANT_ORANGE_SEAT, ModBlocks.ABERRANT_ORANGE_WOOL);
+                seatRecipe(ModBlocks.ABERRANT_YELLOW_SEAT, ModBlocks.ABERRANT_YELLOW_WOOL);
+                seatRecipe(ModBlocks.ABERRANT_LIME_SEAT, ModBlocks.ABERRANT_LIME_WOOL);
+                seatRecipe(ModBlocks.ABERRANT_GREEN_SEAT, ModBlocks.ABERRANT_GREEN_WOOL);
+                seatRecipe(ModBlocks.ABERRANT_CYAN_SEAT, ModBlocks.ABERRANT_CYAN_WOOL);
+                seatRecipe(ModBlocks.ABERRANT_LIGHT_BLUE_SEAT, ModBlocks.ABERRANT_LIGHT_BLUE_WOOL);
+                seatRecipe(ModBlocks.ABERRANT_BLUE_SEAT, ModBlocks.ABERRANT_BLUE_WOOL);
+                seatRecipe(ModBlocks.ABERRANT_PINK_SEAT, ModBlocks.ABERRANT_PINK_WOOL);
+                seatRecipe(ModBlocks.ABERRANT_MAGENTA_SEAT, ModBlocks.ABERRANT_MAGENTA_WOOL);
+                seatRecipe(ModBlocks.ABERRANT_PURPLE_SEAT, ModBlocks.ABERRANT_PURPLE_WOOL);
+                seatRecipe(ModBlocks.ABERRANT_BROWN_SEAT, ModBlocks.ABERRANT_BROWN_WOOL);
+                seatRecipe(ModBlocks.ABERRANT_BLACK_SEAT, ModBlocks.ABERRANT_BLACK_WOOL);
+                seatRecipe(ModBlocks.ABERRANT_GRAY_SEAT, ModBlocks.ABERRANT_GRAY_WOOL);
+                seatRecipe(ModBlocks.ABERRANT_LIGHT_GRAY_SEAT, ModBlocks.ABERRANT_LIGHT_GRAY_WOOL);
+                seatRecipe(ModBlocks.ABERRANT_WHITE_SEAT, ModBlocks.ABERRANT_WHITE_WOOL);
 
                 easyRecipe(ModBlocks.ABERRANT_RED_WOOL, ModBlocks.ABERRANT_RED_WOOL_STAIRS, ModBlocks.ABERRANT_RED_WOOL_SLAB);
                 easyRecipe(ModBlocks.ABERRANT_RED_CONCRETE, ModBlocks.ABERRANT_RED_CONCRETE_STAIRS, ModBlocks.ABERRANT_RED_CONCRETE_SLAB, ModBlocks.ABERRANT_RED_CONCRETE_WALL);
@@ -2074,154 +1339,47 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 easyRecipe(ModBlocks.ABERRANT_WHITE_CONCRETE, ModBlocks.ABERRANT_WHITE_CONCRETE_STAIRS, ModBlocks.ABERRANT_WHITE_CONCRETE_SLAB, ModBlocks.ABERRANT_WHITE_CONCRETE_WALL);
                 easyRecipe(ModBlocks.ABERRANT_WHITE_TERRACOTTA, ModBlocks.ABERRANT_WHITE_TERRACOTTA_STAIRS, ModBlocks.ABERRANT_WHITE_TERRACOTTA_SLAB, ModBlocks.ABERRANT_WHITE_TERRACOTTA_WALL);
 
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_RED_CARPET, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.RED_CARPET)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.RED_CARPET), has(Blocks.RED_CARPET))
-                    .save(output);
+                //? if <26.2 {
+                aberrantRecipe(ModBlocks.ABERRANT_RED_CARPET, Blocks.RED_CARPET);
+                aberrantRecipe(ModBlocks.ABERRANT_ORANGE_CARPET, Blocks.ORANGE_CARPET);
+                aberrantRecipe(ModBlocks.ABERRANT_YELLOW_CARPET, Blocks.YELLOW_CARPET);
+                aberrantRecipe(ModBlocks.ABERRANT_LIME_CARPET, Blocks.LIME_CARPET);
+                aberrantRecipe(ModBlocks.ABERRANT_GREEN_CARPET, Blocks.GREEN_CARPET);
+                aberrantRecipe(ModBlocks.ABERRANT_CYAN_CARPET, Blocks.CYAN_CARPET);
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_BLUE_CARPET, Blocks.LIGHT_BLUE_CARPET);
+                aberrantRecipe(ModBlocks.ABERRANT_BLUE_CARPET, Blocks.BLUE_CARPET);
+                aberrantRecipe(ModBlocks.ABERRANT_PINK_CARPET, Blocks.PINK_CARPET);
+                aberrantRecipe(ModBlocks.ABERRANT_MAGENTA_CARPET, Blocks.MAGENTA_CARPET);
+                aberrantRecipe(ModBlocks.ABERRANT_PURPLE_CARPET, Blocks.PURPLE_CARPET);
+                aberrantRecipe(ModBlocks.ABERRANT_BROWN_CARPET, Blocks.BROWN_CARPET);
+                aberrantRecipe(ModBlocks.ABERRANT_BLACK_CARPET, Blocks.BLACK_CARPET);
+                aberrantRecipe(ModBlocks.ABERRANT_GRAY_CARPET, Blocks.GRAY_CARPET);
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_GRAY_CARPET, Blocks.LIGHT_GRAY_CARPET);
+                aberrantRecipe(ModBlocks.ABERRANT_WHITE_CARPET, Blocks.WHITE_CARPET);
+                //?} else {
+                /*aberrantRecipe(ModBlocks.ABERRANT_RED_CARPET, Blocks.CARPET.red());
+                aberrantRecipe(ModBlocks.ABERRANT_ORANGE_CARPET, Blocks.CARPET.orange());
+                aberrantRecipe(ModBlocks.ABERRANT_YELLOW_CARPET, Blocks.CARPET.yellow());
+                aberrantRecipe(ModBlocks.ABERRANT_LIME_CARPET, Blocks.CARPET.lime());
+                aberrantRecipe(ModBlocks.ABERRANT_GREEN_CARPET, Blocks.CARPET.green());
+                aberrantRecipe(ModBlocks.ABERRANT_CYAN_CARPET, Blocks.CARPET.cyan());
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_BLUE_CARPET, Blocks.CARPET.lightBlue());
+                aberrantRecipe(ModBlocks.ABERRANT_BLUE_CARPET, Blocks.CARPET.blue());
+                aberrantRecipe(ModBlocks.ABERRANT_PINK_CARPET, Blocks.CARPET.pink());
+                aberrantRecipe(ModBlocks.ABERRANT_MAGENTA_CARPET, Blocks.CARPET.magenta());
+                aberrantRecipe(ModBlocks.ABERRANT_PURPLE_CARPET, Blocks.CARPET.purple());
+                aberrantRecipe(ModBlocks.ABERRANT_BROWN_CARPET, Blocks.CARPET.brown());
+                aberrantRecipe(ModBlocks.ABERRANT_BLACK_CARPET, Blocks.CARPET.black());
+                aberrantRecipe(ModBlocks.ABERRANT_GRAY_CARPET, Blocks.CARPET.gray());
+                aberrantRecipe(ModBlocks.ABERRANT_LIGHT_GRAY_CARPET, Blocks.CARPET.lightGray());
+                aberrantRecipe(ModBlocks.ABERRANT_WHITE_CARPET, Blocks.CARPET.white());
+                *///?}
 
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_ORANGE_CARPET, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.ORANGE_CARPET)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.ORANGE_CARPET), has(Blocks.ORANGE_CARPET))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_YELLOW_CARPET, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.YELLOW_CARPET)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.YELLOW_CARPET), has(Blocks.YELLOW_CARPET))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIME_CARPET, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.LIME_CARPET)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.LIME_CARPET), has(Blocks.LIME_CARPET))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_GREEN_CARPET, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.GREEN_CARPET)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.GREEN_CARPET), has(Blocks.GREEN_CARPET))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_CYAN_CARPET, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.CYAN_CARPET)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.CYAN_CARPET), has(Blocks.CYAN_CARPET))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIGHT_BLUE_CARPET, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.LIGHT_BLUE_CARPET)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.LIGHT_BLUE_CARPET), has(Blocks.LIGHT_BLUE_CARPET))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BLUE_CARPET, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.BLUE_CARPET)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.BLUE_CARPET), has(Blocks.BLUE_CARPET))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_PINK_CARPET, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.PINK_CARPET)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.PINK_CARPET), has(Blocks.PINK_CARPET))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_MAGENTA_CARPET, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.MAGENTA_CARPET)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.MAGENTA_CARPET), has(Blocks.MAGENTA_CARPET))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_PURPLE_CARPET, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.PURPLE_CARPET)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.PURPLE_CARPET), has(Blocks.PURPLE_CARPET))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BROWN_CARPET, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.BROWN_CARPET)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.BROWN_CARPET), has(Blocks.BROWN_CARPET))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_BLACK_CARPET, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.BLACK_CARPET)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.BLACK_CARPET), has(Blocks.BLACK_CARPET))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_GRAY_CARPET, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.GRAY_CARPET)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.GRAY_CARPET), has(Blocks.GRAY_CARPET))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_LIGHT_GRAY_CARPET, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.LIGHT_GRAY_CARPET)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.LIGHT_GRAY_CARPET), has(Blocks.LIGHT_GRAY_CARPET))
-                    .save(output);
-
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_WHITE_CARPET, 8)
-                    .define('P', ModItems.ABERRANT_PASTE)
-                    .define('B', Blocks.WHITE_CARPET)
-                    .pattern("BBB")
-                    .pattern("BPB")
-                    .pattern("BBB")
-                    .unlockedBy(getHasName(Blocks.WHITE_CARPET), has(Blocks.WHITE_CARPET))
-                    .save(output);
 
                 // Custom Resin //
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.BEETROOT_RESIN_CLUMP, 9)
-                    .define('D', Items.RED_DYE)
+                    .define('D', portRedDye)
                     .define('P', ModItems.ABERRANT_PASTE)
                     .define('C', Items.RESIN_CLUMP)
                     .pattern("CDC")
@@ -2237,17 +1395,14 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                     .save(output);
                 easyStonecutting(ModBlocks.BEETROOT_RESIN_BLOCK, ModBlocks.BEETROOT_RESIN_BLOCK_STAIRS, ModBlocks.BEETROOT_RESIN_BLOCK_SLAB, ModBlocks.BEETROOT_RESIN_BLOCK_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                        Ingredient.of(ModItems.BEETROOT_RESIN_CLUMP), RecipeCategory.MISC, ModItems.BEETROOT_RESIN_BRICK, 0.1f, 200)
-                        .unlockedBy(getHasName(ModItems.BEETROOT_RESIN_CLUMP), has(ModItems.BEETROOT_RESIN_CLUMP))
-                        .save(output);
+                portSmelting(ModItems.BEETROOT_RESIN_CLUMP, RecipeCategory.MISC, ModItems.BEETROOT_RESIN_BRICK, 0.1f, 200);
                 twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BEETROOT_RESIN_BRICKS, ModItems.BEETROOT_RESIN_BRICK);
 
                 easyStonecutting(ModBlocks.BEETROOT_RESIN_BRICKS, ModBlocks.BEETROOT_RESIN_BRICKS_STAIRS, ModBlocks.BEETROOT_RESIN_BRICKS_SLAB, ModBlocks.BEETROOT_RESIN_BRICKS_WALL);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_BEETROOT_RESIN_BRICKS, ModBlocks.BEETROOT_RESIN_BRICKS);
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.CHORUS_RESIN_CLUMP, 9)
-                    .define('D', Items.PURPLE_DYE)
+                    .define('D', portPurpleDye)
                     .define('P', ModItems.ABERRANT_PASTE)
                     .define('C', Items.RESIN_CLUMP)
                     .pattern("CDC")
@@ -2263,17 +1418,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                     .save(output);
                 easyStonecutting(ModBlocks.CHORUS_RESIN_BLOCK, ModBlocks.CHORUS_RESIN_BLOCK_STAIRS, ModBlocks.CHORUS_RESIN_BLOCK_SLAB, ModBlocks.CHORUS_RESIN_BLOCK_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                        Ingredient.of(ModItems.CHORUS_RESIN_CLUMP), RecipeCategory.MISC, ModItems.CHORUS_RESIN_BRICK, 0.1f, 200)
-                        .unlockedBy(getHasName(ModItems.CHORUS_RESIN_CLUMP), has(ModItems.CHORUS_RESIN_CLUMP))
-                        .save(output);
+                portSmelting(
+                        ModItems.CHORUS_RESIN_CLUMP, RecipeCategory.MISC, ModItems.CHORUS_RESIN_BRICK, 0.1f, 200);
                 twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHORUS_RESIN_BRICKS, ModItems.CHORUS_RESIN_BRICK);
 
                 easyStonecutting(ModBlocks.CHORUS_RESIN_BRICKS, ModBlocks.CHORUS_RESIN_BRICKS_STAIRS, ModBlocks.CHORUS_RESIN_BRICKS_SLAB, ModBlocks.CHORUS_RESIN_BRICKS_WALL);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_CHORUS_RESIN_BRICKS, ModBlocks.CHORUS_RESIN_BRICKS);
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.LEMON_RESIN_CLUMP, 9)
-                    .define('D', Items.YELLOW_DYE)
+                    .define('D', portYellowDye)
                     .define('P', ModItems.ABERRANT_PASTE)
                     .define('C', Items.RESIN_CLUMP)
                     .pattern("CDC")
@@ -2289,17 +1442,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                     .save(output);
                 easyStonecutting(ModBlocks.LEMON_RESIN_BLOCK, ModBlocks.LEMON_RESIN_BLOCK_STAIRS, ModBlocks.LEMON_RESIN_BLOCK_SLAB, ModBlocks.LEMON_RESIN_BLOCK_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                        Ingredient.of(ModItems.LEMON_RESIN_CLUMP), RecipeCategory.MISC, ModItems.LEMON_RESIN_BRICK, 0.1f, 200)
-                        .unlockedBy(getHasName(ModItems.LEMON_RESIN_CLUMP), has(ModItems.LEMON_RESIN_CLUMP))
-                        .save(output);
+                portSmelting(
+                        ModItems.LEMON_RESIN_CLUMP, RecipeCategory.MISC, ModItems.LEMON_RESIN_BRICK, 0.1f, 200);
                 twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.LEMON_RESIN_BRICKS, ModItems.LEMON_RESIN_BRICK);
 
                 easyStonecutting(ModBlocks.LEMON_RESIN_BRICKS, ModBlocks.LEMON_RESIN_BRICKS_STAIRS, ModBlocks.LEMON_RESIN_BRICKS_SLAB, ModBlocks.LEMON_RESIN_BRICKS_WALL);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_LEMON_RESIN_BRICKS, ModBlocks.LEMON_RESIN_BRICKS);
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.GLACIER_RESIN_CLUMP, 9)
-                    .define('D', Items.LIGHT_BLUE_DYE)
+                    .define('D', portLightBlueDye)
                     .define('P', ModItems.ABERRANT_PASTE)
                     .define('C', Items.RESIN_CLUMP)
                     .pattern("CDC")
@@ -2315,17 +1466,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                     .save(output);
                 easyStonecutting(ModBlocks.GLACIER_RESIN_BLOCK, ModBlocks.GLACIER_RESIN_BLOCK_STAIRS, ModBlocks.GLACIER_RESIN_BLOCK_SLAB, ModBlocks.GLACIER_RESIN_BLOCK_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                        Ingredient.of(ModItems.GLACIER_RESIN_CLUMP), RecipeCategory.MISC, ModItems.GLACIER_RESIN_BRICK, 0.1f, 200)
-                        .unlockedBy(getHasName(ModItems.GLACIER_RESIN_CLUMP), has(ModItems.GLACIER_RESIN_CLUMP))
-                        .save(output);
+                portSmelting(
+                        ModItems.GLACIER_RESIN_CLUMP, RecipeCategory.MISC, ModItems.GLACIER_RESIN_BRICK, 0.1f, 200);
                 twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GLACIER_RESIN_BRICKS, ModItems.GLACIER_RESIN_BRICK);
 
                 easyStonecutting(ModBlocks.GLACIER_RESIN_BRICKS, ModBlocks.GLACIER_RESIN_BRICKS_STAIRS, ModBlocks.GLACIER_RESIN_BRICKS_SLAB, ModBlocks.GLACIER_RESIN_BRICKS_WALL);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_GLACIER_RESIN_BRICKS, ModBlocks.GLACIER_RESIN_BRICKS);
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.CARAMEL_RESIN_CLUMP, 9)
-                    .define('D', Items.ORANGE_DYE)
+                    .define('D', portOrangeDye)
                     .define('P', ModItems.ABERRANT_PASTE)
                     .define('C', Items.RESIN_CLUMP)
                     .pattern("CDC")
@@ -2343,17 +1492,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.DECORATIONS, ModBlocks.CARAMEL_RESIN_BLOCK_SLAB, ModBlocks.CARAMEL_RESIN_BLOCK);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CARAMEL_RESIN_BLOCK_WALL, ModBlocks.CARAMEL_RESIN_BLOCK);
 
-                SimpleCookingRecipeBuilder.smelting(
-                        Ingredient.of(ModItems.CARAMEL_RESIN_CLUMP), RecipeCategory.MISC, ModItems.CARAMEL_RESIN_BRICK, 0.1f, 200)
-                        .unlockedBy(getHasName(ModItems.CARAMEL_RESIN_CLUMP), has(ModItems.CARAMEL_RESIN_CLUMP))
-                        .save(output);
+                portSmelting(
+                        ModItems.CARAMEL_RESIN_CLUMP, RecipeCategory.MISC, ModItems.CARAMEL_RESIN_BRICK, 0.1f, 200);
                 twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CARAMEL_RESIN_BRICKS, ModItems.CARAMEL_RESIN_BRICK);
 
                 easyStonecutting(ModBlocks.CARAMEL_RESIN_BRICKS, ModBlocks.CARAMEL_RESIN_BRICKS_STAIRS, ModBlocks.CARAMEL_RESIN_BRICKS_SLAB, ModBlocks.CARAMEL_RESIN_BRICKS_WALL);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_CARAMEL_RESIN_BRICKS, ModBlocks.CARAMEL_RESIN_BRICKS);
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.TOXIC_RESIN_CLUMP, 9)
-                    .define('D', Items.LIME_DYE)
+                    .define('D', portLimeDye)
                     .define('P', ModItems.ABERRANT_PASTE)
                     .define('C', Items.RESIN_CLUMP)
                     .pattern("CDC")
@@ -2369,17 +1516,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                     .save(output);
                 easyStonecutting(ModBlocks.TOXIC_RESIN_BLOCK, ModBlocks.TOXIC_RESIN_BLOCK_STAIRS, ModBlocks.TOXIC_RESIN_BLOCK_SLAB, ModBlocks.TOXIC_RESIN_BLOCK_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                        Ingredient.of(ModItems.TOXIC_RESIN_CLUMP), RecipeCategory.MISC, ModItems.TOXIC_RESIN_BRICK, 0.1f, 200)
-                        .unlockedBy(getHasName(ModItems.TOXIC_RESIN_CLUMP), has(ModItems.TOXIC_RESIN_CLUMP))
-                        .save(output);
+                portSmelting(
+                        ModItems.TOXIC_RESIN_CLUMP, RecipeCategory.MISC, ModItems.TOXIC_RESIN_BRICK, 0.1f, 200);
                 twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.TOXIC_RESIN_BRICKS, ModItems.TOXIC_RESIN_BRICK);
 
                 easyStonecutting(ModBlocks.TOXIC_RESIN_BRICKS, ModBlocks.TOXIC_RESIN_BRICKS_STAIRS, ModBlocks.TOXIC_RESIN_BRICKS_SLAB, ModBlocks.TOXIC_RESIN_BRICKS_WALL);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_TOXIC_RESIN_BRICKS, ModBlocks.TOXIC_RESIN_BRICKS);
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.JADE_RESIN_CLUMP, 9)
-                    .define('D', Items.CYAN_DYE)
+                    .define('D', portCyanDye)
                     .define('P', ModItems.ABERRANT_PASTE)
                     .define('C', Items.RESIN_CLUMP)
                     .pattern("CDC")
@@ -2395,17 +1540,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                     .save(output);
                 easyStonecutting(ModBlocks.JADE_RESIN_BLOCK, ModBlocks.JADE_RESIN_BLOCK_STAIRS, ModBlocks.JADE_RESIN_BLOCK_SLAB, ModBlocks.JADE_RESIN_BLOCK_WALL);
 
-                SimpleCookingRecipeBuilder.smelting(
-                        Ingredient.of(ModItems.JADE_RESIN_CLUMP), RecipeCategory.MISC, ModItems.JADE_RESIN_BRICK, 0.1f, 200)
-                        .unlockedBy(getHasName(ModItems.JADE_RESIN_CLUMP), has(ModItems.JADE_RESIN_CLUMP))
-                        .save(output);
+                portSmelting(
+                        ModItems.JADE_RESIN_CLUMP, RecipeCategory.MISC, ModItems.JADE_RESIN_BRICK, 0.1f, 200);
                 twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.JADE_RESIN_BRICKS, ModItems.JADE_RESIN_BRICK);
 
                 easyStonecutting(ModBlocks.JADE_RESIN_BRICKS, ModBlocks.JADE_RESIN_BRICKS_STAIRS, ModBlocks.JADE_RESIN_BRICKS_SLAB, ModBlocks.JADE_RESIN_BRICKS_WALL);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_JADE_RESIN_BRICKS, ModBlocks.JADE_RESIN_BRICKS);
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.BUBBLE_RESIN_CLUMP, 9)
-                    .define('D', Items.CYAN_DYE)
+                    .define('D', portPinkDye)
                     .define('P', ModItems.ABERRANT_PASTE)
                     .define('C', Items.RESIN_CLUMP)
                     .pattern("CDC")
@@ -2423,10 +1566,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.DECORATIONS, ModBlocks.BUBBLE_RESIN_BLOCK_SLAB, ModBlocks.BUBBLE_RESIN_BLOCK);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BUBBLE_RESIN_BLOCK_WALL, ModBlocks.BUBBLE_RESIN_BLOCK);
 
-                SimpleCookingRecipeBuilder.smelting(
-                        Ingredient.of(ModItems.BUBBLE_RESIN_CLUMP), RecipeCategory.MISC, ModItems.BUBBLE_RESIN_BRICK, 0.1f, 200)
-                        .unlockedBy(getHasName(ModItems.BUBBLE_RESIN_CLUMP), has(ModItems.BUBBLE_RESIN_CLUMP))
-                        .save(output);
+                portSmelting(
+                        ModItems.BUBBLE_RESIN_CLUMP, RecipeCategory.MISC, ModItems.BUBBLE_RESIN_BRICK, 0.1f, 200);
                 twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BUBBLE_RESIN_BRICKS, ModItems.BUBBLE_RESIN_BRICK);
 
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BUBBLE_RESIN_BRICKS_SLAB, ModBlocks.BUBBLE_RESIN_BRICKS, 2);
@@ -2435,7 +1576,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_BUBBLE_RESIN_BRICKS, ModBlocks.BUBBLE_RESIN_BRICKS);
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.OCEAN_RESIN_CLUMP, 9)
-                    .define('D', Items.BLUE_DYE)
+                    .define('D', portBlueDye)
                     .define('P', ModItems.ABERRANT_PASTE)
                     .define('C', Items.RESIN_CLUMP)
                     .pattern("CDC")
@@ -2453,10 +1594,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.DECORATIONS, ModBlocks.OCEAN_RESIN_BLOCK_SLAB, ModBlocks.OCEAN_RESIN_BLOCK);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.OCEAN_RESIN_BLOCK_WALL, ModBlocks.OCEAN_RESIN_BLOCK);
 
-                SimpleCookingRecipeBuilder.smelting(
-                        Ingredient.of(ModItems.OCEAN_RESIN_CLUMP), RecipeCategory.MISC, ModItems.OCEAN_RESIN_BRICK, 0.1f, 200)
-                        .unlockedBy(getHasName(ModItems.OCEAN_RESIN_CLUMP), has(ModItems.OCEAN_RESIN_CLUMP))
-                        .save(output);
+                portSmelting(
+                        ModItems.OCEAN_RESIN_CLUMP, RecipeCategory.MISC, ModItems.OCEAN_RESIN_BRICK, 0.1f, 200);
                 twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.OCEAN_RESIN_BRICKS, ModItems.OCEAN_RESIN_BRICK);
 
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.OCEAN_RESIN_BRICKS_SLAB, ModBlocks.OCEAN_RESIN_BRICKS, 2);
@@ -2465,7 +1604,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_OCEAN_RESIN_BRICKS, ModBlocks.OCEAN_RESIN_BRICKS);
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.EMERALD_RESIN_CLUMP, 9)
-                    .define('D', Items.GREEN_DYE)
+                    .define('D', portGreenDye)
                     .define('P', ModItems.ABERRANT_PASTE)
                     .define('C', Items.RESIN_CLUMP)
                     .pattern("CDC")
@@ -2483,10 +1622,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.DECORATIONS, ModBlocks.EMERALD_RESIN_BLOCK_SLAB, ModBlocks.EMERALD_RESIN_BLOCK);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.EMERALD_RESIN_BLOCK_WALL, ModBlocks.EMERALD_RESIN_BLOCK);
 
-                SimpleCookingRecipeBuilder.smelting(
-                        Ingredient.of(ModItems.EMERALD_RESIN_CLUMP), RecipeCategory.MISC, ModItems.EMERALD_RESIN_BRICK, 0.1f, 200)
-                        .unlockedBy(getHasName(ModItems.EMERALD_RESIN_CLUMP), has(ModItems.EMERALD_RESIN_CLUMP))
-                        .save(output);
+                portSmelting(
+                        ModItems.EMERALD_RESIN_CLUMP, RecipeCategory.MISC, ModItems.EMERALD_RESIN_BRICK, 0.1f, 200);
                 twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.EMERALD_RESIN_BRICKS, ModItems.EMERALD_RESIN_BRICK);
 
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.EMERALD_RESIN_BRICKS_SLAB, ModBlocks.EMERALD_RESIN_BRICKS, 2);
@@ -2495,7 +1632,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_EMERALD_RESIN_BRICKS, ModBlocks.EMERALD_RESIN_BRICKS);
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.DUSK_RESIN_CLUMP, 9)
-                    .define('D', Items.MAGENTA_DYE)
+                    .define('D', portMagentaDye)
                     .define('P', ModItems.ABERRANT_PASTE)
                     .define('C', Items.RESIN_CLUMP)
                     .pattern("CDC")
@@ -2513,10 +1650,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.DECORATIONS, ModBlocks.DUSK_RESIN_BLOCK_SLAB, ModBlocks.DUSK_RESIN_BLOCK);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DUSK_RESIN_BLOCK_WALL, ModBlocks.DUSK_RESIN_BLOCK);
 
-                SimpleCookingRecipeBuilder.smelting(
-                        Ingredient.of(ModItems.DUSK_RESIN_CLUMP), RecipeCategory.MISC, ModItems.DUSK_RESIN_BRICK, 0.1f, 200)
-                        .unlockedBy(getHasName(ModItems.DUSK_RESIN_CLUMP), has(ModItems.DUSK_RESIN_CLUMP))
-                        .save(output);
+                portSmelting(
+                        ModItems.DUSK_RESIN_CLUMP, RecipeCategory.MISC, ModItems.DUSK_RESIN_BRICK, 0.1f, 200);
                 twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DUSK_RESIN_BRICKS, ModItems.DUSK_RESIN_BRICK);
 
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DUSK_RESIN_BRICKS_SLAB, ModBlocks.DUSK_RESIN_BRICKS, 2);
@@ -2525,7 +1660,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_DUSK_RESIN_BRICKS, ModBlocks.DUSK_RESIN_BRICKS);
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.DAYBREAK_RESIN_CLUMP, 9)
-                    .define('D', Items.WHITE_DYE)
+                    .define('D', portWhiteDye)
                     .define('P', ModItems.ABERRANT_PASTE)
                     .define('C', Items.RESIN_CLUMP)
                     .pattern("CDC")
@@ -2543,10 +1678,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.DECORATIONS, ModBlocks.DAYBREAK_RESIN_BLOCK_SLAB, ModBlocks.DAYBREAK_RESIN_BLOCK);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DAYBREAK_RESIN_BLOCK_WALL, ModBlocks.DAYBREAK_RESIN_BLOCK);
 
-                SimpleCookingRecipeBuilder.smelting(
-                        Ingredient.of(ModItems.DAYBREAK_RESIN_CLUMP), RecipeCategory.MISC, ModItems.DAYBREAK_RESIN_BRICK, 0.1f, 200)
-                        .unlockedBy(getHasName(ModItems.DAYBREAK_RESIN_CLUMP), has(ModItems.DAYBREAK_RESIN_CLUMP))
-                        .save(output);
+                portSmelting(
+                        ModItems.DAYBREAK_RESIN_CLUMP, RecipeCategory.MISC, ModItems.DAYBREAK_RESIN_BRICK, 0.1f, 200);
                 twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DAYBREAK_RESIN_BRICKS, ModItems.DAYBREAK_RESIN_BRICK);
 
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DAYBREAK_RESIN_BRICKS_SLAB, ModBlocks.DAYBREAK_RESIN_BRICKS, 2);
@@ -2555,7 +1688,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_DAYBREAK_RESIN_BRICKS, ModBlocks.DAYBREAK_RESIN_BRICKS);
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.SILT_RESIN_CLUMP, 9)
-                    .define('D', Items.LIGHT_GRAY_DYE)
+                    .define('D', portLightGrayDye)
                     .define('P', ModItems.ABERRANT_PASTE)
                     .define('C', Items.RESIN_CLUMP)
                     .pattern("CDC")
@@ -2573,10 +1706,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.DECORATIONS, ModBlocks.SILT_RESIN_BLOCK_SLAB, ModBlocks.SILT_RESIN_BLOCK);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SILT_RESIN_BLOCK_WALL, ModBlocks.SILT_RESIN_BLOCK);
 
-                SimpleCookingRecipeBuilder.smelting(
-                        Ingredient.of(ModItems.SILT_RESIN_CLUMP), RecipeCategory.MISC, ModItems.SILT_RESIN_BRICK, 0.1f, 200)
-                        .unlockedBy(getHasName(ModItems.SILT_RESIN_CLUMP), has(ModItems.SILT_RESIN_CLUMP))
-                        .save(output);
+                portSmelting(
+                        ModItems.SILT_RESIN_CLUMP, RecipeCategory.MISC, ModItems.SILT_RESIN_BRICK, 0.1f, 200);
                 twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SILT_RESIN_BRICKS, ModItems.SILT_RESIN_BRICK);
 
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SILT_RESIN_BRICKS_SLAB, ModBlocks.SILT_RESIN_BRICKS, 2);
@@ -2585,7 +1716,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_SILT_RESIN_BRICKS, ModBlocks.SILT_RESIN_BRICKS);
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.GRAPHITE_RESIN_CLUMP, 9)
-                    .define('D', Items.GRAY_DYE)
+                    .define('D', portGrayDye)
                     .define('P', ModItems.ABERRANT_PASTE)
                     .define('C', Items.RESIN_CLUMP)
                     .pattern("CDC")
@@ -2603,10 +1734,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.DECORATIONS, ModBlocks.GRAPHITE_RESIN_BLOCK_SLAB, ModBlocks.GRAPHITE_RESIN_BLOCK);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GRAPHITE_RESIN_BLOCK_WALL, ModBlocks.GRAPHITE_RESIN_BLOCK);
 
-                SimpleCookingRecipeBuilder.smelting(
-                        Ingredient.of(ModItems.GRAPHITE_RESIN_CLUMP), RecipeCategory.MISC, ModItems.GRAPHITE_RESIN_BRICK, 0.1f, 200)
-                        .unlockedBy(getHasName(ModItems.GRAPHITE_RESIN_CLUMP), has(ModItems.GRAPHITE_RESIN_CLUMP))
-                        .save(output);
+                portSmelting(
+                        ModItems.GRAPHITE_RESIN_CLUMP, RecipeCategory.MISC, ModItems.GRAPHITE_RESIN_BRICK, 0.1f, 200);
                 twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GRAPHITE_RESIN_BRICKS, ModItems.GRAPHITE_RESIN_BRICK);
 
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GRAPHITE_RESIN_BRICKS_SLAB, ModBlocks.GRAPHITE_RESIN_BRICKS, 2);
@@ -2615,7 +1744,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_GRAPHITE_RESIN_BRICKS, ModBlocks.GRAPHITE_RESIN_BRICKS);
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.OBSIDIAN_RESIN_CLUMP, 9)
-                    .define('D', Items.BLACK_DYE)
+                    .define('D', portBlackDye)
                     .define('P', ModItems.ABERRANT_PASTE)
                     .define('C', Items.RESIN_CLUMP)
                     .pattern("CDC")
@@ -2633,10 +1762,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.DECORATIONS, ModBlocks.OBSIDIAN_RESIN_BLOCK_SLAB, ModBlocks.OBSIDIAN_RESIN_BLOCK);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.OBSIDIAN_RESIN_BLOCK_WALL, ModBlocks.OBSIDIAN_RESIN_BLOCK);
 
-                SimpleCookingRecipeBuilder.smelting(
-                        Ingredient.of(ModItems.OBSIDIAN_RESIN_CLUMP), RecipeCategory.MISC, ModItems.OBSIDIAN_RESIN_BRICK, 0.1f, 200)
-                        .unlockedBy(getHasName(ModItems.OBSIDIAN_RESIN_CLUMP), has(ModItems.OBSIDIAN_RESIN_CLUMP))
-                        .save(output);
+                portSmelting(
+                        ModItems.OBSIDIAN_RESIN_CLUMP, RecipeCategory.MISC, ModItems.OBSIDIAN_RESIN_BRICK, 0.1f, 200);
                 twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.OBSIDIAN_RESIN_BRICKS, ModItems.OBSIDIAN_RESIN_BRICK);
 
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.OBSIDIAN_RESIN_BRICKS_SLAB, ModBlocks.OBSIDIAN_RESIN_BRICKS, 2);
@@ -2645,7 +1772,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_OBSIDIAN_RESIN_BRICKS, ModBlocks.OBSIDIAN_RESIN_BRICKS);
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.COCOA_RESIN_CLUMP, 9)
-                    .define('D', Items.BROWN_DYE)
+                    .define('D', portBrownDye)
                     .define('P', ModItems.ABERRANT_PASTE)
                     .define('C', Items.RESIN_CLUMP)
                     .pattern("CDC")
@@ -2663,10 +1790,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.DECORATIONS, ModBlocks.COCOA_RESIN_BLOCK_SLAB, ModBlocks.COCOA_RESIN_BLOCK);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.COCOA_RESIN_BLOCK_WALL, ModBlocks.COCOA_RESIN_BLOCK);
 
-                SimpleCookingRecipeBuilder.smelting(
-                        Ingredient.of(ModItems.COCOA_RESIN_CLUMP), RecipeCategory.MISC, ModItems.COCOA_RESIN_BRICK, 0.1f, 200)
-                        .unlockedBy(getHasName(ModItems.COCOA_RESIN_CLUMP), has(ModItems.COCOA_RESIN_CLUMP))
-                        .save(output);
+                portSmelting(
+                        ModItems.COCOA_RESIN_CLUMP, RecipeCategory.MISC, ModItems.COCOA_RESIN_BRICK, 0.1f, 200);
                 twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.COCOA_RESIN_BRICKS, ModItems.COCOA_RESIN_BRICK);
 
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.COCOA_RESIN_BRICKS_SLAB, ModBlocks.COCOA_RESIN_BRICKS, 2);
@@ -2747,9 +1872,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 chiseled(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_CHISELED_SOUL_SANDSTONE, ModBlocks.ABERRANT_SOUL_SANDSTONE_SLAB);
                 cut(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_CUT_SOUL_SANDSTONE, ModBlocks.ABERRANT_SOUL_SANDSTONE);
 
-                SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModBlocks.ABERRANT_SOUL_SANDSTONE), RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_SMOOTH_SOUL_SANDSTONE.asItem(),0.1f, 200)
-                        .unlockedBy(getHasName(ModBlocks.ABERRANT_SOUL_SANDSTONE), has(ModBlocks.ABERRANT_SOUL_SANDSTONE))
-                        .save(output);
+                portSmelting(ModBlocks.ABERRANT_SOUL_SANDSTONE, RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_SMOOTH_SOUL_SANDSTONE.asItem(),0.1f, 200);
 
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_CUT_SOUL_SANDSTONE, ModBlocks.ABERRANT_SOUL_SANDSTONE);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_SOUL_SANDSTONE_SLAB, ModBlocks.ABERRANT_SOUL_SANDSTONE, 2);
@@ -2772,10 +1895,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 aberrantRecipe(ModBlocks.ABERRANT_CRYING_OBSIDIAN, Blocks.CRYING_OBSIDIAN);
 
                 offer2x2CompactingRecipe4(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_NETHER_BRICKS, ModItems.ABERRANT_NETHER_BRICK);
-                SimpleCookingRecipeBuilder.smelting(
-                    Ingredient.of(ModBlocks.ABERRANT_NETHERRACK), RecipeCategory.MISC, ModItems.ABERRANT_NETHER_BRICK, 0.1f, 200)
-                    .unlockedBy(getHasName(ModBlocks.ABERRANT_NETHERRACK), has(ModBlocks.ABERRANT_NETHERRACK))
-                    .save(output);
+                portSmelting(
+                    ModBlocks.ABERRANT_NETHERRACK, RecipeCategory.MISC, ModItems.ABERRANT_NETHER_BRICK, 0.1f, 200);
 
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CRACKED_ABERRANT_NETHER_BRICKS, ModBlocks.ABERRANT_NETHER_BRICKS);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CRACKED_ABERRANT_NETHER_BRICKS_STAIRS, ModBlocks.ABERRANT_NETHER_BRICKS);
@@ -2804,7 +1925,13 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(Blocks.NETHERITE_BLOCK), has(Blocks.NETHERITE_BLOCK))
                         .save(output);
 
-                aberrantRecipe(ModBlocks.ABERRANT_COPPER_BLOCK, Blocks.COPPER_BLOCK);
+                aberrantRecipe(ModBlocks.ABERRANT_COPPER_BLOCK,
+                        //? if <26.2 {
+                        Blocks.COPPER_BLOCK
+                        //?} else {
+                        /*Blocks.COPPER_BLOCK.weathering().unaffected()
+                        *///?}
+                );
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_CUT_COPPER, ModBlocks.ABERRANT_COPPER_BLOCK, 4);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_CUT_COPPER_STAIRS, ModBlocks.ABERRANT_COPPER_BLOCK, 2);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_CUT_COPPER_SLAB, ModBlocks.ABERRANT_COPPER_BLOCK, 3);
@@ -2812,83 +1939,93 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_COPPER_DOOR, ModBlocks.ABERRANT_COPPER_BLOCK, 2);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_COPPER_TRAPDOOR, ModBlocks.ABERRANT_COPPER_BLOCK, 2);
                 copperBulb(ModBlocks.ABERRANT_COPPER_BULB, ModBlocks.ABERRANT_COPPER_BLOCK);
+                //? if <26.2 {
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_COPPER_CHAINS.unaffected(), ModBlocks.ABERRANT_COPPER_BLOCK, 2);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_COPPER_LANTERNS.unaffected(), ModBlocks.ABERRANT_COPPER_BLOCK, 2);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_COPPER_BARS.unaffected(), ModBlocks.ABERRANT_COPPER_BLOCK, 2);
+                //?} else {
+                /*stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_COPPER_CHAINS.weathering().unaffected(), ModBlocks.ABERRANT_COPPER_BLOCK, 2);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_COPPER_LANTERNS.weathering().unaffected(), ModBlocks.ABERRANT_COPPER_BLOCK, 2);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ABERRANT_COPPER_BARS.weathering().unaffected(), ModBlocks.ABERRANT_COPPER_BLOCK, 2);
+                *///?}
 
+                //? if <26.2 {
                 clumpRecipe(ModItems.BRASS_RESIN_CLUMP, Items.ORANGE_DYE, Items.YELLOW_DYE);
-                resinRecipe(ModItems.BRASS_RESIN_CLUMP, ModItems.BRASS_RESIN_BRICK, ModBlocks.BRASS_RESIN_BLOCK, ModBlocks.BRASS_RESIN_BLOCK_STAIRS, ModBlocks.BRASS_RESIN_BLOCK_SLAB, ModBlocks.BRASS_RESIN_BLOCK_WALL, ModBlocks.BRASS_POLISHED_RESIN, ModBlocks.BRASS_POLISHED_RESIN_STAIRS, ModBlocks.BRASS_POLISHED_RESIN_SLAB, ModBlocks.BRASS_POLISHED_RESIN_WALL, ModBlocks.BRASS_RESIN_BRICKS, ModBlocks.BRASS_RESIN_BRICKS_STAIRS, ModBlocks.BRASS_RESIN_BRICKS_SLAB, ModBlocks.BRASS_RESIN_BRICKS_WALL, ModBlocks.CHISELED_BRASS_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.DANDELION_RESIN_CLUMP, Items.WHITE_DYE, Items.YELLOW_DYE);
-                resinRecipe(ModItems.DANDELION_RESIN_CLUMP, ModItems.DANDELION_RESIN_BRICK, ModBlocks.DANDELION_RESIN_BLOCK, ModBlocks.DANDELION_RESIN_BLOCK_STAIRS, ModBlocks.DANDELION_RESIN_BLOCK_SLAB, ModBlocks.DANDELION_RESIN_BLOCK_WALL, ModBlocks.DANDELION_POLISHED_RESIN, ModBlocks.DANDELION_POLISHED_RESIN_STAIRS, ModBlocks.DANDELION_POLISHED_RESIN_SLAB, ModBlocks.DANDELION_POLISHED_RESIN_WALL, ModBlocks.DANDELION_RESIN_BRICKS, ModBlocks.DANDELION_RESIN_BRICKS_STAIRS, ModBlocks.DANDELION_RESIN_BRICKS_SLAB, ModBlocks.DANDELION_RESIN_BRICKS_WALL, ModBlocks.CHISELED_DANDELION_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.BOG_RESIN_CLUMP, Items.GREEN_DYE, Items.BLACK_DYE);
-                resinRecipe(ModItems.BOG_RESIN_CLUMP, ModItems.BOG_RESIN_BRICK, ModBlocks.BOG_RESIN_BLOCK, ModBlocks.BOG_RESIN_BLOCK_STAIRS, ModBlocks.BOG_RESIN_BLOCK_SLAB, ModBlocks.BOG_RESIN_BLOCK_WALL, ModBlocks.BOG_POLISHED_RESIN, ModBlocks.BOG_POLISHED_RESIN_STAIRS, ModBlocks.BOG_POLISHED_RESIN_SLAB, ModBlocks.BOG_POLISHED_RESIN_WALL, ModBlocks.BOG_RESIN_BRICKS, ModBlocks.BOG_RESIN_BRICKS_STAIRS, ModBlocks.BOG_RESIN_BRICKS_SLAB, ModBlocks.BOG_RESIN_BRICKS_WALL, ModBlocks.CHISELED_BOG_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.SCULK_RESIN_CLUMP, Items.CYAN_DYE, Items.BLACK_DYE);
-                resinRecipe(ModItems.SCULK_RESIN_CLUMP, ModItems.SCULK_RESIN_BRICK, ModBlocks.SCULK_RESIN_BLOCK, ModBlocks.SCULK_RESIN_BLOCK_STAIRS, ModBlocks.SCULK_RESIN_BLOCK_SLAB, ModBlocks.SCULK_RESIN_BLOCK_WALL, ModBlocks.SCULK_POLISHED_RESIN, ModBlocks.SCULK_POLISHED_RESIN_STAIRS, ModBlocks.SCULK_POLISHED_RESIN_SLAB, ModBlocks.SCULK_POLISHED_RESIN_WALL, ModBlocks.SCULK_RESIN_BRICKS, ModBlocks.SCULK_RESIN_BRICKS_STAIRS, ModBlocks.SCULK_RESIN_BRICKS_SLAB, ModBlocks.SCULK_RESIN_BRICKS_WALL, ModBlocks.CHISELED_SCULK_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.RETRO_RESIN_CLUMP, Items.LIME_DYE, Items.LIGHT_GRAY_DYE);
-                resinRecipe(ModItems.RETRO_RESIN_CLUMP, ModItems.RETRO_RESIN_BRICK, ModBlocks.RETRO_RESIN_BLOCK, ModBlocks.RETRO_RESIN_BLOCK_STAIRS, ModBlocks.RETRO_RESIN_BLOCK_SLAB, ModBlocks.RETRO_RESIN_BLOCK_WALL, ModBlocks.RETRO_POLISHED_RESIN, ModBlocks.RETRO_POLISHED_RESIN_STAIRS, ModBlocks.RETRO_POLISHED_RESIN_SLAB, ModBlocks.RETRO_POLISHED_RESIN_WALL, ModBlocks.RETRO_RESIN_BRICKS, ModBlocks.RETRO_RESIN_BRICKS_STAIRS, ModBlocks.RETRO_RESIN_BRICKS_SLAB, ModBlocks.RETRO_RESIN_BRICKS_WALL, ModBlocks.CHISELED_RETRO_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.DUST_RESIN_CLUMP, Items.BROWN_DYE, Items.GRAY_DYE);
-                resinRecipe(ModItems.DUST_RESIN_CLUMP, ModItems.DUST_RESIN_BRICK, ModBlocks.DUST_RESIN_BLOCK, ModBlocks.DUST_RESIN_BLOCK_STAIRS, ModBlocks.DUST_RESIN_BLOCK_SLAB, ModBlocks.DUST_RESIN_BLOCK_WALL, ModBlocks.DUST_POLISHED_RESIN, ModBlocks.DUST_POLISHED_RESIN_STAIRS, ModBlocks.DUST_POLISHED_RESIN_SLAB, ModBlocks.DUST_POLISHED_RESIN_WALL, ModBlocks.DUST_RESIN_BRICKS, ModBlocks.DUST_RESIN_BRICKS_STAIRS, ModBlocks.DUST_RESIN_BRICKS_SLAB, ModBlocks.DUST_RESIN_BRICKS_WALL, ModBlocks.CHISELED_DUST_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.BLOOD_RESIN_CLUMP, Items.RED_DYE, Items.MAGENTA_DYE);
-                resinRecipe(ModItems.BLOOD_RESIN_CLUMP, ModItems.BLOOD_RESIN_BRICK, ModBlocks.BLOOD_RESIN_BLOCK, ModBlocks.BLOOD_RESIN_BLOCK_STAIRS, ModBlocks.BLOOD_RESIN_BLOCK_SLAB, ModBlocks.BLOOD_RESIN_BLOCK_WALL, ModBlocks.BLOOD_POLISHED_RESIN, ModBlocks.BLOOD_POLISHED_RESIN_STAIRS, ModBlocks.BLOOD_POLISHED_RESIN_SLAB, ModBlocks.BLOOD_POLISHED_RESIN_WALL, ModBlocks.BLOOD_RESIN_BRICKS, ModBlocks.BLOOD_RESIN_BRICKS_STAIRS, ModBlocks.BLOOD_RESIN_BRICKS_SLAB, ModBlocks.BLOOD_RESIN_BRICKS_WALL, ModBlocks.CHISELED_BLOOD_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.RUBY_RESIN_CLUMP, Items.RED_DYE, Items.PINK_DYE);
-                resinRecipe(ModItems.RUBY_RESIN_CLUMP, ModItems.RUBY_RESIN_BRICK, ModBlocks.RUBY_RESIN_BLOCK, ModBlocks.RUBY_RESIN_BLOCK_STAIRS, ModBlocks.RUBY_RESIN_BLOCK_SLAB, ModBlocks.RUBY_RESIN_BLOCK_WALL, ModBlocks.RUBY_POLISHED_RESIN, ModBlocks.RUBY_POLISHED_RESIN_STAIRS, ModBlocks.RUBY_POLISHED_RESIN_SLAB, ModBlocks.RUBY_POLISHED_RESIN_WALL, ModBlocks.RUBY_RESIN_BRICKS, ModBlocks.RUBY_RESIN_BRICKS_STAIRS, ModBlocks.RUBY_RESIN_BRICKS_SLAB, ModBlocks.RUBY_RESIN_BRICKS_WALL, ModBlocks.CHISELED_RUBY_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.PEARL_RESIN_CLUMP, Items.WHITE_DYE, Items.LIGHT_GRAY_DYE);
-                resinRecipe(ModItems.PEARL_RESIN_CLUMP, ModItems.PEARL_RESIN_BRICK, ModBlocks.PEARL_RESIN_BLOCK, ModBlocks.PEARL_RESIN_BLOCK_STAIRS, ModBlocks.PEARL_RESIN_BLOCK_SLAB, ModBlocks.PEARL_RESIN_BLOCK_WALL, ModBlocks.PEARL_POLISHED_RESIN, ModBlocks.PEARL_POLISHED_RESIN_STAIRS, ModBlocks.PEARL_POLISHED_RESIN_SLAB, ModBlocks.PEARL_POLISHED_RESIN_WALL, ModBlocks.PEARL_RESIN_BRICKS, ModBlocks.PEARL_RESIN_BRICKS_STAIRS, ModBlocks.PEARL_RESIN_BRICKS_SLAB, ModBlocks.PEARL_RESIN_BRICKS_WALL, ModBlocks.CHISELED_PEARL_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.SNOWY_RESIN_CLUMP, Items.WHITE_DYE, Items.LIGHT_BLUE_DYE);
-                resinRecipe(ModItems.SNOWY_RESIN_CLUMP, ModItems.SNOWY_RESIN_BRICK, ModBlocks.SNOWY_RESIN_BLOCK, ModBlocks.SNOWY_RESIN_BLOCK_STAIRS, ModBlocks.SNOWY_RESIN_BLOCK_SLAB, ModBlocks.SNOWY_RESIN_BLOCK_WALL, ModBlocks.SNOWY_POLISHED_RESIN, ModBlocks.SNOWY_POLISHED_RESIN_STAIRS, ModBlocks.SNOWY_POLISHED_RESIN_SLAB, ModBlocks.SNOWY_POLISHED_RESIN_WALL, ModBlocks.SNOWY_RESIN_BRICKS, ModBlocks.SNOWY_RESIN_BRICKS_STAIRS, ModBlocks.SNOWY_RESIN_BRICKS_SLAB, ModBlocks.SNOWY_RESIN_BRICKS_WALL, ModBlocks.CHISELED_SNOWY_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.SUBZERO_RESIN_CLUMP, Items.PURPLE_DYE, Items.BLUE_DYE);
-                resinRecipe(ModItems.SUBZERO_RESIN_CLUMP, ModItems.SUBZERO_RESIN_BRICK, ModBlocks.SUBZERO_RESIN_BLOCK, ModBlocks.SUBZERO_RESIN_BLOCK_STAIRS, ModBlocks.SUBZERO_RESIN_BLOCK_SLAB, ModBlocks.SUBZERO_RESIN_BLOCK_WALL, ModBlocks.SUBZERO_POLISHED_RESIN, ModBlocks.SUBZERO_POLISHED_RESIN_STAIRS, ModBlocks.SUBZERO_POLISHED_RESIN_SLAB, ModBlocks.SUBZERO_POLISHED_RESIN_WALL, ModBlocks.SUBZERO_RESIN_BRICKS, ModBlocks.SUBZERO_RESIN_BRICKS_STAIRS, ModBlocks.SUBZERO_RESIN_BRICKS_SLAB, ModBlocks.SUBZERO_RESIN_BRICKS_WALL, ModBlocks.CHISELED_SUBZERO_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.GEM_RESIN_CLUMP, Items.CYAN_DYE, Items.LIGHT_BLUE_DYE);
-                resinRecipe(ModItems.GEM_RESIN_CLUMP, ModItems.GEM_RESIN_BRICK, ModBlocks.GEM_RESIN_BLOCK, ModBlocks.GEM_RESIN_BLOCK_STAIRS, ModBlocks.GEM_RESIN_BLOCK_SLAB, ModBlocks.GEM_RESIN_BLOCK_WALL, ModBlocks.GEM_POLISHED_RESIN, ModBlocks.GEM_POLISHED_RESIN_STAIRS, ModBlocks.GEM_POLISHED_RESIN_SLAB, ModBlocks.GEM_POLISHED_RESIN_WALL, ModBlocks.GEM_RESIN_BRICKS, ModBlocks.GEM_RESIN_BRICKS_STAIRS, ModBlocks.GEM_RESIN_BRICKS_SLAB, ModBlocks.GEM_RESIN_BRICKS_WALL, ModBlocks.CHISELED_GEM_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.ROTTEN_RESIN_CLUMP, Items.ORANGE_DYE, Items.BROWN_DYE);
-                resinRecipe(ModItems.ROTTEN_RESIN_CLUMP, ModItems.ROTTEN_RESIN_BRICK, ModBlocks.ROTTEN_RESIN_BLOCK, ModBlocks.ROTTEN_RESIN_BLOCK_STAIRS, ModBlocks.ROTTEN_RESIN_BLOCK_SLAB, ModBlocks.ROTTEN_RESIN_BLOCK_WALL, ModBlocks.ROTTEN_POLISHED_RESIN, ModBlocks.ROTTEN_POLISHED_RESIN_STAIRS, ModBlocks.ROTTEN_POLISHED_RESIN_SLAB, ModBlocks.ROTTEN_POLISHED_RESIN_WALL, ModBlocks.ROTTEN_RESIN_BRICKS, ModBlocks.ROTTEN_RESIN_BRICKS_STAIRS, ModBlocks.ROTTEN_RESIN_BRICKS_SLAB, ModBlocks.ROTTEN_RESIN_BRICKS_WALL, ModBlocks.CHISELED_ROTTEN_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.GRAPE_RESIN_CLUMP, Items.PURPLE_DYE, Items.MAGENTA_DYE);
-                resinRecipe(ModItems.GRAPE_RESIN_CLUMP, ModItems.GRAPE_RESIN_BRICK, ModBlocks.GRAPE_RESIN_BLOCK, ModBlocks.GRAPE_RESIN_BLOCK_STAIRS, ModBlocks.GRAPE_RESIN_BLOCK_SLAB, ModBlocks.GRAPE_RESIN_BLOCK_WALL, ModBlocks.GRAPE_POLISHED_RESIN, ModBlocks.GRAPE_POLISHED_RESIN_STAIRS, ModBlocks.GRAPE_POLISHED_RESIN_SLAB, ModBlocks.GRAPE_POLISHED_RESIN_WALL, ModBlocks.GRAPE_RESIN_BRICKS, ModBlocks.GRAPE_RESIN_BRICKS_STAIRS, ModBlocks.GRAPE_RESIN_BRICKS_SLAB, ModBlocks.GRAPE_RESIN_BRICKS_WALL, ModBlocks.CHISELED_GRAPE_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.REDSTONE_RESIN_CLUMP, Items.RED_DYE, Items.RED_DYE);
-                resinRecipe(ModItems.REDSTONE_RESIN_CLUMP, ModItems.REDSTONE_RESIN_BRICK, ModBlocks.REDSTONE_RESIN_BLOCK, ModBlocks.REDSTONE_RESIN_BLOCK_STAIRS, ModBlocks.REDSTONE_RESIN_BLOCK_SLAB, ModBlocks.REDSTONE_RESIN_BLOCK_WALL, ModBlocks.REDSTONE_POLISHED_RESIN, ModBlocks.REDSTONE_POLISHED_RESIN_STAIRS, ModBlocks.REDSTONE_POLISHED_RESIN_SLAB, ModBlocks.REDSTONE_POLISHED_RESIN_WALL, ModBlocks.REDSTONE_RESIN_BRICKS, ModBlocks.REDSTONE_RESIN_BRICKS_STAIRS, ModBlocks.REDSTONE_RESIN_BRICKS_SLAB, ModBlocks.REDSTONE_RESIN_BRICKS_WALL, ModBlocks.CHISELED_REDSTONE_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.COPPER_RESIN_CLUMP, Items.GRAY_DYE, Items.COPPER_INGOT);
-                resinRecipe(ModItems.COPPER_RESIN_CLUMP, ModItems.COPPER_RESIN_BRICK, ModBlocks.COPPER_RESIN_BLOCK, ModBlocks.COPPER_RESIN_BLOCK_STAIRS, ModBlocks.COPPER_RESIN_BLOCK_SLAB, ModBlocks.COPPER_RESIN_BLOCK_WALL, ModBlocks.COPPER_POLISHED_RESIN, ModBlocks.COPPER_POLISHED_RESIN_STAIRS, ModBlocks.COPPER_POLISHED_RESIN_SLAB, ModBlocks.COPPER_POLISHED_RESIN_WALL, ModBlocks.COPPER_RESIN_BRICKS, ModBlocks.COPPER_RESIN_BRICKS_STAIRS, ModBlocks.COPPER_RESIN_BRICKS_SLAB, ModBlocks.COPPER_RESIN_BRICKS_WALL, ModBlocks.CHISELED_COPPER_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.SWEETBERRY_RESIN_CLUMP, Items.RED_DYE, Items.BLACK_DYE);
-                resinRecipe(ModItems.SWEETBERRY_RESIN_CLUMP, ModItems.SWEETBERRY_RESIN_BRICK, ModBlocks.SWEETBERRY_RESIN_BLOCK, ModBlocks.SWEETBERRY_RESIN_BLOCK_STAIRS, ModBlocks.SWEETBERRY_RESIN_BLOCK_SLAB, ModBlocks.SWEETBERRY_RESIN_BLOCK_WALL, ModBlocks.SWEETBERRY_POLISHED_RESIN, ModBlocks.SWEETBERRY_POLISHED_RESIN_STAIRS, ModBlocks.SWEETBERRY_POLISHED_RESIN_SLAB, ModBlocks.SWEETBERRY_POLISHED_RESIN_WALL, ModBlocks.SWEETBERRY_RESIN_BRICKS, ModBlocks.SWEETBERRY_RESIN_BRICKS_STAIRS, ModBlocks.SWEETBERRY_RESIN_BRICKS_SLAB, ModBlocks.SWEETBERRY_RESIN_BRICKS_WALL, ModBlocks.CHISELED_SWEETBERRY_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.KELP_RESIN_CLUMP, Items.LIME_DYE, Items.GRAY_DYE);
-                resinRecipe(ModItems.KELP_RESIN_CLUMP, ModItems.KELP_RESIN_BRICK, ModBlocks.KELP_RESIN_BLOCK, ModBlocks.KELP_RESIN_BLOCK_STAIRS, ModBlocks.KELP_RESIN_BLOCK_SLAB, ModBlocks.KELP_RESIN_BLOCK_WALL, ModBlocks.KELP_POLISHED_RESIN, ModBlocks.KELP_POLISHED_RESIN_STAIRS, ModBlocks.KELP_POLISHED_RESIN_SLAB, ModBlocks.KELP_POLISHED_RESIN_WALL, ModBlocks.KELP_RESIN_BRICKS, ModBlocks.KELP_RESIN_BRICKS_STAIRS, ModBlocks.KELP_RESIN_BRICKS_SLAB, ModBlocks.KELP_RESIN_BRICKS_WALL, ModBlocks.CHISELED_KELP_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.GLITTER_RESIN_CLUMP, Items.MAGENTA_DYE, Items.PINK_DYE);
-                resinRecipe(ModItems.GLITTER_RESIN_CLUMP, ModItems.GLITTER_RESIN_BRICK, ModBlocks.GLITTER_RESIN_BLOCK, ModBlocks.GLITTER_RESIN_BLOCK_STAIRS, ModBlocks.GLITTER_RESIN_BLOCK_SLAB, ModBlocks.GLITTER_RESIN_BLOCK_WALL, ModBlocks.GLITTER_POLISHED_RESIN, ModBlocks.GLITTER_POLISHED_RESIN_STAIRS, ModBlocks.GLITTER_POLISHED_RESIN_SLAB, ModBlocks.GLITTER_POLISHED_RESIN_WALL, ModBlocks.GLITTER_RESIN_BRICKS, ModBlocks.GLITTER_RESIN_BRICKS_STAIRS, ModBlocks.GLITTER_RESIN_BRICKS_SLAB, ModBlocks.GLITTER_RESIN_BRICKS_WALL, ModBlocks.CHISELED_GLITTER_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.BLAZE_RESIN_CLUMP, Items.RED_DYE, Items.ORANGE_DYE);
-                resinRecipe(ModItems.BLAZE_RESIN_CLUMP, ModItems.BLAZE_RESIN_BRICK, ModBlocks.BLAZE_RESIN_BLOCK, ModBlocks.BLAZE_RESIN_BLOCK_STAIRS, ModBlocks.BLAZE_RESIN_BLOCK_SLAB, ModBlocks.BLAZE_RESIN_BLOCK_WALL, ModBlocks.BLAZE_POLISHED_RESIN, ModBlocks.BLAZE_POLISHED_RESIN_STAIRS, ModBlocks.BLAZE_POLISHED_RESIN_SLAB, ModBlocks.BLAZE_POLISHED_RESIN_WALL, ModBlocks.BLAZE_RESIN_BRICKS, ModBlocks.BLAZE_RESIN_BRICKS_STAIRS, ModBlocks.BLAZE_RESIN_BRICKS_SLAB, ModBlocks.BLAZE_RESIN_BRICKS_WALL, ModBlocks.CHISELED_BLAZE_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.ZAP_RESIN_CLUMP, Items.LIGHT_BLUE_DYE, Items.PURPLE_DYE);
-                resinRecipe(ModItems.ZAP_RESIN_CLUMP, ModItems.ZAP_RESIN_BRICK, ModBlocks.ZAP_RESIN_BLOCK, ModBlocks.ZAP_RESIN_BLOCK_STAIRS, ModBlocks.ZAP_RESIN_BLOCK_SLAB, ModBlocks.ZAP_RESIN_BLOCK_WALL, ModBlocks.ZAP_POLISHED_RESIN, ModBlocks.ZAP_POLISHED_RESIN_STAIRS, ModBlocks.ZAP_POLISHED_RESIN_SLAB, ModBlocks.ZAP_POLISHED_RESIN_WALL, ModBlocks.ZAP_RESIN_BRICKS, ModBlocks.ZAP_RESIN_BRICKS_STAIRS, ModBlocks.ZAP_RESIN_BRICKS_SLAB, ModBlocks.ZAP_RESIN_BRICKS_WALL, ModBlocks.CHISELED_ZAP_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.NIGHTWAY_RESIN_CLUMP, Items.BLACK_DYE, Items.PINK_DYE);
-                resinRecipe(ModItems.NIGHTWAY_RESIN_CLUMP, ModItems.NIGHTWAY_RESIN_BRICK, ModBlocks.NIGHTWAY_RESIN_BLOCK, ModBlocks.NIGHTWAY_RESIN_BLOCK_STAIRS, ModBlocks.NIGHTWAY_RESIN_BLOCK_SLAB, ModBlocks.NIGHTWAY_RESIN_BLOCK_WALL, ModBlocks.NIGHTWAY_POLISHED_RESIN, ModBlocks.NIGHTWAY_POLISHED_RESIN_STAIRS, ModBlocks.NIGHTWAY_POLISHED_RESIN_SLAB, ModBlocks.NIGHTWAY_POLISHED_RESIN_WALL, ModBlocks.NIGHTWAY_RESIN_BRICKS, ModBlocks.NIGHTWAY_RESIN_BRICKS_STAIRS, ModBlocks.NIGHTWAY_RESIN_BRICKS_SLAB, ModBlocks.NIGHTWAY_RESIN_BRICKS_WALL, ModBlocks.CHISELED_NIGHTWAY_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.RIPE_RESIN_CLUMP, Items.BLACK_DYE, Items.YELLOW_DYE);
-                resinRecipe(ModItems.RIPE_RESIN_CLUMP, ModItems.RIPE_RESIN_BRICK, ModBlocks.RIPE_RESIN_BLOCK, ModBlocks.RIPE_RESIN_BLOCK_STAIRS, ModBlocks.RIPE_RESIN_BLOCK_SLAB, ModBlocks.RIPE_RESIN_BLOCK_WALL, ModBlocks.RIPE_POLISHED_RESIN, ModBlocks.RIPE_POLISHED_RESIN_STAIRS, ModBlocks.RIPE_POLISHED_RESIN_SLAB, ModBlocks.RIPE_POLISHED_RESIN_WALL, ModBlocks.RIPE_RESIN_BRICKS, ModBlocks.RIPE_RESIN_BRICKS_STAIRS, ModBlocks.RIPE_RESIN_BRICKS_SLAB, ModBlocks.RIPE_RESIN_BRICKS_WALL, ModBlocks.CHISELED_RIPE_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.SLUDGE_RESIN_CLUMP, Items.ORANGE_DYE, Items.LIME_DYE);
-                resinRecipe(ModItems.SLUDGE_RESIN_CLUMP, ModItems.SLUDGE_RESIN_BRICK, ModBlocks.SLUDGE_RESIN_BLOCK, ModBlocks.SLUDGE_RESIN_BLOCK_STAIRS, ModBlocks.SLUDGE_RESIN_BLOCK_SLAB, ModBlocks.SLUDGE_RESIN_BLOCK_WALL, ModBlocks.SLUDGE_POLISHED_RESIN, ModBlocks.SLUDGE_POLISHED_RESIN_STAIRS, ModBlocks.SLUDGE_POLISHED_RESIN_SLAB, ModBlocks.SLUDGE_POLISHED_RESIN_WALL, ModBlocks.SLUDGE_RESIN_BRICKS, ModBlocks.SLUDGE_RESIN_BRICKS_STAIRS, ModBlocks.SLUDGE_RESIN_BRICKS_SLAB, ModBlocks.SLUDGE_RESIN_BRICKS_WALL, ModBlocks.CHISELED_SLUDGE_RESIN_BRICKS);
-
                 clumpRecipe(ModItems.ARMADILLO_RESIN_CLUMP, Items.BLACK_DYE, Items.MAGENTA_DYE);
+                //?} else {
+                /*clumpRecipe(ModItems.BRASS_RESIN_CLUMP, Items.DYE.orange(), Items.DYE.yellow());
+                clumpRecipe(ModItems.DANDELION_RESIN_CLUMP, Items.DYE.white(), Items.DYE.yellow());
+                clumpRecipe(ModItems.BOG_RESIN_CLUMP, Items.DYE.green(), Items.DYE.black());
+                clumpRecipe(ModItems.SCULK_RESIN_CLUMP, Items.DYE.cyan(), Items.DYE.black());
+                clumpRecipe(ModItems.RETRO_RESIN_CLUMP, Items.DYE.lime(), Items.DYE.lightGray());
+                clumpRecipe(ModItems.DUST_RESIN_CLUMP, Items.DYE.brown(), Items.DYE.gray());
+                clumpRecipe(ModItems.BLOOD_RESIN_CLUMP, Items.DYE.red(), Items.DYE.magenta());
+                clumpRecipe(ModItems.RUBY_RESIN_CLUMP, Items.DYE.red(), Items.DYE.pink());
+                clumpRecipe(ModItems.PEARL_RESIN_CLUMP, Items.DYE.white(), Items.DYE.lightGray());
+                clumpRecipe(ModItems.SNOWY_RESIN_CLUMP, Items.DYE.white(), Items.DYE.lightBlue());
+                clumpRecipe(ModItems.SUBZERO_RESIN_CLUMP, Items.DYE.purple(), Items.DYE.blue());
+                clumpRecipe(ModItems.GEM_RESIN_CLUMP, Items.DYE.cyan(), Items.DYE.lightBlue());
+                clumpRecipe(ModItems.ROTTEN_RESIN_CLUMP, Items.DYE.orange(), Items.DYE.brown());
+                clumpRecipe(ModItems.GRAPE_RESIN_CLUMP, Items.DYE.purple(), Items.DYE.magenta());
+                clumpRecipe(ModItems.REDSTONE_RESIN_CLUMP, Items.DYE.red(), Items.DYE.red());
+                clumpRecipe(ModItems.COPPER_RESIN_CLUMP, Items.DYE.gray(), Items.COPPER_INGOT);
+                clumpRecipe(ModItems.SWEETBERRY_RESIN_CLUMP, Items.DYE.red(), Items.DYE.black());
+                clumpRecipe(ModItems.KELP_RESIN_CLUMP, Items.DYE.lime(), Items.DYE.gray());
+                clumpRecipe(ModItems.GLITTER_RESIN_CLUMP, Items.DYE.magenta(), Items.DYE.pink());
+                clumpRecipe(ModItems.BLAZE_RESIN_CLUMP, Items.DYE.red(), Items.DYE.orange());
+                clumpRecipe(ModItems.ZAP_RESIN_CLUMP, Items.DYE.lightBlue(), Items.DYE.purple());
+                clumpRecipe(ModItems.NIGHTWAY_RESIN_CLUMP, Items.DYE.black(), Items.DYE.pink());
+                clumpRecipe(ModItems.RIPE_RESIN_CLUMP, Items.DYE.black(), Items.DYE.yellow());
+                clumpRecipe(ModItems.SLUDGE_RESIN_CLUMP, Items.DYE.orange(), Items.DYE.lime());
+                clumpRecipe(ModItems.ARMADILLO_RESIN_CLUMP, Items.DYE.black(), Items.DYE.magenta());
+                *///?}
+                resinRecipe(ModItems.BRASS_RESIN_CLUMP, ModItems.BRASS_RESIN_BRICK, ModBlocks.BRASS_RESIN_BLOCK, ModBlocks.BRASS_RESIN_BLOCK_STAIRS, ModBlocks.BRASS_RESIN_BLOCK_SLAB, ModBlocks.BRASS_RESIN_BLOCK_WALL, ModBlocks.BRASS_POLISHED_RESIN, ModBlocks.BRASS_POLISHED_RESIN_STAIRS, ModBlocks.BRASS_POLISHED_RESIN_SLAB, ModBlocks.BRASS_POLISHED_RESIN_WALL, ModBlocks.BRASS_RESIN_BRICKS, ModBlocks.BRASS_RESIN_BRICKS_STAIRS, ModBlocks.BRASS_RESIN_BRICKS_SLAB, ModBlocks.BRASS_RESIN_BRICKS_WALL, ModBlocks.CHISELED_BRASS_RESIN_BRICKS);
+                resinRecipe(ModItems.DANDELION_RESIN_CLUMP, ModItems.DANDELION_RESIN_BRICK, ModBlocks.DANDELION_RESIN_BLOCK, ModBlocks.DANDELION_RESIN_BLOCK_STAIRS, ModBlocks.DANDELION_RESIN_BLOCK_SLAB, ModBlocks.DANDELION_RESIN_BLOCK_WALL, ModBlocks.DANDELION_POLISHED_RESIN, ModBlocks.DANDELION_POLISHED_RESIN_STAIRS, ModBlocks.DANDELION_POLISHED_RESIN_SLAB, ModBlocks.DANDELION_POLISHED_RESIN_WALL, ModBlocks.DANDELION_RESIN_BRICKS, ModBlocks.DANDELION_RESIN_BRICKS_STAIRS, ModBlocks.DANDELION_RESIN_BRICKS_SLAB, ModBlocks.DANDELION_RESIN_BRICKS_WALL, ModBlocks.CHISELED_DANDELION_RESIN_BRICKS);
+                resinRecipe(ModItems.BOG_RESIN_CLUMP, ModItems.BOG_RESIN_BRICK, ModBlocks.BOG_RESIN_BLOCK, ModBlocks.BOG_RESIN_BLOCK_STAIRS, ModBlocks.BOG_RESIN_BLOCK_SLAB, ModBlocks.BOG_RESIN_BLOCK_WALL, ModBlocks.BOG_POLISHED_RESIN, ModBlocks.BOG_POLISHED_RESIN_STAIRS, ModBlocks.BOG_POLISHED_RESIN_SLAB, ModBlocks.BOG_POLISHED_RESIN_WALL, ModBlocks.BOG_RESIN_BRICKS, ModBlocks.BOG_RESIN_BRICKS_STAIRS, ModBlocks.BOG_RESIN_BRICKS_SLAB, ModBlocks.BOG_RESIN_BRICKS_WALL, ModBlocks.CHISELED_BOG_RESIN_BRICKS);
+                resinRecipe(ModItems.SCULK_RESIN_CLUMP, ModItems.SCULK_RESIN_BRICK, ModBlocks.SCULK_RESIN_BLOCK, ModBlocks.SCULK_RESIN_BLOCK_STAIRS, ModBlocks.SCULK_RESIN_BLOCK_SLAB, ModBlocks.SCULK_RESIN_BLOCK_WALL, ModBlocks.SCULK_POLISHED_RESIN, ModBlocks.SCULK_POLISHED_RESIN_STAIRS, ModBlocks.SCULK_POLISHED_RESIN_SLAB, ModBlocks.SCULK_POLISHED_RESIN_WALL, ModBlocks.SCULK_RESIN_BRICKS, ModBlocks.SCULK_RESIN_BRICKS_STAIRS, ModBlocks.SCULK_RESIN_BRICKS_SLAB, ModBlocks.SCULK_RESIN_BRICKS_WALL, ModBlocks.CHISELED_SCULK_RESIN_BRICKS);
+                resinRecipe(ModItems.RETRO_RESIN_CLUMP, ModItems.RETRO_RESIN_BRICK, ModBlocks.RETRO_RESIN_BLOCK, ModBlocks.RETRO_RESIN_BLOCK_STAIRS, ModBlocks.RETRO_RESIN_BLOCK_SLAB, ModBlocks.RETRO_RESIN_BLOCK_WALL, ModBlocks.RETRO_POLISHED_RESIN, ModBlocks.RETRO_POLISHED_RESIN_STAIRS, ModBlocks.RETRO_POLISHED_RESIN_SLAB, ModBlocks.RETRO_POLISHED_RESIN_WALL, ModBlocks.RETRO_RESIN_BRICKS, ModBlocks.RETRO_RESIN_BRICKS_STAIRS, ModBlocks.RETRO_RESIN_BRICKS_SLAB, ModBlocks.RETRO_RESIN_BRICKS_WALL, ModBlocks.CHISELED_RETRO_RESIN_BRICKS);
+                resinRecipe(ModItems.DUST_RESIN_CLUMP, ModItems.DUST_RESIN_BRICK, ModBlocks.DUST_RESIN_BLOCK, ModBlocks.DUST_RESIN_BLOCK_STAIRS, ModBlocks.DUST_RESIN_BLOCK_SLAB, ModBlocks.DUST_RESIN_BLOCK_WALL, ModBlocks.DUST_POLISHED_RESIN, ModBlocks.DUST_POLISHED_RESIN_STAIRS, ModBlocks.DUST_POLISHED_RESIN_SLAB, ModBlocks.DUST_POLISHED_RESIN_WALL, ModBlocks.DUST_RESIN_BRICKS, ModBlocks.DUST_RESIN_BRICKS_STAIRS, ModBlocks.DUST_RESIN_BRICKS_SLAB, ModBlocks.DUST_RESIN_BRICKS_WALL, ModBlocks.CHISELED_DUST_RESIN_BRICKS);
+                resinRecipe(ModItems.BLOOD_RESIN_CLUMP, ModItems.BLOOD_RESIN_BRICK, ModBlocks.BLOOD_RESIN_BLOCK, ModBlocks.BLOOD_RESIN_BLOCK_STAIRS, ModBlocks.BLOOD_RESIN_BLOCK_SLAB, ModBlocks.BLOOD_RESIN_BLOCK_WALL, ModBlocks.BLOOD_POLISHED_RESIN, ModBlocks.BLOOD_POLISHED_RESIN_STAIRS, ModBlocks.BLOOD_POLISHED_RESIN_SLAB, ModBlocks.BLOOD_POLISHED_RESIN_WALL, ModBlocks.BLOOD_RESIN_BRICKS, ModBlocks.BLOOD_RESIN_BRICKS_STAIRS, ModBlocks.BLOOD_RESIN_BRICKS_SLAB, ModBlocks.BLOOD_RESIN_BRICKS_WALL, ModBlocks.CHISELED_BLOOD_RESIN_BRICKS);
+                resinRecipe(ModItems.RUBY_RESIN_CLUMP, ModItems.RUBY_RESIN_BRICK, ModBlocks.RUBY_RESIN_BLOCK, ModBlocks.RUBY_RESIN_BLOCK_STAIRS, ModBlocks.RUBY_RESIN_BLOCK_SLAB, ModBlocks.RUBY_RESIN_BLOCK_WALL, ModBlocks.RUBY_POLISHED_RESIN, ModBlocks.RUBY_POLISHED_RESIN_STAIRS, ModBlocks.RUBY_POLISHED_RESIN_SLAB, ModBlocks.RUBY_POLISHED_RESIN_WALL, ModBlocks.RUBY_RESIN_BRICKS, ModBlocks.RUBY_RESIN_BRICKS_STAIRS, ModBlocks.RUBY_RESIN_BRICKS_SLAB, ModBlocks.RUBY_RESIN_BRICKS_WALL, ModBlocks.CHISELED_RUBY_RESIN_BRICKS);
+                resinRecipe(ModItems.PEARL_RESIN_CLUMP, ModItems.PEARL_RESIN_BRICK, ModBlocks.PEARL_RESIN_BLOCK, ModBlocks.PEARL_RESIN_BLOCK_STAIRS, ModBlocks.PEARL_RESIN_BLOCK_SLAB, ModBlocks.PEARL_RESIN_BLOCK_WALL, ModBlocks.PEARL_POLISHED_RESIN, ModBlocks.PEARL_POLISHED_RESIN_STAIRS, ModBlocks.PEARL_POLISHED_RESIN_SLAB, ModBlocks.PEARL_POLISHED_RESIN_WALL, ModBlocks.PEARL_RESIN_BRICKS, ModBlocks.PEARL_RESIN_BRICKS_STAIRS, ModBlocks.PEARL_RESIN_BRICKS_SLAB, ModBlocks.PEARL_RESIN_BRICKS_WALL, ModBlocks.CHISELED_PEARL_RESIN_BRICKS);
+                resinRecipe(ModItems.SNOWY_RESIN_CLUMP, ModItems.SNOWY_RESIN_BRICK, ModBlocks.SNOWY_RESIN_BLOCK, ModBlocks.SNOWY_RESIN_BLOCK_STAIRS, ModBlocks.SNOWY_RESIN_BLOCK_SLAB, ModBlocks.SNOWY_RESIN_BLOCK_WALL, ModBlocks.SNOWY_POLISHED_RESIN, ModBlocks.SNOWY_POLISHED_RESIN_STAIRS, ModBlocks.SNOWY_POLISHED_RESIN_SLAB, ModBlocks.SNOWY_POLISHED_RESIN_WALL, ModBlocks.SNOWY_RESIN_BRICKS, ModBlocks.SNOWY_RESIN_BRICKS_STAIRS, ModBlocks.SNOWY_RESIN_BRICKS_SLAB, ModBlocks.SNOWY_RESIN_BRICKS_WALL, ModBlocks.CHISELED_SNOWY_RESIN_BRICKS);
+                resinRecipe(ModItems.SUBZERO_RESIN_CLUMP, ModItems.SUBZERO_RESIN_BRICK, ModBlocks.SUBZERO_RESIN_BLOCK, ModBlocks.SUBZERO_RESIN_BLOCK_STAIRS, ModBlocks.SUBZERO_RESIN_BLOCK_SLAB, ModBlocks.SUBZERO_RESIN_BLOCK_WALL, ModBlocks.SUBZERO_POLISHED_RESIN, ModBlocks.SUBZERO_POLISHED_RESIN_STAIRS, ModBlocks.SUBZERO_POLISHED_RESIN_SLAB, ModBlocks.SUBZERO_POLISHED_RESIN_WALL, ModBlocks.SUBZERO_RESIN_BRICKS, ModBlocks.SUBZERO_RESIN_BRICKS_STAIRS, ModBlocks.SUBZERO_RESIN_BRICKS_SLAB, ModBlocks.SUBZERO_RESIN_BRICKS_WALL, ModBlocks.CHISELED_SUBZERO_RESIN_BRICKS);
+                resinRecipe(ModItems.GEM_RESIN_CLUMP, ModItems.GEM_RESIN_BRICK, ModBlocks.GEM_RESIN_BLOCK, ModBlocks.GEM_RESIN_BLOCK_STAIRS, ModBlocks.GEM_RESIN_BLOCK_SLAB, ModBlocks.GEM_RESIN_BLOCK_WALL, ModBlocks.GEM_POLISHED_RESIN, ModBlocks.GEM_POLISHED_RESIN_STAIRS, ModBlocks.GEM_POLISHED_RESIN_SLAB, ModBlocks.GEM_POLISHED_RESIN_WALL, ModBlocks.GEM_RESIN_BRICKS, ModBlocks.GEM_RESIN_BRICKS_STAIRS, ModBlocks.GEM_RESIN_BRICKS_SLAB, ModBlocks.GEM_RESIN_BRICKS_WALL, ModBlocks.CHISELED_GEM_RESIN_BRICKS);
+                resinRecipe(ModItems.ROTTEN_RESIN_CLUMP, ModItems.ROTTEN_RESIN_BRICK, ModBlocks.ROTTEN_RESIN_BLOCK, ModBlocks.ROTTEN_RESIN_BLOCK_STAIRS, ModBlocks.ROTTEN_RESIN_BLOCK_SLAB, ModBlocks.ROTTEN_RESIN_BLOCK_WALL, ModBlocks.ROTTEN_POLISHED_RESIN, ModBlocks.ROTTEN_POLISHED_RESIN_STAIRS, ModBlocks.ROTTEN_POLISHED_RESIN_SLAB, ModBlocks.ROTTEN_POLISHED_RESIN_WALL, ModBlocks.ROTTEN_RESIN_BRICKS, ModBlocks.ROTTEN_RESIN_BRICKS_STAIRS, ModBlocks.ROTTEN_RESIN_BRICKS_SLAB, ModBlocks.ROTTEN_RESIN_BRICKS_WALL, ModBlocks.CHISELED_ROTTEN_RESIN_BRICKS);
+                resinRecipe(ModItems.GRAPE_RESIN_CLUMP, ModItems.GRAPE_RESIN_BRICK, ModBlocks.GRAPE_RESIN_BLOCK, ModBlocks.GRAPE_RESIN_BLOCK_STAIRS, ModBlocks.GRAPE_RESIN_BLOCK_SLAB, ModBlocks.GRAPE_RESIN_BLOCK_WALL, ModBlocks.GRAPE_POLISHED_RESIN, ModBlocks.GRAPE_POLISHED_RESIN_STAIRS, ModBlocks.GRAPE_POLISHED_RESIN_SLAB, ModBlocks.GRAPE_POLISHED_RESIN_WALL, ModBlocks.GRAPE_RESIN_BRICKS, ModBlocks.GRAPE_RESIN_BRICKS_STAIRS, ModBlocks.GRAPE_RESIN_BRICKS_SLAB, ModBlocks.GRAPE_RESIN_BRICKS_WALL, ModBlocks.CHISELED_GRAPE_RESIN_BRICKS);
+                resinRecipe(ModItems.REDSTONE_RESIN_CLUMP, ModItems.REDSTONE_RESIN_BRICK, ModBlocks.REDSTONE_RESIN_BLOCK, ModBlocks.REDSTONE_RESIN_BLOCK_STAIRS, ModBlocks.REDSTONE_RESIN_BLOCK_SLAB, ModBlocks.REDSTONE_RESIN_BLOCK_WALL, ModBlocks.REDSTONE_POLISHED_RESIN, ModBlocks.REDSTONE_POLISHED_RESIN_STAIRS, ModBlocks.REDSTONE_POLISHED_RESIN_SLAB, ModBlocks.REDSTONE_POLISHED_RESIN_WALL, ModBlocks.REDSTONE_RESIN_BRICKS, ModBlocks.REDSTONE_RESIN_BRICKS_STAIRS, ModBlocks.REDSTONE_RESIN_BRICKS_SLAB, ModBlocks.REDSTONE_RESIN_BRICKS_WALL, ModBlocks.CHISELED_REDSTONE_RESIN_BRICKS);
+                resinRecipe(ModItems.COPPER_RESIN_CLUMP, ModItems.COPPER_RESIN_BRICK, ModBlocks.COPPER_RESIN_BLOCK, ModBlocks.COPPER_RESIN_BLOCK_STAIRS, ModBlocks.COPPER_RESIN_BLOCK_SLAB, ModBlocks.COPPER_RESIN_BLOCK_WALL, ModBlocks.COPPER_POLISHED_RESIN, ModBlocks.COPPER_POLISHED_RESIN_STAIRS, ModBlocks.COPPER_POLISHED_RESIN_SLAB, ModBlocks.COPPER_POLISHED_RESIN_WALL, ModBlocks.COPPER_RESIN_BRICKS, ModBlocks.COPPER_RESIN_BRICKS_STAIRS, ModBlocks.COPPER_RESIN_BRICKS_SLAB, ModBlocks.COPPER_RESIN_BRICKS_WALL, ModBlocks.CHISELED_COPPER_RESIN_BRICKS);
+                resinRecipe(ModItems.SWEETBERRY_RESIN_CLUMP, ModItems.SWEETBERRY_RESIN_BRICK, ModBlocks.SWEETBERRY_RESIN_BLOCK, ModBlocks.SWEETBERRY_RESIN_BLOCK_STAIRS, ModBlocks.SWEETBERRY_RESIN_BLOCK_SLAB, ModBlocks.SWEETBERRY_RESIN_BLOCK_WALL, ModBlocks.SWEETBERRY_POLISHED_RESIN, ModBlocks.SWEETBERRY_POLISHED_RESIN_STAIRS, ModBlocks.SWEETBERRY_POLISHED_RESIN_SLAB, ModBlocks.SWEETBERRY_POLISHED_RESIN_WALL, ModBlocks.SWEETBERRY_RESIN_BRICKS, ModBlocks.SWEETBERRY_RESIN_BRICKS_STAIRS, ModBlocks.SWEETBERRY_RESIN_BRICKS_SLAB, ModBlocks.SWEETBERRY_RESIN_BRICKS_WALL, ModBlocks.CHISELED_SWEETBERRY_RESIN_BRICKS);
+                resinRecipe(ModItems.KELP_RESIN_CLUMP, ModItems.KELP_RESIN_BRICK, ModBlocks.KELP_RESIN_BLOCK, ModBlocks.KELP_RESIN_BLOCK_STAIRS, ModBlocks.KELP_RESIN_BLOCK_SLAB, ModBlocks.KELP_RESIN_BLOCK_WALL, ModBlocks.KELP_POLISHED_RESIN, ModBlocks.KELP_POLISHED_RESIN_STAIRS, ModBlocks.KELP_POLISHED_RESIN_SLAB, ModBlocks.KELP_POLISHED_RESIN_WALL, ModBlocks.KELP_RESIN_BRICKS, ModBlocks.KELP_RESIN_BRICKS_STAIRS, ModBlocks.KELP_RESIN_BRICKS_SLAB, ModBlocks.KELP_RESIN_BRICKS_WALL, ModBlocks.CHISELED_KELP_RESIN_BRICKS);
+                resinRecipe(ModItems.GLITTER_RESIN_CLUMP, ModItems.GLITTER_RESIN_BRICK, ModBlocks.GLITTER_RESIN_BLOCK, ModBlocks.GLITTER_RESIN_BLOCK_STAIRS, ModBlocks.GLITTER_RESIN_BLOCK_SLAB, ModBlocks.GLITTER_RESIN_BLOCK_WALL, ModBlocks.GLITTER_POLISHED_RESIN, ModBlocks.GLITTER_POLISHED_RESIN_STAIRS, ModBlocks.GLITTER_POLISHED_RESIN_SLAB, ModBlocks.GLITTER_POLISHED_RESIN_WALL, ModBlocks.GLITTER_RESIN_BRICKS, ModBlocks.GLITTER_RESIN_BRICKS_STAIRS, ModBlocks.GLITTER_RESIN_BRICKS_SLAB, ModBlocks.GLITTER_RESIN_BRICKS_WALL, ModBlocks.CHISELED_GLITTER_RESIN_BRICKS);
+                resinRecipe(ModItems.BLAZE_RESIN_CLUMP, ModItems.BLAZE_RESIN_BRICK, ModBlocks.BLAZE_RESIN_BLOCK, ModBlocks.BLAZE_RESIN_BLOCK_STAIRS, ModBlocks.BLAZE_RESIN_BLOCK_SLAB, ModBlocks.BLAZE_RESIN_BLOCK_WALL, ModBlocks.BLAZE_POLISHED_RESIN, ModBlocks.BLAZE_POLISHED_RESIN_STAIRS, ModBlocks.BLAZE_POLISHED_RESIN_SLAB, ModBlocks.BLAZE_POLISHED_RESIN_WALL, ModBlocks.BLAZE_RESIN_BRICKS, ModBlocks.BLAZE_RESIN_BRICKS_STAIRS, ModBlocks.BLAZE_RESIN_BRICKS_SLAB, ModBlocks.BLAZE_RESIN_BRICKS_WALL, ModBlocks.CHISELED_BLAZE_RESIN_BRICKS);
+                resinRecipe(ModItems.ZAP_RESIN_CLUMP, ModItems.ZAP_RESIN_BRICK, ModBlocks.ZAP_RESIN_BLOCK, ModBlocks.ZAP_RESIN_BLOCK_STAIRS, ModBlocks.ZAP_RESIN_BLOCK_SLAB, ModBlocks.ZAP_RESIN_BLOCK_WALL, ModBlocks.ZAP_POLISHED_RESIN, ModBlocks.ZAP_POLISHED_RESIN_STAIRS, ModBlocks.ZAP_POLISHED_RESIN_SLAB, ModBlocks.ZAP_POLISHED_RESIN_WALL, ModBlocks.ZAP_RESIN_BRICKS, ModBlocks.ZAP_RESIN_BRICKS_STAIRS, ModBlocks.ZAP_RESIN_BRICKS_SLAB, ModBlocks.ZAP_RESIN_BRICKS_WALL, ModBlocks.CHISELED_ZAP_RESIN_BRICKS);
+                resinRecipe(ModItems.NIGHTWAY_RESIN_CLUMP, ModItems.NIGHTWAY_RESIN_BRICK, ModBlocks.NIGHTWAY_RESIN_BLOCK, ModBlocks.NIGHTWAY_RESIN_BLOCK_STAIRS, ModBlocks.NIGHTWAY_RESIN_BLOCK_SLAB, ModBlocks.NIGHTWAY_RESIN_BLOCK_WALL, ModBlocks.NIGHTWAY_POLISHED_RESIN, ModBlocks.NIGHTWAY_POLISHED_RESIN_STAIRS, ModBlocks.NIGHTWAY_POLISHED_RESIN_SLAB, ModBlocks.NIGHTWAY_POLISHED_RESIN_WALL, ModBlocks.NIGHTWAY_RESIN_BRICKS, ModBlocks.NIGHTWAY_RESIN_BRICKS_STAIRS, ModBlocks.NIGHTWAY_RESIN_BRICKS_SLAB, ModBlocks.NIGHTWAY_RESIN_BRICKS_WALL, ModBlocks.CHISELED_NIGHTWAY_RESIN_BRICKS);
+                resinRecipe(ModItems.RIPE_RESIN_CLUMP, ModItems.RIPE_RESIN_BRICK, ModBlocks.RIPE_RESIN_BLOCK, ModBlocks.RIPE_RESIN_BLOCK_STAIRS, ModBlocks.RIPE_RESIN_BLOCK_SLAB, ModBlocks.RIPE_RESIN_BLOCK_WALL, ModBlocks.RIPE_POLISHED_RESIN, ModBlocks.RIPE_POLISHED_RESIN_STAIRS, ModBlocks.RIPE_POLISHED_RESIN_SLAB, ModBlocks.RIPE_POLISHED_RESIN_WALL, ModBlocks.RIPE_RESIN_BRICKS, ModBlocks.RIPE_RESIN_BRICKS_STAIRS, ModBlocks.RIPE_RESIN_BRICKS_SLAB, ModBlocks.RIPE_RESIN_BRICKS_WALL, ModBlocks.CHISELED_RIPE_RESIN_BRICKS);
+                resinRecipe(ModItems.SLUDGE_RESIN_CLUMP, ModItems.SLUDGE_RESIN_BRICK, ModBlocks.SLUDGE_RESIN_BLOCK, ModBlocks.SLUDGE_RESIN_BLOCK_STAIRS, ModBlocks.SLUDGE_RESIN_BLOCK_SLAB, ModBlocks.SLUDGE_RESIN_BLOCK_WALL, ModBlocks.SLUDGE_POLISHED_RESIN, ModBlocks.SLUDGE_POLISHED_RESIN_STAIRS, ModBlocks.SLUDGE_POLISHED_RESIN_SLAB, ModBlocks.SLUDGE_POLISHED_RESIN_WALL, ModBlocks.SLUDGE_RESIN_BRICKS, ModBlocks.SLUDGE_RESIN_BRICKS_STAIRS, ModBlocks.SLUDGE_RESIN_BRICKS_SLAB, ModBlocks.SLUDGE_RESIN_BRICKS_WALL, ModBlocks.CHISELED_SLUDGE_RESIN_BRICKS);
                 resinRecipe(ModItems.ARMADILLO_RESIN_CLUMP, ModItems.ARMADILLO_RESIN_BRICK, ModBlocks.ARMADILLO_RESIN_BLOCK, ModBlocks.ARMADILLO_RESIN_BLOCK_STAIRS, ModBlocks.ARMADILLO_RESIN_BLOCK_SLAB, ModBlocks.ARMADILLO_RESIN_BLOCK_WALL, ModBlocks.ARMADILLO_POLISHED_RESIN, ModBlocks.ARMADILLO_POLISHED_RESIN_STAIRS, ModBlocks.ARMADILLO_POLISHED_RESIN_SLAB, ModBlocks.ARMADILLO_POLISHED_RESIN_WALL, ModBlocks.ARMADILLO_RESIN_BRICKS, ModBlocks.ARMADILLO_RESIN_BRICKS_STAIRS, ModBlocks.ARMADILLO_RESIN_BRICKS_SLAB, ModBlocks.ARMADILLO_RESIN_BRICKS_WALL, ModBlocks.CHISELED_ARMADILLO_RESIN_BRICKS);
             }
 
@@ -2918,10 +2055,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
             }
 
             public void resinRecipe(Item clump, Item brick, Block resinBlock, Block resinBlockStairs, Block resinBlockSlab, Block resinBlockWall, Block polishedResin, Block polishedResinStairs, Block polishedResinSlab, Block polishedResinWall, Block resinBricks, Block resinBricksStairs, Block resinBricksSlab, Block resinBricksWall, Block chiseledResinBricks) {
-                SimpleCookingRecipeBuilder.smelting(
-                                Ingredient.of(clump), RecipeCategory.MISC, brick, 0.1f, 200)
-                        .unlockedBy(getHasName(clump), has(clump))
-                        .save(output);
+                portSmelting(clump, RecipeCategory.MISC, brick, 0.1f, 200);
 
                 shapeless(RecipeCategory.BUILDING_BLOCKS, resinBlock)
                         .requires(clump, 9)
@@ -2983,6 +2117,36 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                     .pattern("BBB")
                     .unlockedBy(getHasName(originalBlock), has(originalBlock))
                     .save(output);
+            }
+
+            public void portSmelting(ItemLike ingredient, RecipeCategory craftingCategory, ItemLike result, float experience, int cookingTime) {
+                SimpleCookingRecipeBuilder.smelting(Ingredient.of(ingredient), craftingCategory,
+                        //? if >=26.1 {
+                        /*CookingBookCategory.MISC,
+                        *///? }
+                        result, experience, cookingTime)
+                        .unlockedBy(getHasName(ingredient), has(ingredient))
+                .save(output);
+            }
+
+            public void portBlasting(ItemLike ingredient, RecipeCategory craftingCategory, ItemLike result, float experience, int cookingTime) {
+                SimpleCookingRecipeBuilder.blasting(Ingredient.of(ingredient), craftingCategory,
+                        //? if >=26.1 {
+                        /*CookingBookCategory.MISC,
+                        *///? }
+                        result, experience, cookingTime)
+                        .unlockedBy(getHasName(ingredient), has(ingredient))
+                .save(output);
+            }
+
+            public void seatRecipe(Block seat, Block wool) {
+                shaped(RecipeCategory.BUILDING_BLOCKS, seat, 4)
+                        .define('W', wool)
+                        .define('S', ItemTags.WOODEN_SLABS)
+                        .pattern("WW")
+                        .pattern("SS")
+                        .unlockedBy(getHasName(wool), has(wool))
+                        .save(output);
             }
         };
     }

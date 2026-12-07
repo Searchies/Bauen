@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:ocean_polished_resin",
+  "result": {
+    "id": "bauen:ocean_polished_resin_stairs"
+  }
+}
