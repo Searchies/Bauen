@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "bauen:obsidian_resin_clump",
+    "bauen:obsidian_resin_clump",
+    "bauen:obsidian_resin_clump",
+    "bauen:obsidian_resin_clump",
+    "bauen:obsidian_resin_clump",
+    "bauen:obsidian_resin_clump",
+    "bauen:obsidian_resin_clump",
+    "bauen:obsidian_resin_clump",
+    "bauen:obsidian_resin_clump"
+  ],
+  "result": {
+    "id": "bauen:obsidian_resin_block"
+  }
+}

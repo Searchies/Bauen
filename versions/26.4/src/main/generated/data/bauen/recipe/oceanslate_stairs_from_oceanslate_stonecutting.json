@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:oceanslate",
+  "result": {
+    "id": "bauen:oceanslate_stairs"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:kelpy_oceanslate_bricks",
+  "result": {
+    "id": "bauen:kelpy_oceanslate_bricks_stairs"
+  }
+}

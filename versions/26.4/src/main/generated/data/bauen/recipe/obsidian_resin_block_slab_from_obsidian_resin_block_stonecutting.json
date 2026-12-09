@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:obsidian_resin_block",
+  "result": {
+    "id": "bauen:obsidian_resin_block_slab"
+  }
+}

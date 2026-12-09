@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:ocean_resin_bricks",
+  "result": {
+    "id": "bauen:chiseled_ocean_resin_bricks"
+  }
+}

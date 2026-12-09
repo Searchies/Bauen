@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:snowy_resin_bricks",
+  "result": {
+    "id": "bauen:chiseled_snowy_resin_bricks"
+  }
+}

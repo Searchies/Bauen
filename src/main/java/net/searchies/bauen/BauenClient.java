@@ -6,6 +6,9 @@ import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.searchies.bauen.init.ModBlocks;
 //?}
+//? if >=26.4 {
+/*import net.minecraft.client.core.registries.BuiltInClientRegistries;
+*///?}
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.searchies.bauen.entity.SeatRenderer;
 import net.searchies.bauen.init.ModEntities;
@@ -107,6 +110,10 @@ public class BauenClient implements ClientModInitializer {
         ModBlocks.ABERRANT_COPPER_LANTERNS.forEach(block -> BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT, block));
         ModBlocks.ABERRANT_COPPER_BARS.forEach(block -> BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT, block));
         //?}
+        //? if <26.4 {
         EntityRenderers.register(ModEntities.SEAT, SeatRenderer::new);
+        //?} else {
+        /*EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.SEAT, SeatRenderer::new);
+        *///?}
     }
 }

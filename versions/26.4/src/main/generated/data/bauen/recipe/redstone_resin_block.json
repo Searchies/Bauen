@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "bauen:redstone_resin_clump",
+    "bauen:redstone_resin_clump",
+    "bauen:redstone_resin_clump",
+    "bauen:redstone_resin_clump",
+    "bauen:redstone_resin_clump",
+    "bauen:redstone_resin_clump",
+    "bauen:redstone_resin_clump",
+    "bauen:redstone_resin_clump",
+    "bauen:redstone_resin_clump"
+  ],
+  "result": {
+    "id": "bauen:redstone_resin_block"
+  }
+}

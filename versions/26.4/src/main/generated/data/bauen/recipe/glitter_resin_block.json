@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "bauen:glitter_resin_clump",
+    "bauen:glitter_resin_clump",
+    "bauen:glitter_resin_clump",
+    "bauen:glitter_resin_clump",
+    "bauen:glitter_resin_clump",
+    "bauen:glitter_resin_clump",
+    "bauen:glitter_resin_clump",
+    "bauen:glitter_resin_clump",
+    "bauen:glitter_resin_clump"
+  ],
+  "result": {
+    "id": "bauen:glitter_resin_block"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "bauen:brass_resin_clump",
+  "result": {
+    "id": "bauen:brass_resin_brick"
+  }
+}

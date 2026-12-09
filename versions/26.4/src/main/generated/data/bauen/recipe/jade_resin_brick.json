@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "bauen:jade_resin_clump",
+  "result": {
+    "id": "bauen:jade_resin_brick"
+  }
+}

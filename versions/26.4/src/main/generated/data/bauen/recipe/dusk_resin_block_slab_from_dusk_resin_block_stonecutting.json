@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:dusk_resin_block",
+  "result": {
+    "id": "bauen:dusk_resin_block_slab"
+  }
+}

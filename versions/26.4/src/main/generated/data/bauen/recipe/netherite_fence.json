@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "minecraft:gold_block",
+    "N": "minecraft:netherite_block"
+  },
+  "pattern": [
+    "NGN",
+    "NGN"
+  ],
+  "result": {
+    "id": "bauen:netherite_fence"
+  }
+}

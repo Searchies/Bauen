@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:aberrant_prismarine_bricks",
+  "result": {
+    "id": "bauen:aberrant_prismarine_bricks_stairs"
+  }
+}

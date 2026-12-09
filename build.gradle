@@ -22,7 +22,8 @@ def minecraft = sc.current.version as String
 def accesswidener = sc.eval(minecraft, "=1.21.11") ? "1.21.11.accesswidener"
 		: sc.eval(minecraft, "=26.1") ? "26.1.accesswidener"
 		: sc.eval(minecraft, "=26.2") ? "26.2.accesswidener"
-		: "26.3.accesswidener"
+		: sc.eval(minecraft, "=26.3") ? "26.3.accesswidener"
+		: "26.4.accesswidener"
 
 processResources {
 	def version = project.version

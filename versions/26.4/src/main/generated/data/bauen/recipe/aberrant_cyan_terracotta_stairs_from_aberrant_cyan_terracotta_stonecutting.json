@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:aberrant_cyan_terracotta",
+  "result": {
+    "id": "bauen:aberrant_cyan_terracotta_stairs"
+  }
+}

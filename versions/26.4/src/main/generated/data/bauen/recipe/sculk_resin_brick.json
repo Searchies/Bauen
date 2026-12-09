@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "bauen:sculk_resin_clump",
+  "result": {
+    "id": "bauen:sculk_resin_brick"
+  }
+}

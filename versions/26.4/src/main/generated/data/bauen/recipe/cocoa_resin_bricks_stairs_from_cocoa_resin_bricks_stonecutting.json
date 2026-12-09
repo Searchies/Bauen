@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:cocoa_resin_bricks",
+  "result": {
+    "id": "bauen:cocoa_resin_bricks_stairs"
+  }
+}

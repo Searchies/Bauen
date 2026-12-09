@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:kelp_resin_bricks",
+  "result": {
+    "id": "bauen:chiseled_kelp_resin_bricks"
+  }
+}

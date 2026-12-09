@@ -14,6 +14,7 @@ import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import java.util.*;
 
@@ -96,7 +97,13 @@ public class TrowelItem extends Item {
                 inventory.getItem(slot).setCount(inventory.getItem(slot).getCount() - 1);
             }
 
-            world.playSound(null, pos, SoundEvents.PACKED_MUD_STEP, SoundSource.BLOCKS, 1.0F, 1.0F);
+            world.playSound(null, pos,
+                    //? if <26.4 {
+                    SoundEvents.PACKED_MUD_STEP
+                    //?} else {
+                    /*SoundEvents.PACKED_MUD.stepSound().get()
+                    *///?}
+                    , SoundSource.BLOCKS, 1.0F, 1.0F);
         }
 
         return InteractionResult.SUCCESS;

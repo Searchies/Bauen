@@ -878,11 +878,19 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockStateModelGenerator.createTrivialCube(ModBlocks.ABERRANT_AMETHYST_BLOCK);
         blockStateModelGenerator.createTrivialCube(ModBlocks.BUDDING_ABERRANT_AMETHYST);
+
+        //? if <26.4 {
+        
         blockStateModelGenerator.createAmethystCluster(ModBlocks.SMALL_ABERRANT_AMETHYST_BUD);
         blockStateModelGenerator.createAmethystCluster(ModBlocks.MEDIUM_ABERRANT_AMETHYST_BUD);
         blockStateModelGenerator.createAmethystCluster(ModBlocks.LARGE_ABERRANT_AMETHYST_BUD);
         blockStateModelGenerator.createAmethystCluster(ModBlocks.ABERRANT_AMETHYST_CLUSTER);
-
+        //?} else {
+        /*blockStateModelGenerator.createCrystalCluster(ModBlocks.SMALL_ABERRANT_AMETHYST_BUD);
+        blockStateModelGenerator.createCrystalCluster(ModBlocks.MEDIUM_ABERRANT_AMETHYST_BUD);
+        blockStateModelGenerator.createCrystalCluster(ModBlocks.LARGE_ABERRANT_AMETHYST_BUD);
+        blockStateModelGenerator.createCrystalCluster(ModBlocks.ABERRANT_AMETHYST_CLUSTER);
+        *///?}
         blockStateModelGenerator.family(ModBlocks.ABERRANT_AMETHYST_TILES)
                 .stairs(ModBlocks.ABERRANT_AMETHYST_TILES_STAIRS)
                 .slab(ModBlocks.ABERRANT_AMETHYST_TILES_SLAB)

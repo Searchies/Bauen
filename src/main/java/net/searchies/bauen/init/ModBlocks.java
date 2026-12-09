@@ -20,6 +20,9 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
+//? if >= 26.4 {
+/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -118,7 +121,13 @@ public class ModBlocks {
     public static final Block GOLD_TRAPDOOR = registerCustomBlock("gold_trapdoor", settings -> new TrapDoorBlock(BlockSetType.COPPER, settings), ABS_TRAPDOOR);
     public static final Block GOLD_DOOR = registerCustomBlock("gold_door", settings -> new DoorBlock(BlockSetType.COPPER, settings), ABS_DOOR);
     public static final Block GOLD_COINS = registerCustomBlock("gold_coins", LeafLitterBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).replaceable().noCollision().sound(SoundType.CHAIN).pushReaction(
+            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).replaceable().noCollision().sound(
+                    //? if <26.4 {
+                    SoundType.CHAIN
+                    //?} else {
+                    /*BlockSoundSets.CHAIN
+                    *///?}
+            ).pushReaction(
                     //? if <26.3 {
                     PushReaction.DESTROY
                     //? } else {
@@ -127,7 +136,13 @@ public class ModBlocks {
             ));
 
     public static final Block GOLD_HOARD = registerCustomBlock("gold_hoard", GoldHoardBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).replaceable().forceSolidOff().randomTicks().strength(2.0f,4.0f).requiresCorrectToolForDrops().sound(SoundType.CHAIN).isViewBlocking(
+            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).replaceable().forceSolidOff().randomTicks().strength(2.0f,4.0f).requiresCorrectToolForDrops().sound(
+                    //? if <26.4 {
+                    SoundType.CHAIN
+                     //?} else {
+                    /*BlockSoundSets.CHAIN
+                    *///?}
+            ).isViewBlocking(
                     //? if <26.3 {
                     (state, world, pos) 
                     //?} else {
@@ -141,7 +156,13 @@ public class ModBlocks {
                     *///?}
             ));
     public static final Block GOLD_HOARD_BLOCK = registerBlock("gold_hoard_block",
-            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).requiresCorrectToolForDrops().strength(3.0f,6.0f).sound(SoundType.CHAIN));
+            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).requiresCorrectToolForDrops().strength(3.0f,6.0f).sound(
+                    //? if <26.4 {
+                    SoundType.CHAIN
+                     //?} else {
+                    /*BlockSoundSets.CHAIN
+                    *///?}
+            ));
 
     public static final Block MIXED_COBBLESTONE = registerBlock("mixed_cobblestone", ABS_COBBLE);
     public static final Block MIXED_COBBLESTONE_STAIRS = registerCustomBlock("mixed_cobblestone_stairs", (BlockBehaviour.Properties settings) -> new StairBlock(ModBlocks.MIXED_COBBLESTONE.defaultBlockState(), ABS_COBBLE), ABS_COBBLE);
@@ -1825,7 +1846,13 @@ public class ModBlocks {
 
     public static final Block NETHERITE_FENCE = registerCustomBlock("netherite_fence", FenceBlock::new,BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERITE_BLOCK));
 
-    public static final BlockBehaviour.Properties ABS_COPPER_BARS = BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(SoundType.COPPER).noOcclusion();
+    public static final BlockBehaviour.Properties ABS_COPPER_BARS = BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(
+            //? if <26.4 {
+            SoundType.COPPER
+             //?} else {
+            /*BlockSoundSets.COPPER
+            *///?}
+    ).noOcclusion();
     public static final BlockBehaviour.Properties ABS_COPPER_TRAPDOOR = BlockBehaviour.Properties.ofFullCopy(
             //? if <26.2 {
             Blocks.COPPER_TRAPDOOR);
@@ -1850,8 +1877,20 @@ public class ModBlocks {
             /*Blocks.COPPER_DOOR.weathering().unaffected());
              
             *///?}
-    public static final BlockBehaviour.Properties ABS_COPPER_CHAINS = BlockBehaviour.Properties.of().forceSolidOn().requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(SoundType.CHAIN).noOcclusion();
-    public static final BlockBehaviour.Properties ABS_COPPER_LANTERNS = BlockBehaviour.Properties.of().mapColor(MapColor.METAL).forceSolidOn().strength(3.5f).sound(SoundType.LANTERN).lightLevel(state -> 15).noOcclusion().pushReaction(
+    public static final BlockBehaviour.Properties ABS_COPPER_CHAINS = BlockBehaviour.Properties.of().forceSolidOn().requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(
+                    //? if <26.4 {
+                    SoundType.CHAIN
+                     //?} else {
+                    /*BlockSoundSets.CHAIN
+                    *///?}
+            ).noOcclusion();
+    public static final BlockBehaviour.Properties ABS_COPPER_LANTERNS = BlockBehaviour.Properties.of().mapColor(MapColor.METAL).forceSolidOn().strength(3.5f).sound(
+            //? if <26.4 {
+            SoundType.LANTERN
+             //?} else {
+            /*BlockSoundSets.LANTERN
+            *///?}
+    ).lightLevel(state -> 15).noOcclusion().pushReaction(
             //? if <26.3 {
             PushReaction.DESTROY
             //? } else {

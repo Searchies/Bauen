@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "bauen:copper_resin_clump",
+    "bauen:copper_resin_clump",
+    "bauen:copper_resin_clump",
+    "bauen:copper_resin_clump",
+    "bauen:copper_resin_clump",
+    "bauen:copper_resin_clump",
+    "bauen:copper_resin_clump",
+    "bauen:copper_resin_clump",
+    "bauen:copper_resin_clump"
+  ],
+  "result": {
+    "id": "bauen:copper_resin_block"
+  }
+}

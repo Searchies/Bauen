@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "bauen:dripstone_bricks",
+    "minecraft:vine"
+  ],
+  "result": {
+    "id": "bauen:mossy_dripstone_bricks"
+  }
+}

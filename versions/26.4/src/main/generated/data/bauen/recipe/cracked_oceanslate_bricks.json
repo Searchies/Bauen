@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "bauen:oceanslate_bricks",
+  "result": {
+    "id": "bauen:cracked_oceanslate_bricks"
+  }
+}

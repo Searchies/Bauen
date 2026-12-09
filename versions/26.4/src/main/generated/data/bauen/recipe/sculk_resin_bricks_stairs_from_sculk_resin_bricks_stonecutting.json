@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bauen:sculk_resin_bricks",
+  "result": {
+    "id": "bauen:sculk_resin_bricks_stairs"
+  }
+}
